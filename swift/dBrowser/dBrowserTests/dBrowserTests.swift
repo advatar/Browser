@@ -24,7 +24,8 @@ private struct StubPrivateOverlayRuntimeHealthChecker: PrivateOverlayRuntimeHeal
     }
 }
 
-private actor RecordingPrivateOverlayRuntimeHealthChecker: PrivateOverlayRuntimeHealthChecking {
+@MainActor
+private final class RecordingPrivateOverlayRuntimeHealthChecker: PrivateOverlayRuntimeHealthChecking {
     private var checkedNetworks: [PrivateOverlayNetwork] = []
 
     func check(
@@ -308,7 +309,7 @@ struct dBrowserTests {
             healthChecker: checker
         )
 
-        #expect(await checker.networks().isEmpty)
+        #expect(checker.networks().isEmpty)
         #expect(snapshot.statuses.allSatisfy { $0.endpoint == nil && $0.readiness == .notInstalled })
         #expect(PrivateOverlayAdapterConfiguration.localDefaults.enabledNetworkIDs == Set(
             PrivateOverlayNetwork.allCases.map(\.id)
