@@ -1135,6 +1135,12 @@ private struct CopilotPanelView: View {
     @State private var poppyManifestURL: URL?
     @State private var poppyRequestID: UUID?
     @State private var poppyStatus: String?
+    @State private var poppyOrigin = "ARN"
+    @State private var poppyDestination = "LHR"
+    @State private var poppyPreviewRequestID: UUID?
+    @State private var poppyPreview: PoppyOfferPreview?
+    @State private var poppyPreviewStatus: String?
+    @State private var poppyPreviewRunning = false
 
     private var latestRun: CopilotRun? {
         conversationRuns.first
@@ -1180,6 +1186,48 @@ private struct CopilotPanelView: View {
                         Text(poppyStatus)
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                    }
+                }
+
+                DisclosureGroup("Local Poppy offer preview") {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Synthetic offers run locally. OpenMind recall uses your configured memory service.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        HStack {
+                            TextField("From airport", text: $poppyOrigin)
+                            TextField("To airport", text: $poppyDestination)
+                        }
+                        .disabled(poppyPreviewRunning)
+                        Button("Preview sample offers") {
+                            poppyPreview = nil
+                            poppyPreviewStatus = "Checking signed requests and retrieving sample offers…"
+                            poppyPreviewRunning = true
+                            poppyPreviewRequestID = UUID()
+                        }
+                        .disabled(poppyPreviewRunning)
+                        if poppyPreviewRunning {
+                            Button("Cancel preview") {
+                                poppyPreviewRequestID = nil
+                                poppyPreviewRunning = false
+                                poppyPreviewStatus = "Preview cancelled."
+                            }
+                        }
+                        if let poppyPreviewStatus {
+                            Text(poppyPreviewStatus).font(.caption).foregroundStyle(.secondary)
+                        }
+                        if let preview = poppyPreview {
+                            Text("Sent to local fixture: origin=\(preview.query.origin), destination=\(preview.query.destination).")
+                                .font(.caption)
+                            Text(preview.memoryNotice).font(.caption).foregroundStyle(.secondary)
+                            ForEach(preview.offers) { match in
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(match.offer.title)
+                                    Text("\(match.matchingPreferences) matching seating preferences")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                        }
                     }
                 }
 
@@ -1810,6 +1858,19 @@ private struct CopilotPanelView: View {
         .onChange(of: browser.llmConversation.id) { _, _ in
             showsEarlierRuns = false
             visibleEarlierRunCount = 4
+        }
+        .task(id: poppyPreviewRequestID) {
+            guard poppyPreviewRequestID != nil else { return }
+            do {
+                let preview = try await browser.previewPoppyFixtureOffers(origin: poppyOrigin, destination: poppyDestination)
+                guard !Task.isCancelled else { return }
+                poppyPreview = preview
+                poppyPreviewStatus = nil
+            } catch {
+                guard !Task.isCancelled else { return }
+                poppyPreviewStatus = error.localizedDescription
+            }
+            poppyPreviewRunning = false
         }
         .task(id: poppyRequestID) {
             guard let page = poppyManifestURL else { return }
