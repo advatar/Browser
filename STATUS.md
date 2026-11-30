@@ -1,5 +1,14 @@
 # Status
 
+## Poppy signed-out fixture — #216
+
+- [x] Implement delegated ES256 signed-out requests scoped to a configured offer endpoint. Qualify signature, delegation, audience, freshness, replay and company-specific identities with ephemeral local fixture keys.
+- [x] Add bounded read-only fixture offers, advertised OpenAPI contract checks and conservative local seating-preference ranking.
+- [x] Expose the local sample preview in Copilot using governed OpenMind recall. Display explicit query fields, memory status and preference matches. Unavailable, denied and step-up-required memory preserve provider order.
+- [x] Verify 14 focused tests with `python3 swift/dBrowser/scripts/test-poppy.py` and build the macOS app. Native Xcode test qualification is recorded on the PR.
+
+Production identity publication, persistent identity storage, live providers, clinical authorization and account access remain subsequent work. This preview uses an offline provider and in-memory fixture identities.
+
 ## Poppy read-only integration — #214
 
 - [x] Discover and show advertised Poppy 1.x channels in Copilot for the current HTTPS site. Verified five discovery tests, including a URLSession fixture that checks the outgoing request.
