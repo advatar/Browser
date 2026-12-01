@@ -265,3 +265,11 @@ outcomes. iOS may suspend an app; these Node tests establish no continuously
 running browser guarantee. See [Apple's background execution
 sequence](https://developer.apple.com/documentation/UIKit/about-the-background-execution-sequence)
 and [WebKit content-process termination callback](https://developer.apple.com/documentation/webkit/wknavigationdelegate/webviewwebcontentprocessdidterminate(_:)).
+
+For the provider refusal gate, pass `--grantFixture /absolute/path/to/server.mjs`
+from the grant-enforcing fixture in Browser #220 alongside the normal exact
+destination. The runner records the external server source digest. With no
+provider grants installed, the hosted app approves typing and Submit on
+separate fresh pages. Each must display the provider refusal, with an
+identical independent ledger before and after. A second host-side read
+checks the final counters and operation log.

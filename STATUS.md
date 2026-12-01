@@ -2136,3 +2136,6 @@ Final evidence:
 - GUI Vitest command passed and the Vite 5.4.21 production build succeeded.
 - Both linked worktrees remained clean throughout consolidation.
 - `git diff --check` passed.
+
+Browser #219 native qualification adds a hosted autosave and Submit refusal
+case with independent ledger reads against the grant-enforcing fixture.

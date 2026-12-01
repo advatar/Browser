@@ -67,6 +67,31 @@ final class NativeMobileBrowserTests: XCTestCase {
         try record(final, host: host)
     }
 
+    func testMissingProviderGrantRefusesAutosaveAndSubmit() async throws {
+        let oracle = try FixtureOracle(expectedFault: nil)
+        let before = try await oracle.read()
+        var attempts = Set<String>()
+        for kind in ["autosave", "submit"] {
+            let host = try await mount(oracle, path: "/drafts/alpha/draft-a")
+            defer { host.close() }
+            try await host.waitForState("ready")
+            let proposal = kind == "autosave"
+                ? try host.propose("browser.type_text", ["selector": "#notes", "text": brief])
+                : try host.propose("browser.submit", ["selector": "#draft-form"])
+            let result = try await host.approve(proposal)
+            XCTAssertEqual(result.status, .success)
+            try await host.waitForState("refused")
+            let status = try await host.text("#status")
+            XCTAssertTrue(status.contains("A current grant for this exact operation is required"))
+            let attempt = try await host.text("#operation")
+            XCTAssertEqual(attempt.count, 32)
+            XCTAssertTrue(attempts.insert(attempt).inserted)
+            let after = try await oracle.read()
+            XCTAssertEqual(before, after)
+            try record(after, host: host)
+        }
+    }
+
     func testStaleDocumentRefusal() async throws {
         let oracle = try FixtureOracle(expectedFault: nil)
         let stale = try await mount(oracle, path: "/drafts/alpha/draft-a")

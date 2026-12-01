@@ -5,7 +5,7 @@ import { chmod, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { startFixture } from './server.mjs';
 
@@ -90,7 +90,7 @@ async function runLogged(command, args, log, { env = process.env, secret = '' } 
 async function main() {
   const { values } = parseArgs({ options: {
     destination: { type: 'string' }, host: { type: 'string', default: '127.0.0.1' },
-    team: { type: 'string' }, preflight: { type: 'boolean', default: false }
+    grantFixture: { type: 'string' }, team: { type: 'string' }, preflight: { type: 'boolean', default: false }
   }});
   if (process.platform !== 'darwin') throw new Error('Native qualification UNEXECUTED: macOS with compatible Xcode/iOS SDK is required.');
   const xcode = capture('xcodebuild', ['-version']);
@@ -104,12 +104,16 @@ async function main() {
     return;
   }
   const { device } = validateDestination(values.destination, values.host);
+  const fixturePath = values.grantFixture && resolve(values.grantFixture);
+  const start = fixturePath ? (await import(pathToFileURL(fixturePath))).startFixture : startFixture;
+  const selected = fixturePath ? [{ method: 'testMissingProviderGrantRefusesAutosaveAndSubmit', fault: null }] : scenarios;
   const output = await mkdtemp(resolve(tmpdir(), 'browser-native-'));
   await chmod(output, 0o700);
   console.log(`Private native evidence directory: ${output}`);
   const derived = resolve(output, 'DerivedData');
   const source = await sourceIdentity();
   const metadata = {
+    grantFixtureSHA256: fixturePath && createHash('sha256').update(await readFile(fixturePath)).digest('hex'),
     startedAt: new Date().toISOString(), status: 'building', source, xcode, sdks,
     macOS: capture('sw_vers', []), node: process.version,
     destination: values.destination, fixtureHost: values.host, physicalDevice: device,
@@ -126,9 +130,9 @@ async function main() {
     const products = resolve(derived, 'Build/Products');
     const manifests = (await readdir(products)).filter(name => name.endsWith('.xctestrun'));
     if (manifests.length !== 1) throw new Error('Expected exactly one built xctestrun manifest; inspect the private build output.');
-    for (const scenario of scenarios) {
+    for (const scenario of selected) {
       console.log(`Running ${scenario.method} (${device ? 'physical device' : 'simulator'})`);
-      const fixture = await startFixture({ host: values.host, port: 0, dropResponseAfterCommit: scenario.fault });
+      const fixture = await start({ host: values.host, port: 0, dropResponseAfterCommit: scenario.fault });
       const resultBundle = resolve(output, `${scenario.method}.xcresult`);
       const record = { ...scenario, fixtureId: fixture.fixtureId, fixtureURL: fixture.url, resultBundle, status: 'running' };
       metadata.scenarios.push(record);
@@ -148,6 +152,10 @@ async function main() {
         const response = await fetch(`${fixture.url}/oracle`, { headers: { Authorization: `Bearer ${fixture.oracleToken}` }, redirect: 'error' });
         if (!response.ok) throw new Error('Host oracle readback failed.');
         const ledger = await response.json();
+        if (fixturePath && (ledger.operations.length !== 0 || ledger.documents.some(doc =>
+          doc.revision !== 0 || doc.autosaveCount !== 0 || doc.submissionCount !== 0 || doc.submitted))) {
+          throw new Error('Host readback found a committed mutation after refusal.');
+        }
         await writeFile(resolve(output, `${scenario.method}-oracle.json`), JSON.stringify(ledger, null, 2) + '\n', { mode: 0o600 });
         record.status = 'passed';
       } catch (error) {
@@ -160,7 +168,7 @@ async function main() {
     }
     if (JSON.stringify(await sourceIdentity()) !== JSON.stringify(source)) throw new Error('Source changed during qualification; results are not bound to one tree.');
     metadata.status = 'passed';
-    console.log(`Five native scenarios passed. Evidence: ${evidence}`);
+    console.log(`${selected.length} native scenario(s) passed. Evidence: ${evidence}`);
   } catch (error) {
     metadata.status = 'failed';
     throw error;
