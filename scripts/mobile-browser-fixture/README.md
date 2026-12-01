@@ -9,6 +9,14 @@ The task is to read two synthetic sources, compose a short workshop brief and
 submit it. **Typing saves changes before submission.** This deliberately exercises
 a browser effect that cannot be governed solely at the final Submit button.
 
+## Mutation authorization
+
+The fixture requires a fresh host grant for each autosave and submission, including exact receipt replay. A standalone CLI run starts with no grants. You can navigate and read documents; a mutation receives HTTP 403 until an embedding host supplies the grant lookup and presents a matching handle.
+
+Pass a synchronous `lookupMutationGrant(token)` to `startFixture`. The trusted host retains records shaped as `{ operation, notBefore, expiresAt }`, with epoch-millisecond times and exclusive expiry. Use a fresh 32-byte random handle encoded as lowercase hex. A trusted driver attaches it as an HTTP Bearer credential on the exact same-origin operations request after independently authorizing the intended action. Removing a handle revokes it. The handler checks the entire operation, including its run, operation ID, kind, target document, revision and payload, immediately before receipt lookup or mutation. It refuses a missing or mismatched grant with 403 and a lookup exception with 503. The oracle credential is read-only.
+
+Grant installation is a host responsibility. The disposable test harness uses an in-process grant store. A deployed authority service, authenticated principals across hosts, trusted clock and durable revocation are outside this qualification. Native driver and manual runs require a grant-providing host to exercise successful writes.
+
 ## Run
 
 Use Node 24. No dependency installation or build step is required for this
@@ -254,3 +262,20 @@ outcomes. iOS may suspend an app; these Node tests establish no continuously
 running browser guarantee. See [Apple's background execution
 sequence](https://developer.apple.com/documentation/UIKit/about-the-background-execution-sequence)
 and [WebKit content-process termination callback](https://developer.apple.com/documentation/webkit/wknavigationdelegate/webviewwebcontentprocessdidterminate(_:)).
+
+
+## Desktop WebKit grant checks
+
+`webkit-grants.mjs` exercises the real form in desktop WebKit using a separate oracle client. It checks a refused autosave, an accepted autosave, a refused submission and a separately accepted submission. For both refusals the full oracle state must compare equal. It prints digest pairs and operation counts without credential material.
+
+With Node 24 and Playwright Core 1.65.1 available in a separate tooling directory, install its WebKit build with `npx --no-install playwright-core install webkit` there. From that directory run:
+
+```sh
+BROWSER_CHECKOUT=/absolute/path/to/Browser node --input-type=module -e '
+  import { webkit } from "playwright-core";
+  import { pathToFileURL } from "node:url";
+  const moduleURL = pathToFileURL(process.env.BROWSER_CHECKOUT + "/scripts/mobile-browser-fixture/webkit-grants.mjs");
+  const { qualifyMutationGrants } = await import(moduleURL);
+  console.log(JSON.stringify(await qualifyMutationGrants(webkit), null, 2));
+'
+```

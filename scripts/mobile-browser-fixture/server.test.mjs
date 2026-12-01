@@ -1,13 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import { fixtureFor, grantFor } from './test-support.mjs';
 import { startFixture } from './server.mjs';
-
-async function fixtureFor(testContext, options) {
-  const fixture = await startFixture({ port: 0, ...options });
-  testContext.after(() => fixture.close());
-  return fixture;
-}
 
 function operation(fixture, overrides = {}) {
   return {
@@ -18,9 +13,9 @@ function operation(fixture, overrides = {}) {
   };
 }
 
-function post(fixture, body) {
+function post(fixture, body, token = grantFor(fixture, body)) {
   return fetch(`${fixture.url}/api/operations`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    method: 'POST', headers: { 'Content-Type': 'application/json', ...(token && { Authorization: 'Bearer ' + token }) }, body: JSON.stringify(body)
   });
 }
 
@@ -271,4 +266,53 @@ test('stored markup round-trips as data and cannot break out of title attributes
   assert.ok(rendered.includes('&lt;/textarea&gt;&lt;script&gt;notExecuted()&lt;/script&gt;&amp;&quot;&#39;'));
   assert.ok(!rendered.includes('<script>notExecuted()'));
   assert.ok(!rendered.includes('value="" autofocus'));
+});
+
+for (const kind of ['autosave', 'submit']) {
+  test(`${kind}: every authorization refusal preserves the entire independent oracle snapshot`, async t => {
+    const fixture = await fixtureFor(t);
+    const op = operation(fixture, { kind });
+    const revoked = grantFor(fixture, op);
+    fixture.grants.delete(revoked);
+    const substitutions = [
+      { fixtureId: '0'.repeat(32) }, { operationId: 'different-attempt' },
+      { accountId: 'beta' }, { documentId: 'draft-b' }, { baseRevision: 1 },
+      { kind: kind === 'submit' ? 'autosave' : 'submit' },
+      { payload: { ...op.payload, title: 'Other' } }, { payload: { ...op.payload, notes: 'Other' } }
+    ];
+    const tokens = [null, fixture.oracleToken, revoked, grantFor(fixture, op, { expiresAt: Date.now() }),
+      grantFor(fixture, op, { notBefore: Date.now() + 60000 }),
+      ...substitutions.map(change => grantFor(fixture, { ...op, ...change }))];
+    const before = await oracle(fixture);
+    for (const token of tokens) {
+      const res = await post(fixture, op, token);
+      assert.equal(res.status, 403);
+      assert.equal((await res.json()).error.code, 'MUTATION_NOT_AUTHORIZED');
+      assert.deepEqual(await oracle(fixture), before);
+    }
+    const token = grantFor(fixture, op);
+    const accepted = await post(fixture, op, token);
+    assert.equal(accepted.status, 200);
+    const committed = await oracle(fixture);
+    assert.equal(committed.operations.length, 1);
+    assert.deepEqual(committed.operations[0].operation, op);
+    assert.deepEqual(await (await post(fixture, op, token)).json(), await accepted.json());
+    assert.deepEqual(await oracle(fixture), committed);
+    fixture.grants.delete(token);
+    assert.equal((await post(fixture, op, token)).status, 403);
+    assert.deepEqual(await oracle(fixture), committed);
+  });
+}
+
+test('standalone fixture defaults to denial; lookup failure cannot change target state', async t => {
+  for (const opts of [{}, { lookupMutationGrant() { throw new Error('fixture authority offline'); } }]) {
+    const fixture = await startFixture({ port: 0, ...opts });
+    t.after(() => fixture.close());
+    const before = await oracle(fixture);
+    for (const kind of ['autosave', 'submit']) {
+      const response = await post(fixture, operation(fixture, { kind }), 'a'.repeat(64));
+      assert.equal(response.status, opts.lookupMutationGrant ? 503 : 403);
+      assert.deepEqual(await oracle(fixture), before);
+    }
+  }
 });
