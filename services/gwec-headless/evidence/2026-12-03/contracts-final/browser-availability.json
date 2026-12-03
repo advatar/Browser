@@ -1,0 +1,1 @@
+{"reason":"browser_executable_unavailable","reference":{"path":"/workspace/scratch/16c9bba6ee41/gwec/evidence/browser-final/qualification.json","reported_gate":{"gate":"sandboxed_browser_start","reason":"browser_executable_unavailable","status":"blocked","version":null},"sha256":"sha256:61d13460c0b511017d4b62c5a516c888d73289b0cc95973e539aa88237e92f57"},"status":"blocked"}

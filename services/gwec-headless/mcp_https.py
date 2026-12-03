@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 from gwec import FixtureWorker, Refused
-from mcp_stdio import MAX_LINE, VERSION, Server, decode, read_bundle
+from mcp_stdio import MAX_LINE, VERSION, Server, decode, read_bundle, valid_id
 from playwright.sync_api import Error as BrowserError
 
 MAX_RESPONSE = 1024 * 1024
@@ -117,7 +117,13 @@ class Handler(BaseHTTPRequestHandler):
             self._reply(405)  # no SSE stream in this bounded response profile
 
     def do_DELETE(self):
-        if self._boundary() and self._session() is not None:
+        if not self._boundary():
+            return
+        lengths = self.headers.get_all("Content-Length", [])
+        if lengths not in ([], ["0"]):
+            self._reply(400)
+            return
+        if self._session() is not None:
             self.server.session = None
             self._reply(204)
 
@@ -142,7 +148,9 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, RecursionError, OSError):
             self._reply(400)
             return
-        if not isinstance(request, dict) or request.get("jsonrpc") != "2.0" or not isinstance(request.get("method"), str):
+        if (not isinstance(request, dict) or request.get("jsonrpc") != "2.0"
+                or set(request) - {"jsonrpc", "id", "method", "params"}
+                or not isinstance(request.get("method"), str) or len(request["method"]) > 128):
             self._reply(400)
             return
         if request["method"] == "initialize":
@@ -150,7 +158,8 @@ class Handler(BaseHTTPRequestHandler):
             if (self.server.current() is not None or self.headers.get_all("Mcp-Session-Id")
                     or self.headers.get_all("MCP-Protocol-Version") or "id" not in request
                     or not isinstance(params, dict) or params.get("protocolVersion") != VERSION
-                    or not (type(request.get("id")) is int or isinstance(request.get("id"), str))
+                    or set(params) != {"protocolVersion", "capabilities", "clientInfo"}
+                    or not valid_id(request.get("id"))
                     or not isinstance(params.get("capabilities"), dict)
                     or not isinstance(params.get("clientInfo"), dict)
                     or not isinstance(params["clientInfo"].get("name"), str)

@@ -42,8 +42,13 @@ class HTTPSFixtureTests(unittest.TestCase):
         owner = self
 
         class Fixture(BaseHTTPRequestHandler):
+            def parse_request(self):
+                parsed = super().parse_request()
+                if parsed:
+                    owner.requests.append((self.command, self.path))
+                return parsed
+
             def do_GET(self):
-                owner.requests.append(("GET", self.path))
                 if self.path not in owner.pages:
                     self.send_error(404)
                     return
@@ -53,7 +58,6 @@ class HTTPSFixtureTests(unittest.TestCase):
                 self.wfile.write(owner.pages[self.path].encode())
 
             def do_POST(self):
-                owner.requests.append(("POST", self.path))
                 self.send_error(403)
 
             def log_message(self, *_):
