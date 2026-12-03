@@ -21,8 +21,13 @@ class FixtureTests(unittest.TestCase):
         fixture = self
 
         class Handler(BaseHTTPRequestHandler):
+            def parse_request(self):
+                parsed = super().parse_request()
+                if parsed:
+                    fixture.log.append((self.command, self.path))
+                return parsed
+
             def do_GET(self):
-                fixture.log.append(("GET", self.path))
                 if self.path == "/redirect":
                     self.send_response(302)
                     self.send_header("Location", "/write")
@@ -36,7 +41,6 @@ class FixtureTests(unittest.TestCase):
                     self.send_error(404)
 
             def do_POST(self):
-                fixture.log.append(("POST", self.path))
                 self.send_error(403)
 
             def log_message(self, *_):

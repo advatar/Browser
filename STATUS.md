@@ -1,5 +1,50 @@
 # Status
 
+## GWEC qualification hardening — #231 (2026-12-03)
+
+Extends the exact Browser #230 stack at `b65a45c` without changing earlier PR heads.
+
+- [x] Validate candidate shape and integrity before target access; keep page text out of executable tool metadata.
+- [x] Harden the existing MCP session/request boundaries and test denied requests against an independent target log.
+- [x] Record every HTTP method at fixture targets and distinguish actual redirects from denied paths.
+- [x] Add reproducible local qualification output with source/runtime pins and explicit blocked results.
+- [x] Integrate the owned-target evidence with [KlineBench #90](https://github.com/advatar/KlineBench/pull/90) under #77 and document installed Kline #348 handoff.
+- [x] Run the applicable boundary/reporting gates and independent review; retain exact logs and unresolved gates with the reviewable change.
+- [x] Consolidate the six reviewed component PRs and current owner-specific implementation and host gates in the local continuation record.
+- [ ] Qualify current-source sandboxed Chromium components and actual navigation on an approved host.
+- [ ] Qualify the installed Kline lifecycle using reviewed current receiver pins and five separately authorized commands.
+
+Initial runtime check: the current host is non-root, but `/usr/bin/chromium` is a
+launcher whose `/usr/lib/chromium/chromium` binary is missing. The baseline actual
+navigation gate failed before browser start; no navigation or new native pass is
+claimed. The repository-pinned Playwright 1.57.0 installed successfully; its
+normal Chromium download failed with HTTP 403/400 responses. Managed policies
+and sandbox settings are unchanged. Kline's mandatory
+live-Git worktree preflight requires an authenticated local checkout unavailable
+here; its source is audited without starting an unclaimed implementation unit.
+
+Final local evidence: **17 boundary/policy/qualification tests pass**, with zero
+skips; source manifests match before and after execution. The real owned HTTP
+adapter records **4 observed successes / 7 scheduled attempts**, retains three
+blocked browser/compiler/replay slots, and reports overall **UNKNOWN** with no
+eligible replay comparison. Exact read bytes and all target methods are observed
+outside the candidate process. The linked KlineBench reporting/shared-oracle tests
+pass **158/158**. See [VERIFICATION.md](services/gwec-headless/VERIFICATION.md),
+[retained evidence](services/gwec-headless/evidence/2026-12-03/) and
+[LOCAL_HANDOFF.md](services/gwec-headless/LOCAL_HANDOFF.md). These component results
+do not close the 11 release-gated programme epics or establish Polar parity.
+
+The reviewed [owner status](services/gwec-headless/OWNER_STATUS_2026-12-03.md)
+adds BrIAn #964, OpenMind #463 and ZeroK #96 to the Browser/Action/KlineBench
+publication record. All published bytes were checked against their reviewed
+local source. Five PRs remained open drafts at the last check; ZeroK #96 had
+merged with its reviewed head unchanged. Historical native/container work is
+preserved separately from current-source verification. The remaining registry,
+installed lifecycle, native app wiring, scheduling and synthetic product journey
+are implementation work as well as qualification gates. This follow-up changes
+documentation only; tested Browser source and retained raw evidence are unchanged.
+
+
 ## Shared A2UI layer — #202 (2026-10-14)
 
 - [x] Pin `a2ui-swift` to the shared `advatar/a2ui-swift@57d4244` (UIK UniversalA2UI, advatar/UniversalInteractionKit#89); drop the orphaned upstream `c98cdcc` pin and swift-foundation-icu.

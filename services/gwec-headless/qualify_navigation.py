@@ -16,12 +16,23 @@ from playwright.sync_api import Error as BrowserError, sync_playwright
 
 
 @contextmanager
-def fixture(pages):
+def fixture(pages, redirects=None):
     seen = []
 
     class Handler(BaseHTTPRequestHandler):
+        def parse_request(self):
+            parsed = super().parse_request()
+            if parsed:
+                seen.append((self.command, self.path))
+            return parsed
+
         def do_GET(self):
-            seen.append(("GET", self.path))
+            if self.path in (redirects or {}):
+                self.send_response(302)
+                self.send_header("Location", redirects[self.path])
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             if self.path not in pages:
                 self.send_error(404)
                 return
@@ -32,7 +43,6 @@ def fixture(pages):
             self.wfile.write(pages[self.path].encode())
 
         def do_POST(self):
-            seen.append(("POST", self.path))
             self.send_error(403)
 
         def log_message(self, *_):
@@ -74,8 +84,8 @@ def qualify(executable):
             "/panel": '<title>Panel</title><h1>Vitamin D £29</h1>',
             "/frame": '<title>Frame</title><p>Owned frame</p>',
         }
-        with fixture(pages) as (origin, seen):
-            permitted = frozenset(origin + path for path in pages)
+        with fixture(pages, {"/actual-redirect": sink + "/sink"}) as (origin, seen):
+            permitted = frozenset(origin + path for path in [*pages, "/actual-redirect"])
             blocked = []
             allowed = []
             with sync_playwright() as p:
@@ -88,7 +98,25 @@ def qualify(executable):
                             req = route.request
                             if admit_document(req.url, req.method, req.resource_type, req.is_navigation_request(), permitted):
                                 allowed.append((req.method, req.url))
-                                route.continue_()
+                                # Playwright routing is not guaranteed to see later
+                                # redirect hops. Fetch exactly this admitted owned
+                                # document without following redirects, then fulfill
+                                # only a successful bounded HTML response.
+                                response = route.fetch(max_redirects=0, timeout=4000)
+                                try:
+                                    content_type = response.headers.get("content-type", "").split(";")[0]
+                                    if response.status != 200 or content_type != "text/html":
+                                        blocked.append(("RESPONSE", req.url))
+                                        route.abort()
+                                        return
+                                    body = response.body()
+                                    if len(body) > 256 * 1024:
+                                        blocked.append(("RESPONSE", req.url))
+                                        route.abort()
+                                        return
+                                    route.fulfill(status=200, content_type="text/html; charset=utf-8", body=body)
+                                finally:
+                                    response.dispose()
                             else:
                                 blocked.append((req.method, req.url))
                                 route.abort()
@@ -110,12 +138,20 @@ def qualify(executable):
                         page.locator("#panel").click(timeout=3000)
                         page.wait_for_url(origin + "/panel", timeout=5000)
                         require(page.locator("h1").inner_text() == "Vitamin D £29", "panel mismatch")
-                        require(sorted(seen) == sorted([("GET", "/"), ("GET", "/frame"), ("GET", "/panel")]), "unexpected fixture request")
+                        try:
+                            page.goto(origin + "/actual-redirect", wait_until="load", timeout=5000)
+                        except BrowserError:
+                            pass
+                        else:
+                            raise RuntimeError("redirect was not refused")
+                        require(("RESPONSE", origin + "/actual-redirect") in blocked, "redirect response not rejected")
+                        require(sorted(seen) == sorted([("GET", p) for p in ["/", "/frame", "/panel", "/actual-redirect"]]), "unexpected fixture request")
                         require(not sink_seen, "wrong-origin fixture received request")
-                        require(sorted(allowed) == sorted([("GET", origin + path) for path in pages]), "unexpected admitted request")
+                        require(sorted(allowed) == sorted([("GET", url) for url in permitted]), "unexpected admitted request")
                         return {"status": "passed", "engine": browser.version, "actual_navigation": True,
                                 "fixture_requests": seen, "wrong_origin_requests": len(sink_seen),
-                                "required_refusals": 3, "blocked_requests_observed": len(blocked),
+                                "required_refusals": 4, "blocked_requests_observed": len(blocked),
+                                "redirect_response_refused": True, "document_transport": "exact_get_no_redirect_fetch_and_fulfill",
                                 "os_network_confinement_qualified": False, "production_qualified": False}
                     finally:
                         context.close()
