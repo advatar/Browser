@@ -4,7 +4,18 @@
 
 - [x] Enforce finite, nondecreasing clock checks before initialization/dispatch and before disclosure; invalid clocks revoke the session. Bound initialization by starting deadline.
 - [x] Exercise actual TLS receiver with synthetic probe and independent request counter; baseline 2/8 pass, fixed 8/8 pass, pinned parser; [verification and exact limitations](services/gwec-headless/SESSION_CLOCK_VERIFICATION.md).
-- [ ] Full real-import regression and reviewed Kline receiver repin/interop; approved browser and installed gates remain open.
+- [x] Full real-import regression on local M5 Max: 35/35 pass, 0 skipped, no placeholders (#258 evidence).
+- [ ] Reviewed Kline receiver repin/interop; installed gates remain open.
+
+## GWEC WebKit navigation parity — #258 (2026-12-04)
+
+- [x] Run actual sandboxed Chromium navigation gate on approved non-root local host (first pass).
+- [x] Run identical corpus on pinned Playwright WebKit; diagnose UTF-8 loss in fulfilled documents.
+- [x] Explicit `--engine`, fail-closed UTF-8 document relay with BOM, `characterSet` oracle, benign dispose race.
+- [x] Separate required `actual_navigation_webkit` gate with engine identity check; unit tests.
+- [x] Unified source-pinned qualification run on both engines retained under `services/gwec-headless/evidence/2026-12-04-m5max/`.
+- [x] Native system WKWebView runner on the same corpus: exact-document WKContentRuleList + delegate admission, independent-log oracle, mutation control (rules neutralised → oracle fails), native build/navigation gates in `qualify.py`.
+- [ ] dBrowser app runtime integration (BrowserWebView) of the GWEC exact-allowlist policy; physical device.
 
 ## GWEC qualification hardening — #231 (2026-12-03)
 
