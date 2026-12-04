@@ -1,6 +1,6 @@
 ## Dependency lockfile consistency (#233)
 
-- [ ] Align the five pending npm upgrades with pnpm and exercise them in both frontend installs.
+- [x] Fresh npm and pnpm installs resolved and exercised all five dependency upgrades. Both built the GUI and passed all 24 fixture tests. Chromium passed all five history tests.
 
 ## #219 — Current authorization for fixture mutations
 
