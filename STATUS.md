@@ -1,3 +1,8 @@
+## GUI test runner upgrades (#245)
+
+- [x] Vitest 4.1.11 passed the browser storage regression, V8 coverage, HTTP test UI and Vite build checks in npm and pnpm workspace and standalone installs on Node 26.10.0.
+- [ ] Qualify the Vitest 5 upgrade with the same checks.
+
 ## GUI DOM environment (#244)
 
 - [x] Verified jsdom 30.1.3 and undici 8.14.0 in four frozen installs on Node 24.23.0. Workspace and standalone GUI installs with npm and pnpm each passed the Vitest DOM event and loopback document checks and built with Vite. All 24 mobile fixture tests passed and the pinned Orbit runtime built.
