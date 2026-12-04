@@ -1,5 +1,11 @@
 # Status
 
+## GWEC HTTPS session clock — #256 (2026-12-04)
+
+- [x] Enforce finite, nondecreasing clock checks before initialization/dispatch and before disclosure; invalid clocks revoke the session. Bound initialization by starting deadline.
+- [x] Exercise actual TLS receiver with synthetic probe and independent request counter; baseline 2/8 pass, fixed 8/8 pass, pinned parser; [verification and exact limitations](services/gwec-headless/SESSION_CLOCK_VERIFICATION.md).
+- [ ] Full real-import regression and reviewed Kline receiver repin/interop; approved browser and installed gates remain open.
+
 ## GWEC qualification hardening — #231 (2026-12-03)
 
 Extends the exact Browser #230 stack at `b65a45c` without changing earlier PR heads.
