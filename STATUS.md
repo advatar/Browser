@@ -1,3 +1,20 @@
+## GUI test runner upgrades (#245)
+
+- [x] Vitest 4.1.11 passed the browser storage regression, V8 coverage, HTTP test UI and Vite build checks in npm and pnpm workspace and standalone installs on Node 26.10.0.
+- [ ] Qualify the Vitest 5 upgrade with the same checks.
+
+## GUI DOM environment (#244)
+
+- [x] Verified jsdom 30.1.3 and undici 8.14.0 in four frozen installs on Node 24.23.0. Workspace and standalone GUI installs with npm and pnpm each passed the Vitest DOM event and loopback document checks and built with Vite. All 24 mobile fixture tests passed and the pinned Orbit runtime built.
+
+## Workspace Rollup resolution (#243)
+
+- [x] Built the GUI with Vite 6.4.6 and Rollup 4.69.3 after frozen workspace installs with npm and pnpm. Both installs passed 24 mobile fixture tests.
+
+## GUI build dependency (#239)
+
+- [x] Built the legacy GUI with Vite 6.4.6 in four frozen installs (workspace and standalone GUI with npm and pnpm). The pinned Orbit runtime built and all six Chromium history and navigation cases passed.
+
 ## Dependency lockfile consistency (#233)
 
 - [x] Fresh npm and pnpm installs resolved and exercised all five dependency upgrades. Both built the GUI and passed all 24 fixture tests. Chromium passed all five history tests.
