@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 import { webcrypto } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
-import { startFixture } from './server.mjs';
+import { fixtureFor, grantFor } from './test-support.mjs';
 
 const clientScript = await readFile(new URL('./client.js', import.meta.url), 'utf8');
 
@@ -32,12 +32,6 @@ async function until(predicate) {
   assert.fail('Client did not reach the expected observable state.');
 }
 
-async function fixtureFor(t, options) {
-  const fixture = await startFixture({ port: 0, ...options });
-  t.after(() => fixture.close());
-  return fixture;
-}
-
 async function readOracle(fixture) {
   return (await fetch(`${fixture.url}/oracle`, { headers: { Authorization: `Bearer ${fixture.oracleToken}` } })).json();
 }
@@ -58,7 +52,10 @@ async function mount(fixture, { storage = new Map(), intercept, storageOverride,
   const transport = async (path, options) => {
     const body = JSON.parse(options.body);
     requests.push(body);
-    const send = () => fetch(new URL(path, fixture.url), options);
+    const token = grantFor(fixture, body);
+    const send = () => fetch(new URL(path, fixture.url), {
+      ...options, headers: { ...options.headers, Authorization: 'Bearer ' + token }
+    });
     return intercept ? intercept({ body, send, index: requests.length - 1 }) : send();
   };
   const context = vm.createContext({
@@ -183,13 +180,14 @@ test('a lost submit acknowledgement stops with one authoritative submission and 
 test('an explicit stale-revision refusal stops the client before queued submission', async t => {
   const fixture = await fixtureFor(t);
   const client = await mount(fixture);
-  const competing = await fetch(`${fixture.url}/api/operations`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      fixtureId: fixture.fixtureId, operationId: 'competing-writer', kind: 'autosave',
-      accountId: 'alpha', documentId: 'draft-a', baseRevision: 0,
-      payload: { title: 'Other writer', notes: 'Their revision must survive.' }
-    })
+  const operation = {
+    fixtureId: fixture.fixtureId, operationId: 'competing-writer', kind: 'autosave',
+    accountId: 'alpha', documentId: 'draft-a', baseRevision: 0,
+    payload: { title: 'Other writer', notes: 'Their revision must survive.' }
+  };
+  const competing = await fetch(fixture.url + '/api/operations', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + grantFor(fixture, operation) },
+    body: JSON.stringify(operation)
   });
   assert.equal(competing.status, 200);
   client.input('notes', 'Stale data');

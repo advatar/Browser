@@ -165,10 +165,12 @@ export async function startFixture({
   host = '127.0.0.1',
   oracleToken = randomBytes(32).toString('hex'),
   maxOperations = 128,
+  lookupMutationGrant = () => null,
   dropResponseAfterCommit = null
 } = {}) {
   if (!Number.isInteger(port) || port < 0 || port > 65_535
       || !(isIP(host) || host === 'localhost')
+      || typeof lookupMutationGrant !== 'function'
       || typeof oracleToken !== 'string' || !/^[A-Za-z0-9_-]{32,128}$/.test(oracleToken)
       || !Number.isInteger(maxOperations) || maxOperations < 1 || maxOperations > 1_000
       || ![null, 'autosave', 'submit'].includes(dropResponseAfterCommit)) {
@@ -188,10 +190,33 @@ export async function startFixture({
   let droppedResponses = 0;
   let url;
 
-  function commit(operation) {
+  function requireCurrentGrant(operation, authorization) {
+    const token = /^Bearer ([a-f0-9]{64})$/.exec(authorization ?? '')?.[1];
+    if (token && token !== oracleToken) {
+      // Host-owned lookup by opaque handle only. Deletion revokes it immediately.
+      // The handler finishes the check and commit in the same synchronous turn.
+      let grant;
+      try {
+        grant = lookupMutationGrant(token);
+      } catch {
+        throw new FixtureError(503, 'AUTHORITY_UNAVAILABLE', 'Current authorization could not be checked.');
+      }
+      if (grant && Number.isSafeInteger(grant.notBefore) && Number.isSafeInteger(grant.expiresAt)) {
+        const expected = validateOperation(grant.operation);
+        const now = Date.now();
+        if (grant.notBefore <= now && now < grant.expiresAt
+            && expected.operationId === operation.operationId
+            && operationIdentity(expected) === operationIdentity(operation)) return;
+      }
+    }
+    throw new FixtureError(403, 'MUTATION_NOT_AUTHORIZED', 'A current grant for this exact operation is required.');
+  }
+
+  function commit(operation, authorization) {
     if (operation.fixtureId !== fixtureId) {
       throw new FixtureError(409, 'WRONG_FIXTURE', 'This operation belongs to another fixture run.');
     }
+    requireCurrentGrant(operation, authorization);
     const identity = operationIdentity(operation);
     const existing = operations.get(operation.operationId);
     if (existing) {
@@ -264,7 +289,7 @@ export async function startFixture({
           throw new FixtureError(403, 'CROSS_ORIGIN_REQUEST', 'Cross-origin mutations are unavailable.');
         }
         const operation = validateOperation(await readJSON(request));
-        const result = commit(operation);
+        const result = commit(operation, request.headers.authorization);
         if (result.newCommit && dropArmed && operation.kind === dropResponseAfterCommit) {
           dropArmed = false;
           droppedResponses += 1;
