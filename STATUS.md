@@ -1,3 +1,7 @@
+## Workspace Rollup resolution (#243)
+
+- [x] Built the GUI with Vite 6.4.6 and Rollup 4.69.3 after frozen workspace installs with npm and pnpm. Both installs passed 24 mobile fixture tests.
+
 ## GUI build dependency (#239)
 
 - [x] Built the legacy GUI with Vite 6.4.6 in four frozen installs (workspace and standalone GUI with npm and pnpm). The pinned Orbit runtime built and all six Chromium history and navigation cases passed.
