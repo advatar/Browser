@@ -47,6 +47,23 @@ def source_manifest():
             "identity_scope": "exact_python_source_snapshot_not_installed_build_attestation"}
 
 
+def executable_identity(executable, home=None):
+    """Pin a browser binary by digest without publishing the local home path."""
+    if not executable:
+        return {"path": None, "sha256": None}
+    path = Path(executable)
+    home = Path(home) if home is not None else Path.home()
+    try:
+        shown = "~/" + path.resolve().relative_to(home.resolve()).as_posix()
+    except ValueError:
+        shown = path.as_posix()
+    try:
+        digest = sha256(path.read_bytes()) if path.is_file() else None
+    except OSError:
+        digest = None
+    return {"path": shown, "sha256": digest}
+
+
 def probe_browser(executable):
     if not executable or not Path(executable).is_file() or not os.access(executable, os.X_OK):
         return {"status": "blocked", "reason": "browser_executable_unavailable", "version": None}
@@ -124,7 +141,7 @@ def main(argv=None):
     manifest = source_manifest()
     write_new(args.output / "source-manifest.json", canonical(manifest) + b"\n")
     environment = {"python": platform.python_version(), "playwright": importlib.metadata.version("playwright"),
-                   "os": platform.platform(), "machine": platform.machine(), "chromium": args.chromium,
+                   "os": platform.platform(), "machine": platform.machine(), "chromium": executable_identity(args.chromium),
                    "sandbox_required": True, "policy_overrides": False}
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     if args.chromium:

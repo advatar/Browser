@@ -38,6 +38,19 @@ class QualificationEvidenceTests(unittest.TestCase):
                   "production_qualified": False, "os_network_confinement_qualified": False}
         self.assertEqual(self.command(json.dumps(actual).encode(), requires_navigation=True)["status"], "passed")
 
+    def test_executable_identity_hides_home_and_pins_digest(self):
+        with tempfile.TemporaryDirectory() as home:
+            binary = Path(home) / "cache" / "engine"
+            binary.parent.mkdir()
+            binary.write_bytes(b"synthetic engine")
+            identity = qualify.executable_identity(str(binary), home=home)
+            self.assertEqual(identity["path"], "~/cache/engine")
+            self.assertEqual(identity["sha256"], qualify.sha256(b"synthetic engine"))
+            self.assertNotIn(home, json.dumps(identity))
+            missing = qualify.executable_identity(str(Path(home) / "absent"), home=home)
+            self.assertEqual(missing, {"path": "~/absent", "sha256": None})
+        self.assertEqual(qualify.executable_identity(None), {"path": None, "sha256": None})
+
     def test_navigation_result_from_wrong_or_missing_engine_fails(self):
         base = {"status": "passed", "actual_navigation": True,
                 "production_qualified": False, "os_network_confinement_qualified": False}
