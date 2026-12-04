@@ -1,3 +1,7 @@
+## Private-overlay test configuration (#247)
+
+- [x] All four routing tests passed with explicit local adapter fixtures. The disabled-default recorder also passed. Xcode reported five passes and zero skips on macOS.
+
 # Status
 
 ## Shared A2UI layer — #202 (2026-10-14)
