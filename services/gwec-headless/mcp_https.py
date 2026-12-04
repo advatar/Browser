@@ -6,6 +6,7 @@ navigation, delegated authority, company identity, or production admission.
 import argparse
 import hmac
 import json
+import math
 import re
 import secrets
 import ssl
@@ -32,6 +33,8 @@ class FixtureHTTPS(HTTPServer):
             raise ValueError("a high-entropy operator token is required")
         self.tls, self.token, self.factory, self.clock = tls, token, factory, clock
         self.session = None
+        self._last_time = None
+        self._clock_fault = False
         super().__init__(("127.0.0.1", port), Handler)
 
     def get_request(self):
@@ -47,9 +50,28 @@ class FixtureHTTPS(HTTPServer):
         # Do not log request content, credentials, or page data.
         pass
 
-    def current(self):
-        if self.session and self.clock() >= self.session[2]:
+    def checked_time(self):
+        # HTTPServer handles requests serially. A clock fault invalidates all
+        # session state for the lifetime of this receiver, not just one call.
+        if self._clock_fault:
+            return None
+        try:
+            now = self.clock()
+            if type(now) not in (int, float) or not math.isfinite(now):
+                raise ValueError("invalid clock")
+            if self._last_time is not None and now < self._last_time:
+                raise ValueError("backward clock")
+        except Exception:
+            self._clock_fault = True
             self.session = None
+            return None
+        self._last_time = now
+        if self.session is not None and now >= self.session[2]:
+            self.session = None
+        return now
+
+    def current(self):
+        self.checked_time()
         return self.session
 
 
@@ -166,6 +188,14 @@ class Handler(BaseHTTPRequestHandler):
                     or not isinstance(params["clientInfo"].get("version"), str)):
                 self._reply(400)
                 return
+            start = self.server.checked_time()
+            if start is None:
+                self._reply(503)
+                return
+            deadline = start + LIFETIME
+            if not math.isfinite(deadline) or deadline <= start:
+                self._reply(503)
+                return
             try:
                 service = self.server.factory()
                 response = service.handle(request)
@@ -176,7 +206,11 @@ class Handler(BaseHTTPRequestHandler):
                 self._reply(400)
                 return
             sid = secrets.token_urlsafe(32)
-            self.server.session = (sid, service, self.server.clock() + LIFETIME)
+            now = self.server.checked_time()
+            if now is None or now >= deadline:
+                self._reply(503)
+                return
+            self.server.session = (sid, service, deadline)
             self._reply(200, response, session=sid)
             return
         session = self._session()
