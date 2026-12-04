@@ -30,7 +30,8 @@ private struct StubPrivateOverlayRuntimeHealthChecker: PrivateOverlayRuntimeHeal
     }
 }
 
-private actor RecordingPrivateOverlayRuntimeHealthChecker: PrivateOverlayRuntimeHealthChecking {
+@MainActor
+private final class RecordingPrivateOverlayRuntimeHealthChecker: PrivateOverlayRuntimeHealthChecking {
     private var checkedNetworks: [PrivateOverlayNetwork] = []
 
     func check(
@@ -314,7 +315,7 @@ struct dBrowserTests {
             healthChecker: checker
         )
 
-        #expect(await checker.networks().isEmpty)
+        #expect(checker.networks().isEmpty)
         #expect(snapshot.statuses.allSatisfy { $0.endpoint == nil && $0.readiness == .notInstalled })
         #expect(PrivateOverlayAdapterConfiguration.localDefaults.enabledNetworkIDs == Set(
             PrivateOverlayNetwork.allCases.map(\.id)
@@ -690,7 +691,7 @@ struct dBrowserTests {
             "i2p": .verified("I2P deterministic fixture fetched through eepproxy.")
         ])
         let bridge = MobileRuntimeBridge(
-            configuration: RuntimeBridgeConfiguration(),
+            configuration: RuntimeBridgeConfiguration(privateOverlayAdapters: .localDefaults),
             privateOverlayHealthChecker: checker,
             privateOverlayRuntimeManager: manager
         )
@@ -737,7 +738,7 @@ struct dBrowserTests {
             "i2p": .notInstalled("Local I2P eepsite adapter did not respond.")
         ])
         let bridge = MobileRuntimeBridge(
-            configuration: RuntimeBridgeConfiguration(),
+            configuration: RuntimeBridgeConfiguration(privateOverlayAdapters: .localDefaults),
             privateOverlayHealthChecker: checker,
             privateOverlayRuntimeManager: manager
         )
@@ -768,7 +769,7 @@ struct dBrowserTests {
             ]
         )
         let bridge = MobileRuntimeBridge(
-            configuration: RuntimeBridgeConfiguration(),
+            configuration: RuntimeBridgeConfiguration(privateOverlayAdapters: .localDefaults),
             privateOverlayHealthChecker: checker
         )
 
@@ -792,7 +793,7 @@ struct dBrowserTests {
     }
 
     @Test func runtimeBridgeRoutesPrivateOverlaysToLocalAdaptersAndFailsClosed() async {
-        let bridge = MobileRuntimeBridge(configuration: RuntimeBridgeConfiguration())
+        let bridge = MobileRuntimeBridge(configuration: RuntimeBridgeConfiguration(privateOverlayAdapters: .localDefaults))
         let onion = await bridge.resolve("example.onion/private")
         let onionURL = onion.resolvedURLString.flatMap { URLComponents(string: $0) }
         let onionQuery = remoteResolverQueryItems(for: onion.resolvedURLString)

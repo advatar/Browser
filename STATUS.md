@@ -1,3 +1,7 @@
+## Private-overlay test configuration (#247)
+
+- [x] All four routing tests passed with explicit local adapter fixtures. The disabled-default recorder also passed. Xcode reported five passes and zero skips on macOS.
+
 ## Embedded wallet test isolation (#251)
 
 - [x] Mocked wallet tests use per-fixture seeds. The disposable-account Keychain integration test and all 348 macOS unit tests passed with #218 integrated, including the view-model case that explicitly enables its local overlay fixture.
