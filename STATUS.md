@@ -1,3 +1,7 @@
+## GUI build dependency (#239)
+
+- [x] Built the legacy GUI with Vite 6.4.6 in four frozen installs (workspace and standalone GUI with npm and pnpm). The pinned Orbit runtime built and all six Chromium history and navigation cases passed.
+
 ## Dependency lockfile consistency (#233)
 
 - [x] Fresh npm and pnpm installs resolved and exercised all five dependency upgrades. Both built the GUI and passed all 24 fixture tests. Chromium passed all five history tests.
