@@ -62,6 +62,24 @@ class QualificationEvidenceTests(unittest.TestCase):
         good = json.dumps(dict(base, engine="webkit")).encode()
         self.assertEqual(self.command(good, requires_navigation=True, expected_engine="webkit")["status"], "passed")
 
+    def test_native_build_reporting_success_without_runner_fails_closed(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(qualify.platform, "system", return_value="Darwin"), \
+                patch.object(qualify.shutil, "which", return_value="/synthetic/swiftc"), \
+                patch.object(qualify, "run_command",
+                             return_value={"gate": "native_webkit_build", "status": "passed", "reason": None}):
+            gates = qualify.native_webkit_gates(Path(directory), {})
+        self.assertEqual([(g["gate"], g["status"]) for g in gates],
+                         [("native_webkit_build", "failed"), ("actual_navigation_native_webkit", "blocked")])
+        self.assertEqual(gates[0]["reason"], "native_runner_missing_after_build")
+
+    def test_native_gates_blocked_not_passed_off_macos(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(qualify.platform, "system", return_value="Linux"):
+            gates = qualify.native_webkit_gates(Path(directory), {})
+        self.assertEqual({g["status"] for g in gates}, {"blocked"})
+        self.assertEqual({g["reason"] for g in gates}, {"native_webkit_requires_macos"})
+
     def test_webkit_gate_runs_and_failure_blocks_overall_pass(self):
         with tempfile.TemporaryDirectory() as parent:
             destination = Path(parent) / "new-run"

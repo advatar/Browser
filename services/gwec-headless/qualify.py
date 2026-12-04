@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 from playwright.sync_api import Error as BrowserError, sync_playwright
@@ -38,8 +39,8 @@ def write_new(path, data):
 def source_manifest():
     # Closed, explicit source set; logs and prior runs are not executable inputs.
     entries = []
-    for path in sorted([*HERE.glob("*.py"), HERE / "requirements.txt"]):
-        entries.append({"path": path.name, "sha256": sha256(path.read_bytes())})
+    for path in sorted([*HERE.glob("*.py"), *HERE.glob("native_webkit/*.swift"), HERE / "requirements.txt"]):
+        entries.append({"path": path.relative_to(HERE).as_posix(), "sha256": sha256(path.read_bytes())})
     revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=HERE, text=True,
                               capture_output=True, check=True).stdout.strip()
     return {"repository": "advatar/Browser", "base_revision": revision,
@@ -131,6 +132,29 @@ def run_command(name, argv, destination, env, *, timeout=240, requires_tests=Fal
             "log": {"path": logfile, "sha256": sha256(output)}}
 
 
+def native_webkit_gates(output, env):
+    """Build the native WKWebView runner from the pinned source into a temp dir and run the corpus."""
+    names = ["native_webkit_build", "actual_navigation_native_webkit"]
+    swiftc = shutil.which("swiftc")
+    if platform.system() != "Darwin" or swiftc is None:
+        reason = "native_webkit_requires_macos" if platform.system() != "Darwin" else "swift_toolchain_unavailable"
+        return [{"gate": name, "status": "blocked", "reason": reason, "tests_run": 0} for name in names]
+    with tempfile.TemporaryDirectory() as build:
+        runner = Path(build) / "gwec-native-webkit"
+        gate = run_command("native_webkit_build", [swiftc, "-swift-version", "6", "-warnings-as-errors", "-O",
+                           "native_webkit/GWECNativeWebKitNavigation.swift", "-o", str(runner)], output, env,
+                           timeout=600)
+        if gate["status"] == "passed" and not runner.is_file():
+            gate.update(status="failed", reason="native_runner_missing_after_build")
+        if gate["status"] == "passed":
+            gate["runner_sha256"] = sha256(runner.read_bytes())
+            gate["swiftc"] = subprocess.run([swiftc, "--version"], capture_output=True, text=True).stdout.strip()[:200]
+            return [gate, run_command("actual_navigation_native_webkit", [sys.executable, "qualify_navigation.py",
+                    "--approved-owned-fixture-host", "--engine", "native-webkit", "--native-runner", str(runner)],
+                    output, env, requires_navigation=True, expected_engine="native-webkit")]
+        return [gate, {"gate": names[1], "status": "blocked", "reason": "native_runner_build_failed", "tests_run": 0}]
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--approved-owned-fixture-host", required=True, action="store_true")
@@ -166,6 +190,7 @@ def main(argv=None):
     gates.append(run_command("actual_navigation_webkit", [sys.executable, "qualify_navigation.py",
                  "--approved-owned-fixture-host", "--engine", "webkit"], args.output, env,
                  requires_navigation=True, expected_engine="webkit"))
+    gates.extend(native_webkit_gates(args.output, env))
     after = source_manifest()
     source_unchanged = after == manifest
     write_new(args.output / "source-manifest-after.json", canonical(after) + b"\n")
@@ -179,10 +204,12 @@ def main(argv=None):
               "source_unchanged": source_unchanged,
               "actual_navigation": source_unchanged and next(g for g in gates if g["gate"] == "actual_navigation")["status"] == "passed",
               "actual_navigation_webkit": source_unchanged and next(g for g in gates if g["gate"] == "actual_navigation_webkit")["status"] == "passed",
+              "actual_navigation_native_webkit": source_unchanged and next(g for g in gates if g["gate"] == "actual_navigation_native_webkit")["status"] == "passed",
               "webkit_scope": "playwright_pinned_webkit_engine_not_native_WKWebView_app",
+              "native_webkit_scope": "system_WKWebView_runner_not_dBrowser_app_integration",
               "evidence_scope": "owned_fixture", "production_qualified": False, "polar_comparison": "not_run",
               "unqualified_boundaries": ["installed_Kline_authority_and_custody", "Action_release_composition",
-                  "OS_network_confinement", "live_account_journeys", "native_WebKit_equivalence",
+                  "OS_network_confinement", "live_account_journeys", "dBrowser_app_runtime_integration",
                   "physical_device", "hardware_attestation", "multiplayer", "competitive_benchmark"]}
     write_new(args.output / "qualification.json", canonical(report) + b"\n")
     print(json.dumps({"status": status, "report": str(args.output / "qualification.json"),

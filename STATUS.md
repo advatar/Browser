@@ -14,7 +14,8 @@
 - [x] Explicit `--engine`, fail-closed UTF-8 document relay with BOM, `characterSet` oracle, benign dispose race.
 - [x] Separate required `actual_navigation_webkit` gate with engine identity check; unit tests.
 - [x] Unified source-pinned qualification run on both engines retained under `services/gwec-headless/evidence/2026-12-04-m5max/`.
-- [ ] Native WKWebView app runtime on the same corpus (E1 native equivalence).
+- [x] Native system WKWebView runner on the same corpus: exact-document WKContentRuleList + delegate admission, independent-log oracle, mutation control (rules neutralised → oracle fails), native build/navigation gates in `qualify.py`.
+- [ ] dBrowser app runtime integration (BrowserWebView) of the GWEC exact-allowlist policy; physical device.
 
 ## GWEC qualification hardening — #231 (2026-12-03)
 

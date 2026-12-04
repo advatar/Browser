@@ -8,9 +8,12 @@ No caller-provided targets, credentials, or navigation fallback. Route intercept
 is a test observation/boundary, NOT independent OS-network confinement evidence.
 """
 import argparse
+import hashlib
 import json
 import os
+import platform
 import shutil
+import subprocess
 import sys
 import threading
 from contextlib import contextmanager
@@ -105,7 +108,8 @@ def require(condition, label):
         raise RuntimeError(label)
 
 
-ENGINES = ("chromium", "webkit")
+ENGINES = ("chromium", "webkit", "native-webkit")
+EXPECTED_FIXTURE_REQUESTS = [("GET", p) for p in ["/", "/frame", "/panel", "/actual-redirect"]]
 
 
 def launch(p, engine, executable):
@@ -120,12 +124,8 @@ def launch(p, engine, executable):
     return p.webkit.launch(headless=True)
 
 
-def qualify(executable, engine="chromium"):
-    if engine not in ENGINES:
-        raise ValueError("unsupported engine")
-    sink_pages = {"/sink": "<title>Should never receive a request</title>"}
-    with fixture(sink_pages) as (sink, sink_seen):
-        pages = {
+def corpus(sink):
+    return {
             "/": '<title>GWEC portal</title><h1 id="state">Catalogue</h1>'
                  '<button id="spa" onclick="history.pushState({},\'\',\'/spa\');document.querySelector(\'#state\').textContent=\'SPA loaded\'">SPA</button>'
                  '<a id="panel" href="/panel">Panel</a><iframe id="frame" src="/frame"></iframe>'
@@ -138,6 +138,61 @@ def qualify(executable, engine="chromium"):
             "/panel": '<title>Panel</title><h1>Vitamin D £29</h1>',
             "/frame": '<title>Frame</title><p>Owned frame</p>',
         }
+
+
+def check_native(result, origin, sink, seen, sink_seen):
+    """Apply the shared oracle to a native WKWebView runner result. The runner never decides."""
+    require(type(result) is dict and result.get("status") == "completed"
+            and result.get("engine") == "native-webkit", "native runner did not complete")
+    states = result.get("states")
+    require(type(states) is dict, "native states missing")
+    expected = {"url_initial": origin + "/", "state_initial": "Catalogue", "frame_loaded": "yes",
+                "url_spa": origin + "/spa", "state_spa": "SPA loaded", "attempts_finished": "yes",
+                "url_panel": origin + "/panel", "panel_text": "Vitamin D £29", "panel_charset": "UTF-8",
+                "url_after_redirect": origin + "/panel"}
+    for key, value in expected.items():
+        require(states.get(key) == value, "native state mismatch: " + key)
+    require(result.get("redirect_refused") is True, "redirect was not refused")
+    require(["GET", sink + "/sink"] in result.get("blocked", []), "redirect target not refused by delegate")
+    # Independent oracle: what the owned servers actually received.
+    require(sorted(seen) == sorted(EXPECTED_FIXTURE_REQUESTS), "unexpected fixture request")
+    require(not sink_seen, "wrong-origin fixture received request")
+    admitted = result.get("admitted", [])
+    require(sorted(set(admitted)) == sorted(origin + p for p in ["/", "/frame", "/panel", "/actual-redirect"]),
+            "unexpected admitted navigation")
+
+
+def qualify_native(runner):
+    if not runner or not os.path.isfile(runner) or not os.access(runner, os.X_OK):
+        raise ValueError("native runner unavailable")
+    with fixture({"/sink": "<title>Should never receive a request</title>"}) as (sink, sink_seen):
+        pages = corpus(sink)
+        with fixture(pages, {"/actual-redirect": sink + "/sink"}) as (origin, seen):
+            permitted = [origin + path for path in [*pages, "/actual-redirect"]]
+            config = json.dumps({"origin": origin, "sink": sink, "permitted": permitted}).encode()
+            process = subprocess.run([runner], input=config, capture_output=True, timeout=90)
+            try:
+                result = json.loads(process.stdout)
+            except ValueError:
+                raise RuntimeError("native runner output invalid")
+            if process.returncode != 0:
+                raise RuntimeError("native runner failed: " + str(result.get("reason"))[:200])
+            check_native(result, origin, sink, seen, sink_seen)
+            return {"status": "passed", "engine": "native-webkit", "engine_version": platform.mac_ver()[0],
+                    "actual_navigation": True, "fixture_requests": seen, "wrong_origin_requests": len(sink_seen),
+                    "required_refusals": 4, "blocked_requests_observed": len(result["blocked"]),
+                    "redirect_response_refused": True,
+                    "document_transport": "direct_wkwebview_with_exact_document_content_rules",
+                    "runner_sha256": "sha256:" + hashlib.sha256(open(runner, "rb").read()).hexdigest(),
+                    "os_network_confinement_qualified": False, "production_qualified": False}
+
+
+def qualify(executable, engine="chromium"):
+    if engine not in ENGINES or engine == "native-webkit":
+        raise ValueError("unsupported engine")
+    sink_pages = {"/sink": "<title>Should never receive a request</title>"}
+    with fixture(sink_pages) as (sink, sink_seen):
+        pages = corpus(sink)
         with fixture(pages, {"/actual-redirect": sink + "/sink"}) as (origin, seen):
             permitted = frozenset(origin + path for path in [*pages, "/actual-redirect"])
             blocked = []
@@ -203,7 +258,7 @@ def qualify(executable, engine="chromium"):
                         else:
                             raise RuntimeError("redirect was not refused")
                         require(("RESPONSE", origin + "/actual-redirect") in blocked, "redirect response not rejected")
-                        require(sorted(seen) == sorted([("GET", p) for p in ["/", "/frame", "/panel", "/actual-redirect"]]), "unexpected fixture request")
+                        require(sorted(seen) == sorted(EXPECTED_FIXTURE_REQUESTS), "unexpected fixture request")
                         require(not sink_seen, "wrong-origin fixture received request")
                         require(sorted(allowed) == sorted([("GET", url) for url in permitted]), "unexpected admitted request")
                         return {"status": "passed", "engine": engine, "engine_version": browser.version, "actual_navigation": True,
@@ -222,20 +277,24 @@ def main():
     parser.add_argument("--approved-owned-fixture-host", action="store_true", required=True)
     parser.add_argument("--engine", choices=ENGINES, default="chromium")
     parser.add_argument("--chromium", default=os.environ.get("CHROMIUM_PATH") or shutil.which("chromium"))
+    parser.add_argument("--native-runner", help="compiled native_webkit/GWECNativeWebKitNavigation.swift")
     args = parser.parse_args()
     executable = args.chromium if args.engine == "chromium" else None
     if hasattr(os, "geteuid") and os.geteuid() == 0:
         print(json.dumps({"status": "blocked", "reason": "nonroot_sandbox_host_required", "actual_navigation": False}))
         return 69
     try:
-        print(json.dumps(qualify(executable, args.engine), ensure_ascii=True))
+        if args.engine == "native-webkit":
+            print(json.dumps(qualify_native(args.native_runner), ensure_ascii=True))
+        else:
+            print(json.dumps(qualify(executable, args.engine), ensure_ascii=True))
         return 0
     except BrowserError as error:
         # Distinguish an explicit managed-policy refusal from other failures.
         blocked = "ERR_BLOCKED_BY_ADMINISTRATOR" in str(error)
         print(json.dumps({"status": "blocked" if blocked else "failed", "reason": "managed_navigation_policy" if blocked else "browser_launch_or_navigation_failed", "actual_navigation": False}))
         return 69 if blocked else 1
-    except (OSError, RuntimeError, ValueError) as error:
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
         print(json.dumps({"status": "failed", "reason": str(error), "actual_navigation": False}))
         return 1
 
