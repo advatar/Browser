@@ -1,3 +1,7 @@
+## Pinned principal vector (#176)
+
+- [x] Bound principal-v1 to the source and envelope SHA-256 digests at ActiveChain 2befc06b. The real 288-byte vector passed and unpinned or substituted envelopes were refused. All 12 sandbox tests passed.
+
 ## GUI test runner upgrades (#245)
 
 - [x] Vitest 4.1.11 passed the browser storage regression, V8 coverage, HTTP test UI and Vite build checks in npm and pnpm workspace and standalone installs on Node 26.10.0.

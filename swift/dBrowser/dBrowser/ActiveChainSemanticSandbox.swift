@@ -30,7 +30,9 @@ struct ActiveChainSandboxConfiguration: Codable, Equatable {
             "light-client-v1",
             "external-anchor-v1"
         ],
+        vectorSHA256: ["principal-v1": "dbc1798c7523dcfb1a94a3a81c05b15db709835beab9efef62b8378ffdb17aaf"],
         vectorSourceSHA256: [
+            "principal-v1": "0310a43dacc5c0d1f4be0102d48d1d69c2c072b563f054399633f3595836d78b",
             "dbrowser-wallet-abi-v1": "ca3af1e9b97823f74687be5900e766a34243a8c49541d58ce37a102c0ebc59a2",
             "dbrowser-verifier-sdk-v1": "434b39f4579af807e69fffb1e439d13c83bb93580576bff72b7f48142fc17340",
             "dbrowser-development-rpc-v1": "8570e146682ed02640f0f75561128bfae777aad80a2e9080845b4b4038423320",
@@ -337,9 +339,10 @@ struct ActiveChainCanonicalVectorVerifier {
         guard fields["vector"] == expectedVectorID else { throw ActiveChainVectorError.missingField("vector") }
         guard let type = fields["type_tag"], let version = fields["schema_version"],
               let envelopeHex = fields["envelope_hex"] else { throw ActiveChainVectorError.missingField("envelope") }
-        guard let typeTag = UInt16(type.dropFirst(2), radix: 16), let schemaVersion = UInt16(version),
+        guard envelopeHex.utf8.count <= 2 * 256 * 1024 else { throw ActiveChainVectorError.tooLarge }
+        guard type.hasPrefix("0x"), type.utf8.count == 6,
+              let typeTag = UInt16(type.dropFirst(2), radix: 16), let schemaVersion = UInt16(version),
               let envelope = Data(hexString: envelopeHex) else { throw ActiveChainVectorError.invalidHex }
-        guard envelope.count <= 256 * 1024 else { throw ActiveChainVectorError.tooLarge }
         guard envelope.count >= 5 else { throw ActiveChainVectorError.invalidEnvelope }
         guard envelope[0] == UInt8(typeTag >> 8), envelope[1] == UInt8(typeTag & 0xff),
               envelope[2] == UInt8(schemaVersion >> 8), envelope[3] == UInt8(schemaVersion & 0xff) else {
@@ -359,19 +362,26 @@ struct ActiveChainCanonicalVectorVerifier {
             if shift > 28 { throw ActiveChainVectorError.invalidEnvelope }
         }
         guard cursor + bodyLength == envelope.count else { throw ActiveChainVectorError.trailingBytes }
-        if let expectedHash = configuration.vectorSHA256[expectedVectorID],
-           SHA256.hash(data: envelope).hexString != expectedHash { throw ActiveChainVectorError.hashMismatch }
+        guard let expectedHash = configuration.vectorSHA256[expectedVectorID],
+              SHA256.hash(data: envelope).hexString == expectedHash else { throw ActiveChainVectorError.hashMismatch }
         return ActiveChainCanonicalVector(id: expectedVectorID, typeTag: typeTag, schemaVersion: schemaVersion, envelope: envelope)
     }
 }
 
 private extension Data {
     init?(hexString: String) {
-        guard hexString.count % 2 == 0 else { return nil }
-        self.init((0..<hexString.count / 2).compactMap { index in
-            let start = hexString.index(hexString.startIndex, offsetBy: index * 2)
-            return UInt8(hexString[start..<hexString.index(start, offsetBy: 2)], radix: 16)
-        })
+        let bytes = hexString.utf8
+        guard bytes.count.isMultiple(of: 2) else { return nil }
+        self.init()
+        reserveCapacity(bytes.count / 2)
+        var index = bytes.startIndex
+        while index < bytes.endIndex {
+            let end = bytes.index(index, offsetBy: 2)
+            let pair = String(decoding: bytes[index..<end], as: UTF8.self)
+            guard pair.allSatisfy(\.isHexDigit), let byte = UInt8(pair, radix: 16) else { return nil }
+            append(byte)
+            index = end
+        }
     }
 }
 
