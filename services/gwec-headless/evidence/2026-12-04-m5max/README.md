@@ -1,6 +1,6 @@
-# Actual Chromium + WebKit navigation qualification — local M5 Max, 4 December 2026
+# Actual Chromium, WebKit and native WKWebView navigation qualification — local M5 Max, 4 December 2026
 
-Scope: Browser #258, #256, E1 #223, #228, programme #222. Owned loopback fixtures only. This is component-level actual browser navigation, not installed Kline/Action authority, OS network confinement, native WKWebView equivalence or production qualification.
+Scope: Browser #258, #256, E1 #223, #228, programme #222. Owned loopback fixtures only. This is component-level actual browser navigation, not installed Kline/Action authority, OS network confinement, dBrowser app runtime integration or production qualification.
 
 ## Host and pins
 
@@ -33,6 +33,14 @@ python qualify.py --approved-owned-fixture-host --output <new-dir> --chromium "$
 
 Before the fix (source `30349e4` + engine flag only) WebKit failed `panel mismatch`: the page rendered `Vitamin D Â£29`. An isolated probe showed Playwright WebKit ignores the charset of any `route.fulfill` response (both `content_type=` and `headers=` forms), while Chromium honours it. The relay now refuses documents that do not declare exactly `text/html; charset=utf-8` with a valid UTF-8 body and prefixes a UTF-8 BOM, which takes precedence in HTML encoding sniffing and is removed by the decoder. A WebKit-only `TargetClosedError` from `response.dispose()` after `goto()` rejection is tolerated; routes remain installed until context close.
 
+## Native WKWebView (run 2, source `778ac642b147f9560ecb3091db906a996d5f9cb2`)
+
+`qualification-run-native/`: unified qualifier exit 0, **8/8 gates passed** — boundaries (27 tests), sandboxed Chromium start, browser components (10), Chromium, Playwright WebKit, native runner build (Apple Swift 6.4.2, `-swift-version 6 -warnings-as-errors -O`, runner `sha256:00baf517ab0579ad1ad0e7bd7499a0a4d06f8616fc2a87423b1b77f294b7e280`, byte-identical to an independent earlier build), **native system WKWebView actual navigation** (macOS 27.2.1), source unchanged. Full suite 45/45 OK (`full-suite-native.log`).
+
+The native runner (`native_webkit/GWECNativeWebKitNavigation.swift`) loads the same corpus directly (no fulfil relay) in a non-persistent `WKWebView`, enforcing the exact allowlist with a compiled `WKContentRuleList` (block all; re-admit only exact permitted URLs as documents) and navigation-delegate admission (GET to exact permitted URL; 200 `text/html` responses). Same independent oracle: exactly 4 approved GETs, 0 sink requests, POST/unapproved GET/cross-origin fetch never reached a server, redirect target refused by the delegate, panel text and `characterSet` correct.
+
+**Mutation control:** rebuilding the runner with the block-all rule neutralised makes the qualifier fail (`unexpected fixture request`, exit 1), so the pass depends on the enforcement rather than on the runner's own report.
+
 ## Not established
 
-Native WKWebView app on the same corpus; OS-wide egress confinement; workers/WebSockets beyond being disabled; downloads/uploads; authenticated sessions; installed Kline/Action authority and custody; hosted CI (not enabled or dispatched); physical device; hardware attestation; Polar comparison.
+dBrowser app runtime (`BrowserWebView`) integration of this exact-allowlist policy; physical iOS device; OS-wide egress confinement; workers/WebSockets beyond being disabled; downloads/uploads; authenticated sessions; installed Kline/Action authority and custody; hosted CI (not enabled or dispatched); physical device; hardware attestation; Polar comparison.
