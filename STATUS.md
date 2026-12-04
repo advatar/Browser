@@ -1,4 +1,40 @@
+## GUI DOM environment (#244)
+
+- [x] Verified jsdom 30.1.3 and undici 8.14.0 in four frozen installs on Node 24.23.0. Workspace and standalone GUI installs with npm and pnpm each passed the Vitest DOM event and loopback document checks and built with Vite. All 24 mobile fixture tests passed and the pinned Orbit runtime built.
+
+## Workspace Rollup resolution (#243)
+
+- [x] Built the GUI with Vite 6.4.6 and Rollup 4.69.3 after frozen workspace installs with npm and pnpm. Both installs passed 24 mobile fixture tests.
+
+## GUI build dependency (#239)
+
+- [x] Built the legacy GUI with Vite 6.4.6 in four frozen installs (workspace and standalone GUI with npm and pnpm). The pinned Orbit runtime built and all six Chromium history and navigation cases passed.
+
+## Dependency lockfile consistency (#233)
+
+- [x] Fresh npm and pnpm installs resolved and exercised all five dependency upgrades. Both built the GUI and passed all 24 fixture tests. Chromium passed all five history tests.
+
+## #219 — Current authorization for fixture mutations
+
+The shared mutation handler requires a current exact grant for autosave, Submit and receipt replay. Local Node and desktop WebKit tests compared complete independent oracle snapshots before and after refusals.
+
 # Status
+
+## Mobile browser acceptance fixture — #209 (2026-11-06)
+
+- [x] Add owned synthetic source/form pages with input-triggered autosave and stable mobile browser selectors.
+- [x] Bind fixture operations to exact inputs; test replay, conflicts, stale revisions and response loss after commit.
+- [x] Keep provider readback behind a separate read-only oracle credential; bound inputs/state and test isolation.
+- [x] Add explicit fixture commands, focused CI and actual-HTTP regression tests.
+- [x] Publish scoped source and verification evidence for review on `feat/209-mobile-browser-fixture`; the published tree matches the locally tested source.
+- Local verification: Node v24.22.1; `npm run check:mobile-browser-fixture` and all 21 tests in `npm run test:mobile-browser-fixture` pass. Workflow YAML parses; independent code review found no remaining fixture-scope blocker.
+- Native WebKit and iOS simulator/device qualification are tracked in [#210](https://github.com/advatar/Browser/issues/210). App suspension and real authorization integration remain unqualified by this fixture.
+
+## Shared A2UI layer — #202 (2026-10-14)
+
+- [x] Pin `a2ui-swift` to the shared `advatar/a2ui-swift@57d4244` (UIK UniversalA2UI, advatar/UniversalInteractionKit#89); drop the orphaned upstream `c98cdcc` pin and swift-foundation-icu.
+- [x] Link `UniversalA2UI` and render the A2UI token preview with the shared theme.
+- [x] dBrowser app builds on macOS against the fork pin (`xcodebuild build`, scheme dBrowser). The unit test target does not compile because of a pre-existing actor-isolation error in `dBrowserTests.swift:27`, unrelated to this change and tracked separately, so no unit tests ran.
 
 ## Strawberry Gap Closure
 
