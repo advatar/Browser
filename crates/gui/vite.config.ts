@@ -42,6 +42,8 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    // Let jsdom provide origin-scoped storage in test workers.
+    execArgv: ['--no-experimental-webstorage'],
     clearMocks: true,
     restoreMocks: true,
   },

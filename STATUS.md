@@ -2,7 +2,50 @@
 
 - [x] All four routing tests passed with explicit local adapter fixtures. The disabled-default recorder also passed. Xcode reported five passes and zero skips on macOS.
 
+## Embedded wallet test isolation (#251)
+
+- [x] Mocked wallet tests use per-fixture seeds. The disposable-account Keychain integration test and all 348 macOS unit tests passed with #218 integrated, including the view-model case that explicitly enables its local overlay fixture.
+
+## Pinned principal vector (#176)
+
+- [x] Bound principal-v1 to the source and envelope SHA-256 digests at ActiveChain 2befc06b. The real 288-byte vector passed and unpinned or substituted envelopes were refused. All 12 sandbox tests passed.
+
+## GUI test runner upgrades (#245)
+
+- [x] Vitest 4.1.11 passed the browser storage regression, V8 coverage, HTTP test UI and Vite build checks in npm and pnpm workspace and standalone installs on Node 26.10.0.
+- [x] Vitest 5.0.4 passed the same four install checks on Node 24.23.0, including refusal of unauthenticated UI requests and an authenticated UI load. Both GUI layouts passed the TypeScript and Vite production build. The storage test also passed on Node 26.
+
+## GUI DOM environment (#244)
+
+- [x] Verified jsdom 30.1.3 and undici 8.14.0 in four frozen installs on Node 24.23.0. Workspace and standalone GUI installs with npm and pnpm each passed the Vitest DOM event and loopback document checks and built with Vite. All 24 mobile fixture tests passed and the pinned Orbit runtime built.
+
+## Workspace Rollup resolution (#243)
+
+- [x] Built the GUI with Vite 6.4.6 and Rollup 4.69.3 after frozen workspace installs with npm and pnpm. Both installs passed 24 mobile fixture tests.
+
+## GUI build dependency (#239)
+
+- [x] Built the legacy GUI with Vite 6.4.6 in four frozen installs (workspace and standalone GUI with npm and pnpm). The pinned Orbit runtime built and all six Chromium history and navigation cases passed.
+
+## Dependency lockfile consistency (#233)
+
+- [x] Fresh npm and pnpm installs resolved and exercised all five dependency upgrades. Both built the GUI and passed all 24 fixture tests. Chromium passed all five history tests.
+
+## #219 — Current authorization for fixture mutations
+
+The shared mutation handler requires a current exact grant for autosave, Submit and receipt replay. Local Node and desktop WebKit tests compared complete independent oracle snapshots before and after refusals.
+
 # Status
+
+## Mobile browser acceptance fixture — #209 (2026-11-06)
+
+- [x] Add owned synthetic source/form pages with input-triggered autosave and stable mobile browser selectors.
+- [x] Bind fixture operations to exact inputs; test replay, conflicts, stale revisions and response loss after commit.
+- [x] Keep provider readback behind a separate read-only oracle credential; bound inputs/state and test isolation.
+- [x] Add explicit fixture commands, focused CI and actual-HTTP regression tests.
+- [x] Publish scoped source and verification evidence for review on `feat/209-mobile-browser-fixture`; the published tree matches the locally tested source.
+- Local verification: Node v24.22.1; `npm run check:mobile-browser-fixture` and all 21 tests in `npm run test:mobile-browser-fixture` pass. Workflow YAML parses; independent code review found no remaining fixture-scope blocker.
+- Native WebKit and iOS simulator/device qualification are tracked in [#210](https://github.com/advatar/Browser/issues/210). App suspension and real authorization integration remain unqualified by this fixture.
 
 ## Shared A2UI layer — #202 (2026-10-14)
 
