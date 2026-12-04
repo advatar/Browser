@@ -1,7 +1,7 @@
 ## GUI test runner upgrades (#245)
 
 - [x] Vitest 4.1.11 passed the browser storage regression, V8 coverage, HTTP test UI and Vite build checks in npm and pnpm workspace and standalone installs on Node 26.10.0.
-- [ ] Qualify the Vitest 5 upgrade with the same checks.
+- [x] Vitest 5.0.4 passed the same four install checks on Node 24.23.0, including refusal of unauthenticated UI requests and an authenticated UI load. Both GUI layouts passed the TypeScript and Vite production build. The storage test also passed on Node 26.
 
 ## GUI DOM environment (#244)
 
