@@ -1,3 +1,7 @@
+## Dependency lockfile consistency (#233)
+
+- [ ] Align the five pending npm upgrades with pnpm and exercise them in both frontend installs.
+
 ## #219 — Current authorization for fixture mutations
 
 The shared mutation handler requires a current exact grant for autosave, Submit and receipt replay. Local Node and desktop WebKit tests compared complete independent oracle snapshots before and after refusals.
