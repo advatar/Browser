@@ -457,7 +457,7 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
         lastError: "Aptos Move light-client service not checked yet."
     )
     @Published private(set) var chainTrustSnapshot: ChainTrustRegistry
-    private let walletSeedStore = KeychainWalletSeedStore()
+    private let walletSeedStore: any WalletSeedProviding
     private static let embeddedWalletSeedAccount = "embedded-browser-wallet"
     private var retainedEmbeddedWalletProfile: EmbeddedWalletProfile?
     private var downloadTasks: [UUID: Task<Void, Never>] = [:]
@@ -486,8 +486,10 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
         suiMoveLightClientServiceClient: MoveLightClientServiceClient? = nil,
         aptosMoveLightClientServiceClient: MoveLightClientServiceClient? = nil,
         privateOverlayHealthChecker: (any PrivateOverlayRuntimeHealthChecking)? = nil,
-        privateOverlayRuntimeManager: (any PrivateOverlayRuntimeManaging)? = nil
+        privateOverlayRuntimeManager: (any PrivateOverlayRuntimeManaging)? = nil,
+        walletSeedStore: any WalletSeedProviding = KeychainWalletSeedStore()
     ) {
+        self.walletSeedStore = walletSeedStore
         self.configuration = configuration
         self.afmServicesClient = afmServicesClient ?? AFMServicesClient(configuration: configuration.afmServices)
         self.llmRouterServiceClient = llmRouterServiceClient ?? LLMRouterServiceClient(configuration: configuration.llmRouter)
