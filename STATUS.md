@@ -1,3 +1,7 @@
+## Embedded wallet test isolation (#251)
+
+- [x] Mocked wallet tests use per-fixture seeds. The disposable-account Keychain integration test and all 348 macOS unit tests passed with #218 integrated, including the view-model case that explicitly enables its local overlay fixture.
+
 ## Pinned principal vector (#176)
 
 - [x] Bound principal-v1 to the source and envelope SHA-256 digests at ActiveChain 2befc06b. The real 288-byte vector passed and unpinned or substituted envelopes were refused. All 12 sandbox tests passed.

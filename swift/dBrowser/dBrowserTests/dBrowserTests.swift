@@ -13,6 +13,12 @@ import UniversalInteractionKit
 @preconcurrency import WebKit
 @testable import dBrowser
 
+private struct FixtureWalletSeedStore: WalletSeedProviding {
+    let seed = WalletSeedFactory.generateSeedHex()
+
+    func loadOrCreateSeed(account: String) -> String { seed }
+}
+
 private struct StubPrivateOverlayRuntimeHealthChecker: PrivateOverlayRuntimeHealthChecking {
     var results: [String: PrivateOverlayRuntimeProbeResult]
 
@@ -3998,7 +4004,8 @@ struct dBrowserTests {
             llmGatewayServiceClient: LLMGatewayServiceClient(
                 configuration: harness.configuration,
                 session: harness.session
-            )
+            ),
+            walletSeedStore: FixtureWalletSeedStore()
         )
         _ = await bridge.createEmbeddedWallet(label: "Gateway token wallet")
         let model = makeIsolatedBrowserViewModel(runtimeBridge: bridge)
@@ -4063,7 +4070,8 @@ struct dBrowserTests {
             llmGatewayServiceClient: LLMGatewayServiceClient(
                 configuration: harness.configuration,
                 session: harness.session
-            )
+            ),
+            walletSeedStore: FixtureWalletSeedStore()
         )
         _ = await bridge.createEmbeddedWallet(label: "Gateway token wallet")
         let model = makeIsolatedBrowserViewModel(runtimeBridge: bridge)
@@ -5110,7 +5118,7 @@ struct dBrowserTests {
 
     @MainActor
     @Test func runtimeBridgeProvidesCopilotWalletAndDownloadSurfaces() async {
-        let bridge = MobileRuntimeBridge()
+        let bridge = makeWalletTestBridge()
 
         let copilot = await bridge.runCopilot(CopilotRunRequest(prompt: "Summarize this page", pageURLString: "https://example.com"))
         #expect(copilot.mode == .local)
@@ -5251,9 +5259,11 @@ struct dBrowserTests {
 
     @MainActor
     @Test func runtimeBridgeWalletExplorerPreviewsAndRecordsPolicyReceipts() async {
-        let bridge = MobileRuntimeBridge()
+        let seedStore = FixtureWalletSeedStore()
+        let bridge = makeWalletTestBridge(seedStore: seedStore)
 
         let connected = await bridge.createEmbeddedWallet(label: "Test embedded wallet")
+        #expect(bridge.walletPortfolio.embeddedWallet?.seedFingerprint == String(WalletPolicyEngine.sha256Hex(seedStore.seed).prefix(16)))
         #expect(connected.isConnected)
         #expect(connected.address?.hasPrefix("0x") == true)
         #expect(connected.explorerURLString?.contains("etherscan.io/address") == true)
@@ -5290,7 +5300,7 @@ struct dBrowserTests {
 
     @MainActor
     @Test func runtimeBridgeWalletPolicyRejectsInvalidTransfersAndRequiresApprovalAboveLimit() async {
-        let bridge = MobileRuntimeBridge()
+        let bridge = makeWalletTestBridge()
         let disconnectedPreview = await bridge.previewWalletTransfer(
             WalletTransferRequest(amount: Decimal(1), destination: "0xabc", reason: "Disconnected")
         )
@@ -5337,7 +5347,7 @@ struct dBrowserTests {
 
     @MainActor
     @Test func brokeredWalletTransactionContractsEnforceSigningAndBroadcastPermissions() async {
-        let bridge = MobileRuntimeBridge()
+        let bridge = makeWalletTestBridge()
         _ = await bridge.createEmbeddedWallet(label: "Contract wallet")
         let principal = LocalCapabilityPrincipal(id: "travel-booker", name: "Travel Booker", kind: .a2uiApp)
         let destination = bridge.walletPortfolio.activeAccount?.address ?? "0x1111111111111111111111111111111111111111"
@@ -8851,7 +8861,8 @@ struct dBrowserTests {
 
     @MainActor
     @Test func privateOverlayNavigationUsesEphemeralAdapterAndSkipsLocalTraces() async {
-        let model = makeIsolatedBrowserViewModel()
+        let bridge = MobileRuntimeBridge(configuration: RuntimeBridgeConfiguration(privateOverlayAdapters: .localDefaults))
+        let model = makeIsolatedBrowserViewModel(runtimeBridge: bridge)
 
         model.navigate("example.onion/private")
 
@@ -13013,7 +13024,7 @@ struct dBrowserTests {
 
     @MainActor
     @Test func runtimeBridgeSurfacesWalletControlPlanePrincipalsAndGrants() async {
-        let bridge = MobileRuntimeBridge()
+        let bridge = makeWalletTestBridge()
         let initialWalletFeature = bridge.featureStates.first { $0.feature == .wallet }
 
         #expect(bridge.walletPortfolio.controlPlane.humanPrincipals.count == 1)
@@ -13251,7 +13262,7 @@ struct dBrowserTests {
 
     @MainActor
     @Test func hyperactiveWebPaymentAuthorizationUsesWalletPolicyReceipt() async {
-        let bridge = MobileRuntimeBridge()
+        let bridge = makeWalletTestBridge()
         _ = await bridge.createEmbeddedWallet(label: "Hyperactive test wallet")
         let model = makeIsolatedBrowserViewModel(runtimeBridge: bridge)
         let requirement = X402PaymentRequirement(
@@ -13282,7 +13293,7 @@ struct dBrowserTests {
 
     @MainActor
     @Test func hyperactiveWebPaymentAuthorizationFailsClosedAboveWalletPolicyLimit() async {
-        let bridge = MobileRuntimeBridge()
+        let bridge = makeWalletTestBridge()
         _ = await bridge.createEmbeddedWallet(label: "Hyperactive test wallet")
         let model = makeIsolatedBrowserViewModel(runtimeBridge: bridge)
         let requirement = X402PaymentRequirement(
@@ -13366,7 +13377,7 @@ struct dBrowserTests {
 
     @MainActor
     @Test func browserViewModelCreatesEmbeddedWallet() async {
-        let model = BrowserViewModel()
+        let model = makeIsolatedBrowserViewModel(runtimeBridge: makeWalletTestBridge())
 
         #expect(model.walletPortfolio.isConnected == false)
         await model.createEmbeddedWallet(label: "Swift native wallet")
@@ -13530,6 +13541,11 @@ struct dBrowserTests {
                 canGoForward: tab.canGoForward
             )
         )
+    }
+
+    @MainActor
+    private func makeWalletTestBridge(seedStore: FixtureWalletSeedStore? = nil) -> MobileRuntimeBridge {
+        MobileRuntimeBridge(configuration: RuntimeBridgeConfiguration(), walletSeedStore: seedStore ?? FixtureWalletSeedStore())
     }
 
     @MainActor
