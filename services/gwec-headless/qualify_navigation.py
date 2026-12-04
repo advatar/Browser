@@ -1,4 +1,8 @@
-"""Opt-in actual Chromium navigation qualification on two owned loopback fixtures.
+"""Opt-in actual Chromium or WebKit navigation qualification on two owned loopback fixtures.
+
+The same fixture corpus and oracle run for every engine; an engine is never
+substituted for another. Playwright WebKit is the pinned WebKit engine build, not
+the native WKWebView app runtime.
 
 No caller-provided targets, credentials, or navigation fallback. Route interception
 is a test observation/boundary, NOT independent OS-network confinement evidence.
@@ -63,12 +67,62 @@ def admit_document(url, method, resource_type, is_navigation, permitted):
             and url in permitted)
 
 
+UTF8_BOM = b"\xef\xbb\xbf"
+MAX_DOCUMENT = 256 * 1024
+
+
+def document_body(status, content_type, body):
+    """Return bytes to fulfill for an admitted owned document, or None to refuse.
+
+    Only a 200 text/html document that explicitly declares UTF-8 is relayed.
+    Playwright WebKit ignores the charset of a fulfilled response, so the
+    declared encoding is made authoritative in-band with a UTF-8 byte order mark
+    (highest precedence in HTML encoding sniffing, removed by the decoder). The
+    body must already be valid UTF-8; nothing else is rewritten.
+    """
+    if status != 200 or not isinstance(content_type, str) or not isinstance(body, bytes):
+        return None
+    parts = [part.strip() for part in content_type.split(";")]
+    params = {}
+    for part in parts[1:]:
+        key, sep, value = part.partition("=")
+        if not sep or key.strip().lower() in params:
+            return None
+        params[key.strip().lower()] = value.strip().strip('"').lower()
+    if parts[0].lower() != "text/html" or set(params) != {"charset"} or params["charset"] != "utf-8":
+        return None
+    if len(body) > MAX_DOCUMENT:
+        return None
+    try:
+        body.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    return body if body.startswith(UTF8_BOM) else UTF8_BOM + body
+
+
 def require(condition, label):
     if not condition:
         raise RuntimeError(label)
 
 
-def qualify(executable):
+ENGINES = ("chromium", "webkit")
+
+
+def launch(p, engine, executable):
+    if engine not in ENGINES:
+        raise ValueError("unsupported engine")
+    if engine == "chromium":
+        # Do not disable Chromium's sandbox or change enterprise policy.
+        return p.chromium.launch(headless=True, executable_path=executable, chromium_sandbox=True)
+    if executable is not None:
+        raise ValueError("WebKit uses only the pinned Playwright build")
+    # Default WebKit launch only; no sandbox or policy options are changed.
+    return p.webkit.launch(headless=True)
+
+
+def qualify(executable, engine="chromium"):
+    if engine not in ENGINES:
+        raise ValueError("unsupported engine")
     sink_pages = {"/sink": "<title>Should never receive a request</title>"}
     with fixture(sink_pages) as (sink, sink_seen):
         pages = {
@@ -89,8 +143,7 @@ def qualify(executable):
             blocked = []
             allowed = []
             with sync_playwright() as p:
-                # Do not disable Chromium's sandbox or change enterprise policy.
-                browser = p.chromium.launch(headless=True, executable_path=executable, chromium_sandbox=True)
+                browser = launch(p, engine, executable)
                 try:
                     context = browser.new_context(service_workers="block", accept_downloads=False)
                     try:
@@ -104,19 +157,23 @@ def qualify(executable):
                                 # only a successful bounded HTML response.
                                 response = route.fetch(max_redirects=0, timeout=4000)
                                 try:
-                                    content_type = response.headers.get("content-type", "").split(";")[0]
-                                    if response.status != 200 or content_type != "text/html":
-                                        blocked.append(("RESPONSE", req.url))
-                                        route.abort()
-                                        return
-                                    body = response.body()
-                                    if len(body) > 256 * 1024:
+                                    body = None
+                                    if response.status == 200:
+                                        body = document_body(response.status, response.headers.get("content-type"), response.body())
+                                    if body is None:
                                         blocked.append(("RESPONSE", req.url))
                                         route.abort()
                                         return
                                     route.fulfill(status=200, content_type="text/html; charset=utf-8", body=body)
                                 finally:
-                                    response.dispose()
+                                    try:
+                                        response.dispose()
+                                    except BrowserError as error:
+                                        if type(error).__name__ != "TargetClosedError":
+                                            raise
+                                        # WebKit can reject goto() after abort() but before this
+                                        # cleanup; routes stay installed until close, so the only
+                                        # thing skipped is releasing an already-closed buffer.
                             else:
                                 blocked.append((req.method, req.url))
                                 route.abort()
@@ -137,6 +194,7 @@ def qualify(executable):
                         require(("GET", origin + "/redirect") in blocked, "unapproved route not intercepted")
                         page.locator("#panel").click(timeout=3000)
                         page.wait_for_url(origin + "/panel", timeout=5000)
+                        require(page.evaluate("document.characterSet") == "UTF-8", "panel encoding mismatch")
                         require(page.locator("h1").inner_text() == "Vitamin D £29", "panel mismatch")
                         try:
                             page.goto(origin + "/actual-redirect", wait_until="load", timeout=5000)
@@ -148,7 +206,7 @@ def qualify(executable):
                         require(sorted(seen) == sorted([("GET", p) for p in ["/", "/frame", "/panel", "/actual-redirect"]]), "unexpected fixture request")
                         require(not sink_seen, "wrong-origin fixture received request")
                         require(sorted(allowed) == sorted([("GET", url) for url in permitted]), "unexpected admitted request")
-                        return {"status": "passed", "engine": browser.version, "actual_navigation": True,
+                        return {"status": "passed", "engine": engine, "engine_version": browser.version, "actual_navigation": True,
                                 "fixture_requests": seen, "wrong_origin_requests": len(sink_seen),
                                 "required_refusals": 4, "blocked_requests_observed": len(blocked),
                                 "redirect_response_refused": True, "document_transport": "exact_get_no_redirect_fetch_and_fulfill",
@@ -162,20 +220,22 @@ def qualify(executable):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--approved-owned-fixture-host", action="store_true", required=True)
+    parser.add_argument("--engine", choices=ENGINES, default="chromium")
     parser.add_argument("--chromium", default=os.environ.get("CHROMIUM_PATH") or shutil.which("chromium"))
     args = parser.parse_args()
+    executable = args.chromium if args.engine == "chromium" else None
     if hasattr(os, "geteuid") and os.geteuid() == 0:
         print(json.dumps({"status": "blocked", "reason": "nonroot_sandbox_host_required", "actual_navigation": False}))
         return 69
     try:
-        print(json.dumps(qualify(args.chromium), ensure_ascii=True))
+        print(json.dumps(qualify(executable, args.engine), ensure_ascii=True))
         return 0
     except BrowserError as error:
         # Distinguish an explicit managed-policy refusal from other failures.
         blocked = "ERR_BLOCKED_BY_ADMINISTRATOR" in str(error)
         print(json.dumps({"status": "blocked" if blocked else "failed", "reason": "managed_navigation_policy" if blocked else "browser_launch_or_navigation_failed", "actual_navigation": False}))
         return 69 if blocked else 1
-    except (OSError, RuntimeError) as error:
+    except (OSError, RuntimeError, ValueError) as error:
         print(json.dumps({"status": "failed", "reason": str(error), "actual_navigation": False}))
         return 1
 

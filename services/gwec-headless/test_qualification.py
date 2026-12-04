@@ -38,6 +38,38 @@ class QualificationEvidenceTests(unittest.TestCase):
                   "production_qualified": False, "os_network_confinement_qualified": False}
         self.assertEqual(self.command(json.dumps(actual).encode(), requires_navigation=True)["status"], "passed")
 
+    def test_navigation_result_from_wrong_or_missing_engine_fails(self):
+        base = {"status": "passed", "actual_navigation": True,
+                "production_qualified": False, "os_network_confinement_qualified": False}
+        for engine in [None, "chromium", "WebKit", ""]:
+            output = dict(base) if engine is None else dict(base, engine=engine)
+            with self.subTest(engine=engine):
+                self.assertEqual(self.command(json.dumps(output).encode(), requires_navigation=True,
+                                              expected_engine="webkit")["status"], "failed")
+        good = json.dumps(dict(base, engine="webkit")).encode()
+        self.assertEqual(self.command(good, requires_navigation=True, expected_engine="webkit")["status"], "passed")
+
+    def test_webkit_gate_runs_and_failure_blocks_overall_pass(self):
+        with tempfile.TemporaryDirectory() as parent:
+            destination = Path(parent) / "new-run"
+            names = []
+            def gate(name, *args, **kwargs):
+                names.append((name, kwargs.get("expected_engine")))
+                return {"gate": name, "status": "failed" if name == "actual_navigation_webkit" else "passed",
+                        "reason": None}
+            with patch.object(qualify, "source_manifest", return_value={"digest": "same"}), \
+                    patch.object(qualify, "probe_browser", return_value={"status": "passed", "version": "test"}), \
+                    patch.object(qualify, "run_command", side_effect=gate), contextlib.redirect_stdout(io.StringIO()):
+                status = qualify.main(["--approved-owned-fixture-host", "--output", str(destination),
+                                       "--chromium", "/synthetic-test-engine"])
+            self.assertEqual(status, 1)
+            self.assertIn(("actual_navigation", "chromium"), names)
+            self.assertIn(("actual_navigation_webkit", "webkit"), names)
+            report = json.loads((destination / "qualification.json").read_bytes())
+            self.assertTrue(report["actual_navigation"])
+            self.assertFalse(report["actual_navigation_webkit"])
+            self.assertEqual(report["status"], "failed")
+
     def test_source_change_invalidates_even_successful_gate_records(self):
         with tempfile.TemporaryDirectory() as parent:
             destination = Path(parent) / "new-run"

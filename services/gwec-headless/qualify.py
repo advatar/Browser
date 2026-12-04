@@ -75,7 +75,7 @@ def probe_browser(executable):
 
 
 def run_command(name, argv, destination, env, *, timeout=240, requires_tests=False,
-                requires_navigation=False):
+                requires_navigation=False, expected_engine=None):
     start = time.monotonic()
     try:
         process = subprocess.run(argv, cwd=HERE, env=env, capture_output=True, timeout=timeout)
@@ -101,7 +101,8 @@ def run_command(name, argv, destination, env, *, timeout=240, requires_tests=Fal
             valid = (type(navigation) is dict and navigation.get("status") == "passed"
                      and navigation.get("actual_navigation") is True
                      and navigation.get("production_qualified") is False
-                     and navigation.get("os_network_confinement_qualified") is False)
+                     and navigation.get("os_network_confinement_qualified") is False
+                     and (expected_engine is None or navigation.get("engine") == expected_engine))
         except (ValueError, UnicodeError):
             valid = False
         if not valid:
@@ -138,11 +139,16 @@ def main(argv=None):
                      "test_gwec", "test_mcp_stdio", "test_mcp_https"], args.output, env,
                      requires_tests=True))
         gates.append(run_command("actual_navigation", [sys.executable, "qualify_navigation.py",
-                     "--approved-owned-fixture-host", "--chromium", args.chromium], args.output, env,
-                     requires_navigation=True))
+                     "--approved-owned-fixture-host", "--engine", "chromium", "--chromium", args.chromium],
+                     args.output, env, requires_navigation=True, expected_engine="chromium"))
     else:
         for name in ["browser_components", "actual_navigation"]:
             gates.append({"gate": name, "status": "blocked", "reason": probe["reason"], "tests_run": 0})
+    # Same corpus and oracle on the pinned Playwright WebKit build. Independent of the
+    # Chromium probe: one engine never stands in for the other.
+    gates.append(run_command("actual_navigation_webkit", [sys.executable, "qualify_navigation.py",
+                 "--approved-owned-fixture-host", "--engine", "webkit"], args.output, env,
+                 requires_navigation=True, expected_engine="webkit"))
     after = source_manifest()
     source_unchanged = after == manifest
     write_new(args.output / "source-manifest-after.json", canonical(after) + b"\n")
@@ -155,6 +161,8 @@ def main(argv=None):
               "environment": environment, "gates": gates,
               "source_unchanged": source_unchanged,
               "actual_navigation": source_unchanged and next(g for g in gates if g["gate"] == "actual_navigation")["status"] == "passed",
+              "actual_navigation_webkit": source_unchanged and next(g for g in gates if g["gate"] == "actual_navigation_webkit")["status"] == "passed",
+              "webkit_scope": "playwright_pinned_webkit_engine_not_native_WKWebView_app",
               "evidence_scope": "owned_fixture", "production_qualified": False, "polar_comparison": "not_run",
               "unqualified_boundaries": ["installed_Kline_authority_and_custody", "Action_release_composition",
                   "OS_network_confinement", "live_account_journeys", "native_WebKit_equivalence",
