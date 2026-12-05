@@ -92,6 +92,62 @@ def probe_browser(executable):
         return {"status": "blocked", "reason": reason, "version": None}
 
 
+def unique_json_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError("duplicate JSON field")
+        fields[key] = value
+    return fields
+
+
+def reject_json_constant(value):
+    raise ValueError("non-finite JSON constant")
+
+
+def valid_navigation_result(data, expected_engine):
+    # This is a consistency check of the child's independent fixture oracle
+    # summary, not independent observation by this supervisor or attestation.
+    result = json.loads(data, object_pairs_hook=unique_json_fields,
+                        parse_constant=reject_json_constant)
+    if type(result) is not dict:
+        return False
+    engine = result.get("engine")
+    if type(engine) is not str or engine not in ("chromium", "webkit", "native-webkit"):
+        return False
+    if expected_engine is not None and engine != expected_engine:
+        return False
+    version = result.get("engine_version")
+    requests = result.get("fixture_requests")
+    expected = [["GET", path] for path in ("/", "/frame", "/panel", "/actual-redirect")]
+    if (type(requests) is not list or len(requests) != len(expected)
+            or not all(type(row) is list and len(row) == 2
+                       and all(type(value) is str for value in row) for row in requests)
+            or sorted(requests) != sorted(expected)):
+        return False
+    wrong_origin = result.get("wrong_origin_requests")
+    refusals = result.get("required_refusals")
+    observed = result.get("blocked_requests_observed")
+    native = engine == "native-webkit"
+    transport = ("direct_wkwebview_with_exact_document_content_rules" if native
+                 else "exact_get_no_redirect_fetch_and_fulfill")
+    runner = result.get("runner_sha256")
+    return (result.get("status") == "passed"
+            and result.get("actual_navigation") is True
+            and result.get("production_qualified") is False
+            and result.get("os_network_confinement_qualified") is False
+            and type(version) is str and bool(version.strip())
+            and type(wrong_origin) is int and wrong_origin == 0
+            and type(refusals) is int and refusals == 4
+            # Native content-rule refusals need not reach the delegate; the
+            # redirect must, and the server request oracle covers the rest.
+            and type(observed) is int and observed >= (1 if native else 4)
+            and result.get("redirect_response_refused") is True
+            and result.get("document_transport") == transport
+            and (not native or (type(runner) is str
+                 and re.fullmatch(r"sha256:[0-9a-f]{64}", runner) is not None)))
+
+
 def run_command(name, argv, destination, env, *, timeout=240, requires_tests=False,
                 requires_navigation=False, expected_engine=None):
     start = time.monotonic()
@@ -107,28 +163,29 @@ def run_command(name, argv, destination, env, *, timeout=240, requires_tests=Fal
     # Source-owned fixture test logs contain no live data. Keep the exact bytes.
     logfile = name + ".log"
     write_new(destination / logfile, output)
-    summaries = re.findall(rb"(?m)^Ran ([0-9]+) tests? in [^\r\n]+$", output)
-    skipped = re.search(rb"skipped=([0-9]+)", output)
-    if status == "passed" and requires_tests and (len(summaries) != 1 or int(summaries[0]) <= 0):
-        status, reason = "failed", "missing_or_zero_required_tests"
-    elif status == "passed" and skipped and int(skipped[1]):
-        status, reason = "blocked", "required_tests_skipped"
+    summaries = re.findall(rb"(?m)^Ran ([0-9]{1,9}) tests? in [^\r\n]+$", output)
+    # The actual unittest CLI emits a terminal result after its run count. An
+    # exit-zero truncated log, FAILED result or expected failure is not a pass.
+    terminal = re.search(rb"(?m)^Ran ([0-9]{1,9}) tests? in [^\r\n]+\r?\n(?:\r?\n)*OK(?: \(skipped=([0-9]{1,9})\))?\r?\n?\Z", output)
+    skipped = int(terminal[2]) if terminal and terminal[2] else 0
+    if status == "passed" and requires_tests:
+        if len(summaries) != 1 or int(summaries[0]) <= 0:
+            status, reason = "failed", "missing_or_zero_required_tests"
+        elif terminal is None or skipped > int(summaries[0]):
+            status, reason = "failed", "missing_or_invalid_test_result"
+        elif skipped:
+            status, reason = "blocked", "required_tests_skipped"
     if status == "passed" and requires_navigation:
         try:
-            navigation = json.loads(process.stdout)
-            valid = (type(navigation) is dict and navigation.get("status") == "passed"
-                     and navigation.get("actual_navigation") is True
-                     and navigation.get("production_qualified") is False
-                     and navigation.get("os_network_confinement_qualified") is False
-                     and (expected_engine is None or navigation.get("engine") == expected_engine))
-        except (ValueError, UnicodeError):
+            valid = valid_navigation_result(process.stdout, expected_engine)
+        except (ValueError, UnicodeError, RecursionError):
             valid = False
         if not valid:
             status, reason = "failed", "missing_or_invalid_navigation_result"
     return {"gate": name, "status": status, "reason": reason, "exit_code": exit_code,
             "elapsed_ms": round((time.monotonic() - start) * 1000),
             "tests_run": int(summaries[0]) if len(summaries) == 1 else None,
-            "tests_skipped": int(skipped[1]) if skipped else 0,
+            "tests_skipped": skipped,
             "log": {"path": logfile, "sha256": sha256(output)}}
 
 
