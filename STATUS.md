@@ -1,5 +1,10 @@
 # Status
 
+## GWEC qualification evidence supervisor — #260 (2026-12-05)
+
+- [ ] Require terminal unittest summary and consistent independently observed fixture navigation counts/engine evidence; test adversarial process outputs.
+- [ ] Publish source-pinned scoped verification; actual native and installed rerun remain separate.
+
 ## GWEC HTTPS session clock — #256 (2026-12-04)
 
 - [x] Enforce finite, nondecreasing clock checks before initialization/dispatch and before disclosure; invalid clocks revoke the session. Bound initialization by starting deadline.
