@@ -2,8 +2,9 @@
 
 ## GWEC qualification evidence supervisor — #260 (2026-12-05)
 
-- [ ] Require terminal unittest summary and consistent independently observed fixture navigation counts/engine evidence; test adversarial process outputs.
-- [ ] Publish source-pinned scoped verification; actual native and installed rerun remain separate.
+- [x] Require terminal unittest summary and consistent fixture navigation oracle counts/engine evidence; 12/12 focused supervisor tests pass (19 failing subcases against prior implementation).
+- [x] Publish source-pinned scoped [verification](services/gwec-headless/QUALIFICATION_SUPERVISOR_VERIFICATION.md).
+- [ ] Review and full approved-host regression, actual native and installed reruns remain separate.
 
 ## GWEC HTTPS session clock — #256 (2026-12-04)
 
