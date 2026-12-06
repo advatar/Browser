@@ -140,6 +140,52 @@ class QualificationEvidenceTests(unittest.TestCase):
                          [("native_webkit_build", "failed"), ("actual_navigation_native_webkit", "blocked")])
         self.assertEqual(gates[0]["reason"], "native_runner_missing_after_build")
 
+    def test_native_build_and_navigation_runner_identity(self):
+        # Real subprocesses with inert synthetic build output and report; no
+        # Swift compilation, browser navigation or hardware is exercised.
+        for case, expected, reason in (
+                ("match", "passed", None),
+                ("wrong_digest", "failed", "missing_or_invalid_navigation_result"),
+                ("changed", "failed", "native_runner_changed_during_navigation"),
+                ("removed", "failed", "native_runner_changed_during_navigation"),
+                ("nonexecutable", "blocked", "native_runner_build_failed")):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                destination = root / "logs"
+                destination.mkdir()
+                compiler = root / "synthetic-swiftc"
+                compiler.write_text("#!" + sys.executable + "\n" +
+                    "import sys\nfrom pathlib import Path\n"
+                    "if '--version' in sys.argv:\n    print('synthetic swiftc')\n"
+                    "else:\n    path = Path(sys.argv[sys.argv.index('-o') + 1])\n"
+                    "    path.write_bytes(b'inert synthetic runner')\n" +
+                    ("    path.chmod(0o700)\n" if case != "nonexecutable" else ""))
+                compiler.chmod(0o700)
+                result = self.navigation("native-webkit")
+                (root / "qualify_navigation.py").write_text(
+                    "import hashlib, json, sys\nfrom pathlib import Path\n"
+                    "runner = Path(sys.argv[sys.argv.index('--native-runner') + 1])\n"
+                    "result = " + repr(result) + "\n"
+                    "result['runner_sha256'] = 'sha256:' + hashlib.sha256(runner.read_bytes()).hexdigest()\n" +
+                    {"wrong_digest": "result['runner_sha256'] = 'sha256:' + 'b' * 64\n",
+                     "changed": "runner.write_bytes(b'substituted')\n",
+                     "removed": "runner.unlink()\n"}.get(case, "") +
+                    "print(json.dumps(result))\n")
+                with patch.object(qualify, "HERE", root), \
+                        patch.object(qualify.platform, "system", return_value="Darwin"), \
+                        patch.object(qualify.shutil, "which", return_value=str(compiler)):
+                    build, navigation = qualify.native_webkit_gates(destination, {})
+                self.assertEqual((navigation["status"], navigation["reason"]), (expected, reason))
+                if case == "nonexecutable":
+                    self.assertEqual(build["status"], "failed")
+                    self.assertEqual(build["reason"], "native_runner_unusable_after_build")
+                    self.assertFalse((destination / "actual_navigation_native_webkit.log").exists())
+                else:
+                    self.assertEqual(build["status"], "passed")
+                    self.assertEqual(navigation["exit_code"], 0)
+                    self.assertEqual(build["runner_sha256"], qualify.sha256(b"inert synthetic runner"))
+                    self.assertTrue((destination / "actual_navigation_native_webkit.log").is_file())
+
     def test_native_gates_blocked_not_passed_off_macos(self):
         with tempfile.TemporaryDirectory() as directory, \
                 patch.object(qualify.platform, "system", return_value="Linux"):
