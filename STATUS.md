@@ -2,8 +2,8 @@
 
 ## GWEC native runner identity — #262 (2026-12-06)
 
-- [ ] Bind native navigation result to the exact freshly built runner digest; detect changed or missing runner after navigation.
-- [ ] Exercise baseline and fixed supervisor with subprocess evidence controls; publish pinned scope.
+- [x] Bind native navigation result to the exact freshly built runner digest; detect changed or missing runner after navigation.
+- [x] Exercise baseline and fixed supervisor with subprocess evidence controls: original 12/12; four new failing subcases against base; fixed 13/13. [Pinned verification](services/gwec-headless/NATIVE_RUNNER_IDENTITY_VERIFICATION.md).
 - [ ] Approved M5 Max real native rerun and independent review.
 
 ## GWEC qualification evidence supervisor — #260 (2026-12-05)
