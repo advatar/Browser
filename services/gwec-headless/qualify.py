@@ -105,7 +105,7 @@ def reject_json_constant(value):
     raise ValueError("non-finite JSON constant")
 
 
-def valid_navigation_result(data, expected_engine):
+def valid_navigation_result(data, expected_engine, expected_runner_sha256=None):
     # This is a consistency check of the child's independent fixture oracle
     # summary, not independent observation by this supervisor or attestation.
     result = json.loads(data, object_pairs_hook=unique_json_fields,
@@ -132,6 +132,8 @@ def valid_navigation_result(data, expected_engine):
     transport = ("direct_wkwebview_with_exact_document_content_rules" if native
                  else "exact_get_no_redirect_fetch_and_fulfill")
     runner = result.get("runner_sha256")
+    if expected_runner_sha256 is not None and (not native or runner != expected_runner_sha256):
+        return False
     return (result.get("status") == "passed"
             and result.get("actual_navigation") is True
             and result.get("production_qualified") is False
@@ -149,7 +151,7 @@ def valid_navigation_result(data, expected_engine):
 
 
 def run_command(name, argv, destination, env, *, timeout=240, requires_tests=False,
-                requires_navigation=False, expected_engine=None):
+                requires_navigation=False, expected_engine=None, expected_runner_sha256=None):
     start = time.monotonic()
     try:
         process = subprocess.run(argv, cwd=HERE, env=env, capture_output=True, timeout=timeout)
@@ -177,7 +179,7 @@ def run_command(name, argv, destination, env, *, timeout=240, requires_tests=Fal
             status, reason = "blocked", "required_tests_skipped"
     if status == "passed" and requires_navigation:
         try:
-            valid = valid_navigation_result(process.stdout, expected_engine)
+            valid = valid_navigation_result(process.stdout, expected_engine, expected_runner_sha256)
         except (ValueError, UnicodeError, RecursionError):
             valid = False
         if not valid:
@@ -187,6 +189,16 @@ def run_command(name, argv, destination, env, *, timeout=240, requires_tests=Fal
             "tests_run": int(summaries[0]) if len(summaries) == 1 else None,
             "tests_skipped": skipped,
             "log": {"path": logfile, "sha256": sha256(output)}}
+
+
+def native_runner_digest(runner):
+    """Digest a usable build output; missing, symlinked or unreadable is not evidence."""
+    try:
+        if runner.is_symlink() or not runner.is_file() or not os.access(runner, os.X_OK):
+            return None
+        return sha256(runner.read_bytes())
+    except OSError:
+        return None
 
 
 def native_webkit_gates(output, env):
@@ -204,11 +216,24 @@ def native_webkit_gates(output, env):
         if gate["status"] == "passed" and not runner.is_file():
             gate.update(status="failed", reason="native_runner_missing_after_build")
         if gate["status"] == "passed":
-            gate["runner_sha256"] = sha256(runner.read_bytes())
-            gate["swiftc"] = subprocess.run([swiftc, "--version"], capture_output=True, text=True).stdout.strip()[:200]
-            return [gate, run_command("actual_navigation_native_webkit", [sys.executable, "qualify_navigation.py",
-                    "--approved-owned-fixture-host", "--engine", "native-webkit", "--native-runner", str(runner)],
-                    output, env, requires_navigation=True, expected_engine="native-webkit")]
+            digest = native_runner_digest(runner)
+            if digest is None:
+                gate.update(status="failed", reason="native_runner_unusable_after_build")
+            else:
+                gate["runner_sha256"] = digest
+                gate["swiftc"] = subprocess.run([swiftc, "--version"], capture_output=True, text=True).stdout.strip()[:200]
+                if native_runner_digest(runner) != digest:
+                    gate.update(status="failed", reason="native_runner_changed_before_navigation")
+                else:
+                    navigation = run_command("actual_navigation_native_webkit", [sys.executable, "qualify_navigation.py",
+                            "--approved-owned-fixture-host", "--engine", "native-webkit", "--native-runner", str(runner)],
+                            output, env, requires_navigation=True, expected_engine="native-webkit",
+                            expected_runner_sha256=digest)
+                    after = native_runner_digest(runner)
+                    navigation["runner_sha256_after"] = after
+                    if after != digest:
+                        navigation.update(status="failed", reason="native_runner_changed_during_navigation")
+                    return [gate, navigation]
         return [gate, {"gate": names[1], "status": "blocked", "reason": "native_runner_build_failed", "tests_run": 0}]
 
 
