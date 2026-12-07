@@ -10,6 +10,7 @@ from playwright.sync_api import Error as BrowserError, sync_playwright
 
 MAX_HTML = 256 * 1024
 MAX_TEXT = 12000
+MAX_FIXTURE_PATHS = 16  # includes the start path
 SCHEMA = "advatar.gwec.fixture-candidate/1"
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
@@ -58,7 +59,7 @@ def validate_bundle(bundle, *, origin=None, paths=None):
             or "//" in c["start"]
             or not isinstance(c["source_sha256"], str)
             or not SHA256.fullmatch(c["source_sha256"])
-            or not isinstance(c["operations"], list) or len(c["operations"]) > 16):
+            or not isinstance(c["operations"], list) or len(c["operations"]) >= MAX_FIXTURE_PATHS):
         raise Refused("unsupported fixture candidate")
     if (origin is not None and c["origin"] != origin) or (paths is not None and c["start"] not in paths):
         raise Refused("candidate outside configured fixture")
@@ -91,8 +92,8 @@ class FixtureWorker:
         match = re.fullmatch(r"http://127\.0\.0\.1:([1-9][0-9]{0,4})", origin)
         if not match or int(match[1]) > 65535:
             raise Refused("explicit numeric loopback HTTP fixture origin required")
-        if not isinstance(paths, (list, tuple)) or not 1 <= len(paths) <= 16:
-            raise Refused("1–16 explicit fixture paths required")
+        if not isinstance(paths, (list, tuple)) or not 1 <= len(paths) <= MAX_FIXTURE_PATHS:
+            raise Refused(f"1–{MAX_FIXTURE_PATHS} explicit fixture paths required")
         if any(not isinstance(p, str) or not re.fullmatch(r"/[A-Za-z0-9_/-]{0,100}", p)
                or "//" in p for p in paths):
             raise Refused("only simple exact fixture paths supported")
