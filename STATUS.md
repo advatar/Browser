@@ -1,5 +1,11 @@
 # Status
 
+## GWEC fixture candidate bound — #264 (2026-12-07)
+
+- [x] Align Browser candidate validation with the 16-path configured budget and Align #2118's 15-operation bound.
+- [x] Verify rehashed boundary cases and descriptor export; retain exact evidence and reviewed repin handoff.
+- [ ] Review and rerun full approved-host qualification and installed interoperability at the new compiler pin. See [verification](services/gwec-headless/FIXTURE_BUDGET_VERIFICATION.md).
+
 ## GWEC native runner identity — #262 (2026-12-06)
 
 - [x] Bind native navigation result to the exact freshly built runner digest; detect changed or missing runner after navigation.
