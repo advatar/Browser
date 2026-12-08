@@ -2175,3 +2175,5 @@ Final evidence:
 - GUI Vitest command passed and the Vite 5.4.21 production build succeeded.
 - Both linked worktrees remained clean throughout consolidation.
 - `git diff --check` passed.
+
+- [ ] GWEC #266: unify CLI and MCP strict byte-bounded candidate file decoding; test duplicate fields, oversized UTF-8, recursion and positive raw/wrapped candidates without browser access; preserve existing stack and repin only after review.
