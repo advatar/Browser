@@ -3,46 +3,18 @@ import argparse
 import json
 import sys
 
-from gwec import FixtureWorker, Refused, exports, validate_bundle
+from gwec import (FixtureWorker, Refused, exports, validate_bundle,
+                  MAX_BUNDLE, unique_object, reject_constant, decode, read_bundle)
 from playwright.sync_api import Error as BrowserError
 
 VERSION = "2025-06-18"
 MAX_LINE = 64 * 1024
-MAX_BUNDLE = 1024 * 1024
 MAX_SESSION_REQUESTS = 1024
 
 
 def valid_id(value):
     return ((type(value) is int and -(2 ** 63) <= value < 2 ** 63)
             or (isinstance(value, str) and 1 <= len(value) <= 256))
-
-
-def unique_object(pairs):
-    obj = {}
-    for key, value in pairs:
-        if key in obj:
-            raise ValueError("duplicate key")
-        obj[key] = value
-    return obj
-
-
-def reject_constant(_):
-    raise ValueError("non-JSON constant")
-
-
-def decode(data):
-    return json.loads(data, object_pairs_hook=unique_object, parse_constant=reject_constant)
-
-
-def read_bundle(path):
-    with open(path, "rb") as f:
-        raw = f.read(MAX_BUNDLE + 1)
-    if len(raw) > MAX_BUNDLE:
-        raise Refused("bundle too large")
-    bundle = decode(raw.decode("utf-8"))
-    if isinstance(bundle, dict) and "private_descriptor" in bundle:
-        bundle = bundle["private_descriptor"]
-    return bundle
 
 
 def error(request_id, code, message):

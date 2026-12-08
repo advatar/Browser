@@ -10,6 +10,7 @@ from playwright.sync_api import Error as BrowserError, sync_playwright
 
 MAX_HTML = 256 * 1024
 MAX_TEXT = 12000
+MAX_BUNDLE = 1024 * 1024
 MAX_FIXTURE_PATHS = 16  # includes the start path
 SCHEMA = "advatar.gwec.fixture-candidate/1"
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -27,6 +28,34 @@ def output_schema():
 
 class Refused(RuntimeError):
     """An unsupported or stale request; never a successful outcome."""
+
+
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate key")
+        obj[key] = value
+    return obj
+
+
+def reject_constant(_):
+    raise ValueError("non-JSON constant")
+
+
+def decode(data):
+    return json.loads(data, object_pairs_hook=unique_object, parse_constant=reject_constant)
+
+
+def read_bundle(path):
+    with open(path, "rb") as f:
+        raw = f.read(MAX_BUNDLE + 1)
+    if len(raw) > MAX_BUNDLE:
+        raise Refused("bundle too large")
+    bundle = decode(raw.decode("utf-8"))
+    if isinstance(bundle, dict) and "private_descriptor" in bundle:
+        bundle = bundle["private_descriptor"]
+    return bundle
 
 
 def digest(value):
@@ -242,16 +271,10 @@ def main():
         if args.command == "compile":
             result = exports(worker.compile(args.start))
         else:
-            with open(args.bundle, encoding="utf-8") as f:
-                raw = f.read(1024 * 1024 + 1)
-            if len(raw) > 1024 * 1024:
-                raise Refused("bundle exceeds bound")
-            bundle = json.loads(raw)
-            if isinstance(bundle, dict) and "private_descriptor" in bundle:
-                bundle = bundle["private_descriptor"]
+            bundle = read_bundle(args.bundle)
             result = worker.replay(bundle, args.operation)
         print(json.dumps(result, ensure_ascii=True, sort_keys=True))
-    except (Refused, ValueError, OSError, BrowserError):
+    except (Refused, ValueError, OSError, BrowserError, RecursionError):
         parser.exit(2, "refused: invalid, unavailable or stale fixture operation\n")
 
 
