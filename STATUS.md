@@ -2177,3 +2177,4 @@ Final evidence:
 - `git diff --check` passed.
 
 - [ ] GWEC #266: unify CLI and MCP strict byte-bounded candidate file decoding; test duplicate fields, oversized UTF-8, recursion and positive raw/wrapped candidates without browser access; preserve existing stack and repin only after review.
+  - Component implementation/test: 8 baseline failures + 1 error; fixed 7/7 new and 3/3 previous budget tests, compile passed. Source-pinned CANDIDATE_FILE_VERIFICATION.md. Full approved-host qualifier, review and Kline repin remain open.
