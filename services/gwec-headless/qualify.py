@@ -253,7 +253,8 @@ def main(argv=None):
     if args.chromium:
         env["CHROMIUM_PATH"] = args.chromium
     gates = [run_command("boundaries", [sys.executable, "-m", "unittest", "-v", "test_boundaries",
-                                         "test_navigation_policy", "test_qualification", "test_candidate_budget"], args.output,
+                                         "test_navigation_policy", "test_qualification", "test_candidate_budget",
+                                         "test_candidate_file"], args.output,
                          env, requires_tests=True)]
     probe = probe_browser(args.chromium)
     gates.append({"gate": "sandboxed_browser_start", **probe})
