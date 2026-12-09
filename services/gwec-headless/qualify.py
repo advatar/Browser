@@ -254,8 +254,11 @@ def main(argv=None):
         env["CHROMIUM_PATH"] = args.chromium
     gates = [run_command("boundaries", [sys.executable, "-m", "unittest", "-v", "test_boundaries",
                                          "test_navigation_policy", "test_qualification", "test_candidate_budget",
-                                         "test_candidate_file"], args.output,
+                                         "test_candidate_file", "test_required_session_clock"], args.output,
                          env, requires_tests=True)]
+    # Clock/revocation checks use real loopback TLS but need no browser engine.
+    gates.append(run_command("session_clock", [sys.executable, "-m", "unittest", "-v",
+                 "test_session_clock"], args.output, env, requires_tests=True))
     probe = probe_browser(args.chromium)
     gates.append({"gate": "sandboxed_browser_start", **probe})
     if probe["status"] == "passed":

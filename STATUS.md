@@ -2178,3 +2178,6 @@ Final evidence:
 
 - [ ] GWEC #266: unify CLI and MCP strict byte-bounded candidate file decoding; test duplicate fields, oversized UTF-8, recursion and positive raw/wrapped candidates without browser access; preserve existing stack and repin only after review.
   - Component implementation/test: 8 baseline failures + 1 error; fixed 7/7 new and 3/3 previous budget tests, compile passed. Source-pinned CANDIDATE_FILE_VERIFICATION.md. Full approved-host qualifier, review and Kline repin remain open.
+
+- [ ] GWEC #268: register existing TLS session-clock regressions as a separate required qualifier gate; prove omitted/failing/skipped suite cannot pass; rerun exact TLS source with real imports. Preserve #267 and all installed/approved-host review gates.
+  - 2026-12-09: exact #267 baseline omits gate (5 failing subcases); fixed 3 new + 8 actual TLS methods pass; separate real session_clock gate 8/8, compile pass. Review and full nine-gate approved-host qualifier pending. See SESSION_CLOCK_GATE_VERIFICATION.md. Receiver pins unchanged.
