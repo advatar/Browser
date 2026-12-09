@@ -60,6 +60,7 @@ struct BrowserWebView: BrowserViewRepresentable {
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
+        webView.uiDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
 #if os(macOS)
         webView.setValue(false, forKey: "drawsBackground")
@@ -76,7 +77,7 @@ struct BrowserWebView: BrowserViewRepresentable {
         context.coordinator.processPendingWork(webView: webView)
     }
 
-    final class Coordinator: NSObject, WKNavigationDelegate {
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
         var parent: BrowserWebView
         var modelLoadTracker = BrowserModelLoadRevisionTracker()
         var lastHandledCommandID: UUID?
@@ -150,7 +151,8 @@ struct BrowserWebView: BrowserViewRepresentable {
         }
 
         private func loadTabIfNeeded(_ webView: WKWebView) {
-            guard let url = parent.tab.loadableURL else { return }
+            guard let url = parent.tab.loadableURL,
+                  BrowserWebNavigationPolicy.allowsNavigation(to: url) else { return }
             guard modelLoadTracker.shouldHandle(parent.tab.modelLoadRevision) else { return }
             webView.load(URLRequest(url: url))
         }
@@ -195,6 +197,18 @@ struct BrowserWebView: BrowserViewRepresentable {
             }
 
             if case .action(let action) = request.command {
+                if action.kind == .navigate,
+                   action.urlString.flatMap(BrowserWebNavigationPolicy.admittedURL(from:)) == nil {
+                    publishAutomation(
+                        BrowserAutomationResult(
+                            requestID: request.id,
+                            tabID: request.tabID,
+                            status: .failed,
+                            message: "Navigation requires a supported web address. External applications were not opened."
+                        )
+                    )
+                    return
+                }
                 if action.kind == .stop {
                     webView.stopLoading()
                     publishAutomation(
@@ -341,13 +355,11 @@ struct BrowserWebView: BrowserViewRepresentable {
             decidePolicyFor navigationAction: WKNavigationAction,
             decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void
         ) {
-            guard let url = navigationAction.request.url else {
-                decisionHandler(.cancel)
-                return
-            }
-
-            let scheme = url.scheme?.lowercased()
-            if scheme == "http" || scheme == "https" {
+            if BrowserWebNavigationPolicy.allowsNavigation(
+                to: navigationAction.request.url,
+                opensNewWindow: navigationAction.targetFrame == nil,
+                requestsDownload: navigationAction.shouldPerformDownload
+            ) {
                 // WebKit owns this request, including its method and body.
                 // Mirroring its destination into BrowserTab does not advance the
                 // model load revision, so reconciliation cannot replay it.
@@ -355,6 +367,40 @@ struct BrowserWebView: BrowserViewRepresentable {
             } else {
                 decisionHandler(.cancel)
             }
+        }
+
+        func webView(
+            _ webView: WKWebView,
+            decidePolicyFor navigationResponse: WKNavigationResponse,
+            decisionHandler: @escaping @MainActor @Sendable (WKNavigationResponsePolicy) -> Void
+        ) {
+            // This app does not have a governed download/open-provider path.
+            // Refusing an unsupported response must never open another app.
+            decisionHandler(BrowserWebNavigationPolicy.allowsResponse(
+                url: navigationResponse.response.url,
+                canShowMIMEType: navigationResponse.canShowMIMEType,
+                contentDisposition: (navigationResponse.response as? HTTPURLResponse)?
+                    .value(forHTTPHeaderField: "Content-Disposition")
+            ) ? .allow : .cancel)
+        }
+
+        func webView(
+            _ webView: WKWebView,
+            createWebViewWith configuration: WKWebViewConfiguration,
+            for navigationAction: WKNavigationAction,
+            windowFeatures: WKWindowFeatures
+        ) -> WKWebView? {
+            // New windows are unsupported. In particular, do not forward
+            // target=_blank or window.open destinations to a system opener.
+            nil
+        }
+
+        func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+            download.cancel { _ in }
+        }
+
+        func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
+            download.cancel { _ in }
         }
 
         private func publish(webView: WKWebView, isLoading: Bool) {

@@ -517,7 +517,7 @@ private struct BrowserPanelContentView: View {
             case .mcp:
                 MCPServersPanelView(browser: browser)
             case .a2ui:
-                A2UITokenPanelView()
+                A2UITokenPanelView(onOpenWebLink: { _ = browser.openWebSourceLink($0) })
             case .hyperactiveWeb:
                 if let coordinator = browser.hyperactiveWeb {
                     HyperactiveWebPanel(coordinator: coordinator)
@@ -1071,7 +1071,10 @@ private struct BrowserNativeSearchResultsView: View {
                         Text(synthesis.answer)
                             .textSelection(.enabled)
                         ForEach(synthesis.citations) { citation in
-                            Link(destination: URL(string: citation.source.urlString)!) {
+                            BrowserWebLink(
+                                urlString: citation.source.urlString,
+                                onOpen: { _ = browser.openWebSourceLink($0) }
+                            ) {
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(citation.source.title)
                                         .font(.subheadline.weight(.semibold))
@@ -2621,7 +2624,8 @@ private struct LLMConversationTranscriptView: View {
                 ForEach(browser.llmConversation.messages.suffix(visibleMessageCount)) { message in
                     LLMConversationMessageRow(
                         message: message,
-                        modelName: modelName(for: message.modelID)
+                        modelName: modelName(for: message.modelID),
+                        onOpenWebLink: { _ = browser.openWebSourceLink($0) }
                     )
                 }
             }
@@ -2701,9 +2705,38 @@ private struct LLMConversationTranscriptView: View {
     }
 }
 
+/// A native link with no app-owned system-browser or URL-handler fallback.
+/// The destination is rechecked by BrowserViewModel immediately before use.
+private struct BrowserWebLink<LabelContent: View>: View {
+    let urlString: String
+    let onOpen: (String) -> Void
+    let label: LabelContent
+
+    init(
+        urlString: String,
+        onOpen: @escaping (String) -> Void,
+        @ViewBuilder label: () -> LabelContent
+    ) {
+        self.urlString = urlString
+        self.onOpen = onOpen
+        self.label = label()
+    }
+
+    var body: some View {
+        Button { onOpen(urlString) } label: { label }
+            .buttonStyle(.plain)
+            .foregroundStyle(Color.accentColor)
+            .disabled(BrowserWebNavigationPolicy.admittedURL(from: urlString) == nil)
+            .accessibilityAddTraits(.isLink)
+            .accessibilityValue(urlString)
+            .help("Open in dBrowser: \(urlString)")
+    }
+}
+
 private struct LLMConversationMessageRow: View {
     let message: LLMConversationMessage
     let modelName: String?
+    let onOpenWebLink: (String) -> Void
 
     private var isUser: Bool {
         message.role == .user
@@ -2762,8 +2795,9 @@ private struct LLMConversationMessageRow: View {
             }
 
             ForEach(message.sourceCitations) { citation in
-                if let urlString = citation.urlString, let url = URL(string: urlString) {
-                    Link(destination: url) {
+                if let urlString = citation.urlString,
+                   BrowserWebNavigationPolicy.admittedURL(from: urlString) != nil {
+                    BrowserWebLink(urlString: urlString, onOpen: onOpenWebLink) {
                         Label(citation.title, systemImage: "link")
                     }
                     .font(.caption)
@@ -2835,6 +2869,7 @@ private struct MCPServersPanelView: View {
 }
 
 private struct A2UITokenPanelView: View {
+    let onOpenWebLink: (String) -> Void
     @StateObject private var appStore = A2UIAppStore()
     @StateObject private var renderer = A2UITokenRenderer()
     @State private var tokenText = A2UIAppStoreListing.travelBooker.tokenStream
@@ -2902,7 +2937,7 @@ private struct A2UITokenPanelView: View {
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("a2ui-runtime-picker")
 
-                    A2UIRuntimeProfileView(profile: selectedRuntime)
+                    A2UIRuntimeProfileView(profile: selectedRuntime, onOpenWebLink: onOpenWebLink)
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
@@ -3308,6 +3343,7 @@ private struct A2UIAppCapabilityPill: View {
 
 private struct A2UIRuntimeProfileView: View {
     let profile: A2UIRuntimeProfile
+    let onOpenWebLink: (String) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -3322,13 +3358,13 @@ private struct A2UIRuntimeProfileView: View {
                 Spacer()
                 HStack(spacing: 8) {
                     if let repositoryURL = profile.repositoryURL {
-                        Link(destination: repositoryURL) {
+                        BrowserWebLink(urlString: repositoryURL.absoluteString, onOpen: onOpenWebLink) {
                             Label("Repo", systemImage: "chevron.left.forwardslash.chevron.right")
                         }
                         .font(.caption)
                     }
                     if let documentationURL = profile.documentationURL {
-                        Link(destination: documentationURL) {
+                        BrowserWebLink(urlString: documentationURL.absoluteString, onOpen: onOpenWebLink) {
                             Label("Docs", systemImage: "book")
                         }
                         .font(.caption)

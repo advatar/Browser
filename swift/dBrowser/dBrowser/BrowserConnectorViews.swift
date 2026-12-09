@@ -301,6 +301,9 @@ struct BrowserConnectorSectionView: View {
         do {
             let url = try coordinator.beginAuthorization(for: kind)
             localError = nil
+            // Deliberate external-browser exception: this URL is constructed
+            // by the configured HTTPS OAuth contract, never from page/citation
+            // content. Its downstream browser is outside dBrowser confinement.
             openURL(url)
         } catch {
             localError = error.localizedDescription

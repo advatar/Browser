@@ -652,6 +652,17 @@ final class BrowserViewModel: ObservableObject {
         case .search(let query):
             startNativeSearch(query, tabID: tabs[index].id)
         case .web(let url):
+            guard BrowserWebNavigationPolicy.allowsNavigation(to: url) else {
+                tabs[index].title = "Unsupported web address"
+                tabs[index].urlString = url.absoluteString
+                tabs[index].loadURLString = nil
+                tabs[index].mobileNotice = "Use an HTTP or HTTPS address without embedded sign-in details."
+                tabs[index].isLoading = false
+                tabs[index].canGoBack = false
+                tabs[index].canGoForward = false
+                addressText = url.absoluteString
+                return
+            }
             let title = titleForURL(url)
             tabs[index].title = title
             tabs[index].urlString = url.absoluteString
@@ -728,6 +739,16 @@ final class BrowserViewModel: ObservableObject {
 
     func openSearchResult(_ result: BrowserSearchResult) {
         navigate(result.urlString)
+    }
+
+    /// Native links go through the app's web-view admission. Framework-managed
+    /// Universal Link/SSO handoffs still need separate installed qualification.
+    /// There is no app-owned system-browser fallback for unsupported schemes.
+    @discardableResult
+    func openWebSourceLink(_ rawURL: String) -> Bool {
+        BrowserWebNavigationPolicy.openWebLink(rawURL) { url in
+            navigate(url.absoluteString)
+        }
     }
 
     @discardableResult
@@ -2797,11 +2818,14 @@ final class BrowserViewModel: ObservableObject {
         let isTorrentTransferResolution = torrentTransferNetwork != nil
             && (resolution.source == .decentralizedStorageNativeAdapter
                 || resolution.source == .decentralizedStorageResolverRequired)
-        guard let resolvedURLString = resolution.resolvedURLString, let url = URL(string: resolvedURLString) else {
+        guard let resolvedURLString = resolution.resolvedURLString,
+              let url = BrowserWebNavigationPolicy.admittedURL(from: resolvedURLString) else {
             tabs[index].title = privateOverlayNetwork?.title ?? torrentTransferNetwork?.title ?? "Mobile runtime"
             tabs[index].urlString = resolution.originalInput
             tabs[index].loadURLString = nil
-            tabs[index].mobileNotice = resolution.message ?? fallbackMessage
+            tabs[index].mobileNotice = resolution.resolvedURLString == nil
+                ? (resolution.message ?? fallbackMessage)
+                : "The runtime did not provide a supported web address."
             tabs[index].isLoading = false
             tabs[index].canGoBack = false
             tabs[index].canGoForward = false
