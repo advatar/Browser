@@ -1,0 +1,51 @@
+name: Governed web navigation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/governed-navigation.yml'
+      - 'swift/dBrowser/dBrowser/BrowserWebNavigationPolicy.swift'
+      - 'swift/dBrowser/dBrowser/BrowserWebView.swift'
+      - 'swift/dBrowser/dBrowser/BrowserViewModel.swift'
+      - 'swift/dBrowser/dBrowser/ContentView.swift'
+      - 'swift/dBrowser/dBrowser/BrowserConnectorViews.swift'
+      - 'swift/dBrowser/dBrowserTests/**'
+      - 'scripts/test_browser_web_navigation_policy.py'
+      - 'scripts/qualification/browser_web_navigation_policy_tests.swift'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/governed-navigation.yml'
+      - 'swift/dBrowser/dBrowser/BrowserWebNavigationPolicy.swift'
+      - 'swift/dBrowser/dBrowser/BrowserWebView.swift'
+      - 'swift/dBrowser/dBrowser/BrowserViewModel.swift'
+      - 'swift/dBrowser/dBrowser/ContentView.swift'
+      - 'swift/dBrowser/dBrowser/BrowserConnectorViews.swift'
+      - 'swift/dBrowser/dBrowserTests/**'
+      - 'scripts/test_browser_web_navigation_policy.py'
+      - 'scripts/qualification/browser_web_navigation_policy_tests.swift'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: governed-navigation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  production-policy:
+    name: Compile and test production URL policy
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run inert regression corpus against the production Swift policy
+        run: python3 scripts/test_browser_web_navigation_policy.py
+
+      # This job validates the actual Foundation policy implementation. It does
+      # not qualify the complete app, an installed WebKit handler or OS-wide
+      # Causal/Action containment; those remain separate recorded gates.
