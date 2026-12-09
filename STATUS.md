@@ -7,7 +7,8 @@ Tracking: [Browser #270](https://github.com/advatar/Browser/issues/270).
 - [x] Preserve the separately constructed HTTPS Google OAuth handoff; it is outside this browser-confinement claim.
 - [x] Add a runner compiling the exact production Foundation policy, plus five authored native component integration tests, using inert URLs only.
 - [x] Record scope, commands and host limits in [the qualification note](docs/qualification/270-governed-web-link-handoffs.md). Python runner syntax and diff hygiene pass. The local Swift run is blocked (exit 69: no Swift compiler); no native build/test pass is claimed.
-- [ ] Execute/review the Swift policy regression, then the macOS app build and native tests on a supported host.
+- [x] Compile and execute the production Swift policy on hosted macOS: [132 assertions passed](https://github.com/advatar/Browser/actions/runs/48265437469/job/148169534431) with Apple Swift 6.3.3. This observes the Foundation policy and navigation callback only, with no native handlers exercised.
+- [ ] Execute/review the macOS app build and five native component tests on a prepared host with the required sibling packages. A clean hosted checkout lacks these dependencies, including a private package inaccessible to the default repository CI token.
 - [ ] Qualify installed macOS/iOS handoffs, including HTTP(S) Universal Links and the external OAuth exception. Broader cross-application enforcement remains [Causal #157](https://github.com/advatar/Causal/issues/157).
 
 ## Embedded wallet test isolation (#251)

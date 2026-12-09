@@ -37,7 +37,8 @@ def main():
         with tempfile.TemporaryDirectory(prefix="dbrowser-navigation-") as temporary:
             executable = Path(temporary) / "navigation-policy-regressions"
             build = subprocess.run(
-                [compiler, "-swift-version", "6", "-warnings-as-errors", str(source), str(tests), "-o", str(executable)],
+                [compiler, "-swift-version", "6", "-default-isolation", "MainActor", "-warnings-as-errors",
+                 str(source), str(tests), "-o", str(executable)],
                 capture_output=True, text=True, timeout=120
             )
             if build.returncode != 0:
@@ -56,7 +57,8 @@ def main():
                 raise ValueError("Missing or incomplete regression result")
             if pins != {"source_sha256": sha256(source), "tests_sha256": sha256(tests)}:
                 raise ValueError("Source or tests changed during verification")
-            print(json.dumps({**report, **pins, "compiler": version.stdout.strip()}, sort_keys=True))
+            print(json.dumps({**report, **pins, "compiler": version.stdout.strip(),
+                              "default_actor_isolation": "MainActor"}, sort_keys=True))
             return 0
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(json.dumps({"status": "failed", "reason": str(error), **pins}, sort_keys=True))
