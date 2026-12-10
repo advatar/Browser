@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -10,20 +11,34 @@ from unittest.mock import patch
 import qualify
 
 
+# Independent registration oracle; keep in sync with the actual required tests.
+CLOCK_METHODS = (
+    "test_positive_and_normal_expiry",
+    "test_nan_revokes_before_target_and_cannot_recover",
+    "test_backward_clock_revokes_before_target",
+    "test_invalid_initial_clock_never_calls_factory",
+    "test_throwing_clock_never_calls_factory",
+    "test_infinite_initial_clock_never_calls_factory",
+    "test_initialization_uses_start_deadline",
+    "test_expiry_during_read_discards_response_and_session",
+)
+
+
 class RequiredSessionClockTests(unittest.TestCase):
-    def run_case(self, body, browser_available=True):
+    def run_case(self, body, browser_available=True, methods=CLOCK_METHODS):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             output = root / "evidence"
             if body is not None:
                 (root / "test_session_clock.py").write_text(
-                    "import unittest\nclass Clock(unittest.TestCase):\n"
-                    "    def test_clock(self):\n        " + body + "\n")
+                    "import unittest\nclass SessionClockTests(unittest.TestCase):\n" + "".join(
+                        "    def " + method + "(self):\n        " +
+                        (body if i == 0 else "self.assertTrue(True)") + "\n"
+                        for i, method in enumerate(methods)))
             real_command = qualify.run_command
 
             def command(name, argv, destination, env, **kwargs):
                 if name == "session_clock":
-                    self.assertEqual(argv[-1], "test_session_clock")
                     self.assertTrue(kwargs.get("requires_tests"))
                     return real_command(name, argv, destination, env, **kwargs)
                 return {"gate": name, "status": "passed", "reason": None}
@@ -63,5 +78,26 @@ class RequiredSessionClockTests(unittest.TestCase):
         for available in (True, False):
             with self.subTest(available=available):
                 code, status, gate = self.run_case("self.assertTrue(True)", available)
-                self.assertEqual((gate["status"], gate["tests_run"]), ("passed", 1))
+                self.assertEqual((gate["status"], gate["tests_run"]), ("passed", 8))
                 self.assertEqual((code, status), (0, "passed") if available else (69, "blocked"))
+
+    def test_partial_or_substituted_clock_suite_never_qualifies(self):
+        for methods in (CLOCK_METHODS[:1], CLOCK_METHODS[:-1],
+                        CLOCK_METHODS[:-1] + ("test_unrelated_replacement",)):
+            with self.subTest(methods=methods):
+                code, status, gate = self.run_case("self.assertTrue(True)", methods=methods)
+                self.assertEqual((code, status, gate["status"]), (1, "failed", "failed"))
+
+    def test_expected_count_mismatch_even_with_exit_zero(self):
+        for count in (1, 7, 8, 9):
+            with self.subTest(count=count), tempfile.TemporaryDirectory() as directory:
+                log = f"Ran {count} tests in 0.001s\n\nOK\n"
+                gate = qualify.run_command("clock_count", [sys.executable, "-c",
+                    "print(" + repr(log) + ", end='')"], Path(directory), {},
+                    requires_tests=True, expected_test_count=8)
+                self.assertEqual(gate["exit_code"], 0)
+                self.assertEqual(gate["tests_run"], count)
+                self.assertEqual(gate["tests_expected"], 8)
+                self.assertEqual(gate["status"], "passed" if count == 8 else "failed")
+                if count != 8:
+                    self.assertEqual(gate["reason"], "required_test_count_mismatch")
