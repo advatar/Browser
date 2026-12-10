@@ -1,5 +1,10 @@
 # Status
 
+## GWEC local M5 Max evidence — #274 (2026-12-10)
+
+- [x] Preserve #267 head `c410ea6` unified qualifier run (8/8) and #273 head `58c955f` nine-gate run (9/9, session_clock 8/8) plus full suite 65/65, 0 skipped, with SHA-256 manifests ([#267 run](services/gwec-headless/evidence/2026-12-08-m5max-pr267/README.md), [#273 run](services/gwec-headless/evidence/2026-12-10-m5max-pr273/README.md)).
+- [ ] Installed Kline/Action interoperability at the reviewed compiler+stdio pins remains open (Kline #348).
+
 ## GWEC required clock controls — #272 (2026-12-10)
 
 - [x] Require explicit registration and exact execution count of the eight existing session-clock tests; three baseline false-pass subcases fixed; 5/5 focused supervisor tests pass.
