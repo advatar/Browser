@@ -1,5 +1,6 @@
 """GWEC phase G1/G2: isolated, static, owned-fixture read capability worker."""
 import argparse
+import contextlib
 import hashlib
 import http.client
 import json
@@ -158,53 +159,70 @@ class FixtureWorker:
         finally:
             conn.close()
 
+    @contextlib.contextmanager
+    def _browser(self):
+        # One sandboxed engine per compile/replay. Launch cost (large on a cold
+        # start) must not be multiplied by the fixture path count inside a
+        # protocol request such as MCP initialize (#276).
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True, executable_path=self.chromium, chromium_sandbox=True)
+            try:
+                yield browser
+            finally:
+                browser.close()
+
     def observe(self, path):
+        with self._browser() as browser:
+            return self._observe(browser, path)
+
+    def _observe(self, browser, path):
         # Fetch once through exact operator-configured loopback path. Browser only
         # renders these bytes; no browser request is forwarded to the network.
         data = self._fetch(path)
         url = self.origin + path
-        with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True, executable_path=self.chromium, chromium_sandbox=True)
-            try:
-                context = browser.new_context(java_script_enabled=False, service_workers="block",
-                                              accept_downloads=False, offline=True)
-                try:
-                    page = context.new_page()
-                    context.route("**/*", lambda route: route.abort())
-                    # Offline rendering, not navigation. Keep the source origin out
-                    # of the browser's credential and navigation context entirely.
-                    page.set_content(data.decode("utf-8"), wait_until="load", timeout=8000)
-                    if page.url != "about:blank" or page.locator("base").count():
-                        raise Refused("unexpected document navigation or base override")
-                    body = page.locator("body")
-                    text = body.inner_text(timeout=3000)
-                    if len(text) > MAX_TEXT:
-                        raise Refused("visible text exceeds bound")
-                    links = []
-                    anchors = page.locator("a[href]")
-                    if anchors.count() > 128:
-                        raise Refused("link count exceeds bound")
-                    for anchor in anchors.all():
-                        if not anchor.is_visible():
-                            continue
-                        target = urlsplit(urljoin(url, anchor.get_attribute("href") or ""))
-                        if (target.scheme != "http" or target.netloc != f"127.0.0.1:{self.port}"
-                                or target.query or target.fragment or target.path not in self.paths):
-                            continue
-                        label = anchor.inner_text(timeout=3000).strip()
-                        if label and len(label) <= 200:
-                            links.append({"path": target.path, "label": label})
-                    # Exact byte fingerprint is deliberately conservative: any change
-                    # requires a fresh candidate and external review before promotion.
-                    return {"path": path, "title": page.title()[:200], "text": text,
-                            "links": links, "sha256": hashlib.sha256(data).hexdigest()}
-                finally:
-                    context.close()
-            finally:
-                browser.close()
+        # A fresh isolated context per page: no cookies, storage, cache
+        # or script state carries between observed pages.
+        context = browser.new_context(java_script_enabled=False, service_workers="block",
+                                      accept_downloads=False, offline=True)
+        try:
+            page = context.new_page()
+            context.route("**/*", lambda route: route.abort())
+            # Offline rendering, not navigation. Keep the source origin out
+            # of the browser's credential and navigation context entirely.
+            page.set_content(data.decode("utf-8"), wait_until="load", timeout=8000)
+            if page.url != "about:blank" or page.locator("base").count():
+                raise Refused("unexpected document navigation or base override")
+            body = page.locator("body")
+            text = body.inner_text(timeout=3000)
+            if len(text) > MAX_TEXT:
+                raise Refused("visible text exceeds bound")
+            links = []
+            anchors = page.locator("a[href]")
+            if anchors.count() > 128:
+                raise Refused("link count exceeds bound")
+            for anchor in anchors.all():
+                if not anchor.is_visible():
+                    continue
+                target = urlsplit(urljoin(url, anchor.get_attribute("href") or ""))
+                if (target.scheme != "http" or target.netloc != f"127.0.0.1:{self.port}"
+                        or target.query or target.fragment or target.path not in self.paths):
+                    continue
+                label = anchor.inner_text(timeout=3000).strip()
+                if label and len(label) <= 200:
+                    links.append({"path": target.path, "label": label})
+            # Exact byte fingerprint is deliberately conservative: any change
+            # requires a fresh candidate and external review before promotion.
+            return {"path": path, "title": page.title()[:200], "text": text,
+                    "links": links, "sha256": hashlib.sha256(data).hexdigest()}
+        finally:
+            context.close()
 
     def compile(self, start):
-        source = self.observe(start)
+        with self._browser() as browser:
+            return self._compile(browser, start)
+
+    def _compile(self, browser, start):
+        source = self._observe(browser, start)
         operations = []
         seen = set()
         for link in source["links"]:
@@ -212,7 +230,7 @@ class FixtureWorker:
             if path in seen or path == start:
                 continue
             seen.add(path)
-            target = self.observe(path)
+            target = self._observe(browser, path)
             name = "fixture_read_" + digest(path)[:16]
             operations.append({"name": name, "label": link["label"], "path": path,
                                "sha256": target["sha256"], "effect": "fixture_read_only",
@@ -230,10 +248,11 @@ class FixtureWorker:
         matches = [op for op in candidate["operations"] if op["name"] == name]
         if len(matches) != 1:
             raise Refused("unknown operation")
-        if bundle != self.compile(candidate["start"]):
-            raise Refused("candidate changed, tampered or stale")
         op = matches[0]
-        result = self.observe(op["path"])
+        with self._browser() as browser:
+            if bundle != self._compile(browser, candidate["start"]):
+                raise Refused("candidate changed, tampered or stale")
+            result = self._observe(browser, op["path"])
         if result["sha256"] != op["sha256"]:
             raise Refused("target changed during replay")
         return {"revision": bundle["revision"], "operation": name,

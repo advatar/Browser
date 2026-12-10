@@ -281,7 +281,7 @@ def main(argv=None):
     gates.append({"gate": "sandboxed_browser_start", **probe})
     if probe["status"] == "passed":
         gates.append(run_command("browser_components", [sys.executable, "-m", "unittest", "-v",
-                     "test_gwec", "test_mcp_stdio", "test_mcp_https"], args.output, env,
+                     "test_gwec", "test_mcp_stdio", "test_mcp_https", "test_browser_launch_budget"], args.output, env,
                      requires_tests=True))
         gates.append(run_command("actual_navigation", [sys.executable, "qualify_navigation.py",
                      "--approved-owned-fixture-host", "--engine", "chromium", "--chromium", args.chromium],
