@@ -1,0 +1,13 @@
+test_positive_and_normal_expiry (test_session_clock.SessionClockTests.test_positive_and_normal_expiry) ... ok
+test_nan_revokes_before_target_and_cannot_recover (test_session_clock.SessionClockTests.test_nan_revokes_before_target_and_cannot_recover) ... ok
+test_backward_clock_revokes_before_target (test_session_clock.SessionClockTests.test_backward_clock_revokes_before_target) ... ok
+test_invalid_initial_clock_never_calls_factory (test_session_clock.SessionClockTests.test_invalid_initial_clock_never_calls_factory) ... ok
+test_throwing_clock_never_calls_factory (test_session_clock.SessionClockTests.test_throwing_clock_never_calls_factory) ... ok
+test_infinite_initial_clock_never_calls_factory (test_session_clock.SessionClockTests.test_infinite_initial_clock_never_calls_factory) ... ok
+test_initialization_uses_start_deadline (test_session_clock.SessionClockTests.test_initialization_uses_start_deadline) ... ok
+test_expiry_during_read_discards_response_and_session (test_session_clock.SessionClockTests.test_expiry_during_read_discards_response_and_session) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 8.037s
+
+OK
