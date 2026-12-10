@@ -2,8 +2,9 @@
 
 ## GWEC required clock controls — #272 (2026-12-10)
 
-- [ ] Require explicit registration and exact execution count of the eight existing session-clock tests; demonstrate partial suite refusal.
-- [ ] Record focused tests and pinned evidence; independent full approved-host rerun and installed integration remain open.
+- [x] Require explicit registration and exact execution count of the eight existing session-clock tests; three baseline false-pass subcases fixed; 5/5 focused supervisor tests pass.
+- [x] [Pinned evidence and reproducer](services/gwec-headless/SESSION_CLOCK_CONTROL_REGISTRATION_VERIFICATION.md).
+- [ ] Independent full approved-host rerun, actual TLS and installed integration remain open.
 
 ## GWEC fixture candidate bound — #264 (2026-12-07)
 
