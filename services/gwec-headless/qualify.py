@@ -22,6 +22,19 @@ from playwright.sync_api import Error as BrowserError, sync_playwright
 
 HERE = Path(__file__).resolve().parent
 
+# Explicit security-control registration: discovery of a nonempty module is
+# not proof that all required controls ran. Update this when adding controls.
+SESSION_CLOCK_METHODS = (
+    "test_positive_and_normal_expiry",
+    "test_nan_revokes_before_target_and_cannot_recover",
+    "test_backward_clock_revokes_before_target",
+    "test_invalid_initial_clock_never_calls_factory",
+    "test_throwing_clock_never_calls_factory",
+    "test_infinite_initial_clock_never_calls_factory",
+    "test_initialization_uses_start_deadline",
+    "test_expiry_during_read_discards_response_and_session",
+)
+
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode()
@@ -151,7 +164,8 @@ def valid_navigation_result(data, expected_engine, expected_runner_sha256=None):
 
 
 def run_command(name, argv, destination, env, *, timeout=240, requires_tests=False,
-                requires_navigation=False, expected_engine=None, expected_runner_sha256=None):
+                requires_navigation=False, expected_engine=None, expected_runner_sha256=None,
+                expected_test_count=None):
     start = time.monotonic()
     try:
         process = subprocess.run(argv, cwd=HERE, env=env, capture_output=True, timeout=timeout)
@@ -175,6 +189,8 @@ def run_command(name, argv, destination, env, *, timeout=240, requires_tests=Fal
             status, reason = "failed", "missing_or_zero_required_tests"
         elif terminal is None or skipped > int(summaries[0]):
             status, reason = "failed", "missing_or_invalid_test_result"
+        elif expected_test_count is not None and int(summaries[0]) != expected_test_count:
+            status, reason = "failed", "required_test_count_mismatch"
         elif skipped:
             status, reason = "blocked", "required_tests_skipped"
     if status == "passed" and requires_navigation:
@@ -188,6 +204,7 @@ def run_command(name, argv, destination, env, *, timeout=240, requires_tests=Fal
             "elapsed_ms": round((time.monotonic() - start) * 1000),
             "tests_run": int(summaries[0]) if len(summaries) == 1 else None,
             "tests_skipped": skipped,
+            **({"tests_expected": expected_test_count} if expected_test_count is not None else {}),
             "log": {"path": logfile, "sha256": sha256(output)}}
 
 
@@ -258,7 +275,8 @@ def main(argv=None):
                          env, requires_tests=True)]
     # Clock/revocation checks use real loopback TLS but need no browser engine.
     gates.append(run_command("session_clock", [sys.executable, "-m", "unittest", "-v",
-                 "test_session_clock"], args.output, env, requires_tests=True))
+                 *("test_session_clock.SessionClockTests." + method for method in SESSION_CLOCK_METHODS)],
+                 args.output, env, requires_tests=True, expected_test_count=len(SESSION_CLOCK_METHODS)))
     probe = probe_browser(args.chromium)
     gates.append({"gate": "sandboxed_browser_start", **probe})
     if probe["status"] == "passed":
