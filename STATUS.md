@@ -1,5 +1,10 @@
 # Status
 
+## GWEC required clock controls — #272 (2026-12-10)
+
+- [ ] Require explicit registration and exact execution count of the eight existing session-clock tests; demonstrate partial suite refusal.
+- [ ] Record focused tests and pinned evidence; independent full approved-host rerun and installed integration remain open.
+
 ## GWEC fixture candidate bound — #264 (2026-12-07)
 
 - [x] Align Browser candidate validation with the 16-path configured budget and Align #2118's 15-operation bound.
