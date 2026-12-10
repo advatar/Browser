@@ -1,5 +1,11 @@
 # Status
 
+## GWEC cold-start initialize latency — #276 (2026-12-10)
+
+- [x] Root cause: MCP `initialize` ran a freshness compile that launched one Playwright driver + Chromium per fixture path (up to 16; 17 for replay) inside the synchronous HTTPS handler. Reproduced a 45 s client timeout with a 16-path fixture and modeled cold start.
+- [x] One sandboxed Chromium per compile/replay with a fresh isolated context per page; launch-budget regression (actual Chromium) fails on baseline, passes on fix; 69/69 suite; nine-gate qualifier 9/9 ([verification](services/gwec-headless/COLD_START_VERIFICATION.md)).
+- [ ] Independent review, then Kline #348 `gwec.py` pin `f70489f9`.
+
 ## GWEC required clock controls — #272 (2026-12-10)
 
 - [x] Require explicit registration and exact execution count of the eight existing session-clock tests; three baseline false-pass subcases fixed; 5/5 focused supervisor tests pass.
