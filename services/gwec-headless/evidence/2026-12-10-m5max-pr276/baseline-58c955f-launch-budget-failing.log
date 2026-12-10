@@ -1,0 +1,45 @@
+test_compile_uses_one_launch_and_a_fresh_context_per_page (test_browser_launch_budget.BrowserLaunchBudgetTests.test_compile_uses_one_launch_and_a_fresh_context_per_page) ... FAIL
+test_drift_is_still_refused_with_a_shared_launch (test_browser_launch_budget.BrowserLaunchBudgetTests.test_drift_is_still_refused_with_a_shared_launch) ... ok
+test_replay_uses_one_launch_and_revalidates_every_page (test_browser_launch_budget.BrowserLaunchBudgetTests.test_replay_uses_one_launch_and_revalidates_every_page) ... FAIL
+test_single_observe_keeps_its_own_launch (test_browser_launch_budget.BrowserLaunchBudgetTests.test_single_observe_keeps_its_own_launch) ... ok
+
+======================================================================
+FAIL: test_compile_uses_one_launch_and_a_fresh_context_per_page (test_browser_launch_budget.BrowserLaunchBudgetTests.test_compile_uses_one_launch_and_a_fresh_context_per_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/070960045727/scratchpad/gwec-276/services/gwec-headless/test_browser_launch_budget.py", line 103, in test_compile_uses_one_launch_and_a_fresh_context_per_page
+    self.assertEqual((self.counter.drivers, self.counter.launches), (1, 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (16, 16) != (1, 1)
+
+First differing element 0:
+16
+1
+
+- (16, 16)
+?   -   -
+
++ (1, 1)
+
+======================================================================
+FAIL: test_replay_uses_one_launch_and_revalidates_every_page (test_browser_launch_budget.BrowserLaunchBudgetTests.test_replay_uses_one_launch_and_revalidates_every_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/070960045727/scratchpad/gwec-276/services/gwec-headless/test_browser_launch_budget.py", line 116, in test_replay_uses_one_launch_and_revalidates_every_page
+    self.assertEqual((self.counter.drivers, self.counter.launches), (1, 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (17, 17) != (1, 1)
+
+First differing element 0:
+17
+1
+
+- (17, 17)
+?   -   -
+
++ (1, 1)
+
+----------------------------------------------------------------------
+Ran 4 tests in 59.142s
+
+FAILED (failures=2)

@@ -97,16 +97,21 @@ class FixtureTests(unittest.TestCase):
     def test_target_changes_between_revalidation_and_observation(self):
         bundle = self.worker.compile("/")
         name = bundle["candidate"]["operations"][0]["name"]
-        compile_original = self.worker.compile
+        # replay revalidates through the shared-engine _compile seam (#276);
+        # change the target after revalidation and before observation.
+        compile_original = self.worker._compile
+        calls = []
 
-        def compile_then_change(start):
-            fresh = compile_original(start)
+        def compile_then_change(browser, start):
+            fresh = compile_original(browser, start)
+            calls.append(start)
             self.pages["/panel"] = '<title>Changed</title><p>New terms</p>'
             return fresh
 
-        self.worker.compile = compile_then_change
+        self.worker._compile = compile_then_change
         with self.assertRaisesRegex(Refused, "target changed during replay"):
             self.worker.replay(bundle, name)
+        self.assertEqual(calls, ["/"])  # the injected change really ran
 
     def test_bad_bundle_base_and_response_bounds(self):
         with self.assertRaises(Refused):
