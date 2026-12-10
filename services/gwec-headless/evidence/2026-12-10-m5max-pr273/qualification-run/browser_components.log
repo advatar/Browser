@@ -1,0 +1,15 @@
+test_bad_bundle_base_and_response_bounds (test_gwec.FixtureTests.test_bad_bundle_base_and_response_bounds) ... ok
+test_discover_export_replay_and_independent_request_log (test_gwec.FixtureTests.test_discover_export_replay_and_independent_request_log) ... ok
+test_drift_and_rehashed_substitution_refused (test_gwec.FixtureTests.test_drift_and_rehashed_substitution_refused) ... ok
+test_redirect_unknown_path_and_origin_refused (test_gwec.FixtureTests.test_redirect_unknown_path_and_origin_refused) ... ok
+test_target_changes_between_revalidation_and_observation (test_gwec.FixtureTests.test_target_changes_between_revalidation_and_observation) ... ok
+test_drift_after_listing_and_malformed_inputs (test_mcp_stdio.MCPTests.test_drift_after_listing_and_malformed_inputs) ... ok
+test_real_stdio_process (test_mcp_stdio.MCPTests.test_real_stdio_process) ... ok
+test_boundary_and_expiry_do_not_touch_fixture (test_mcp_https.HTTPSFixtureTests.test_boundary_and_expiry_do_not_touch_fixture) ... ok
+test_drift_never_returns_structured_success (test_mcp_https.HTTPSFixtureTests.test_drift_never_returns_structured_success) ... ok
+test_real_tls_lifecycle_and_deterministic_read (test_mcp_https.HTTPSFixtureTests.test_real_tls_lifecycle_and_deterministic_read) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 45.299s
+
+OK
