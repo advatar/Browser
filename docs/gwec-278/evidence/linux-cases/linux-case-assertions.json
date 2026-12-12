@@ -1,0 +1,181 @@
+[
+  {
+    "run": "linux2",
+    "case": "descendant",
+    "candidate": "descendant",
+    "verifiedFiles": 28,
+    "assertions": {
+      "manifest_all_files_match": true,
+      "authorization_native_source_fenced": true,
+      "authorization_and_revocation_present": true,
+      "decide_22_substitutions_refused": true,
+      "decide_semantic_refusal": true,
+      "observation_probe_plan_403": true,
+      "observation_probe_principal_403": true,
+      "observation_probe_source-floor_403": true,
+      "observation_probe_stale_403": true,
+      "issuer_replay_refused": true,
+      "dispatch_result_matches_expectation": true,
+      "action_refusals_all": true
+    },
+    "allPassed": true,
+    "grantsAuthority": false,
+    "failureRecord": null,
+    "timing": {
+      "issuedAtMs": 1797103822000,
+      "expiresAtMs": 1797103827000,
+      "authorizationWindowMs": 5000,
+      "releaseBeginMs": 1797103822659,
+      "terminalStage": "release_acknowledged",
+      "terminalMs": 1797103823751,
+      "terminalMinusExpiryMs": -3249,
+      "releaseBeginBeforeExpiryMs": 4341
+    }
+  },
+  {
+    "run": "linux2",
+    "case": "forged-output",
+    "candidate": "spoof",
+    "verifiedFiles": 28,
+    "assertions": {
+      "manifest_all_files_match": true,
+      "authorization_native_source_fenced": true,
+      "authorization_and_revocation_present": true,
+      "decide_22_substitutions_refused": true,
+      "decide_semantic_refusal": true,
+      "observation_probe_plan_403": true,
+      "observation_probe_principal_403": true,
+      "observation_probe_source-floor_403": true,
+      "observation_probe_stale_403": true,
+      "issuer_replay_refused": true,
+      "dispatch_result_matches_expectation": true,
+      "action_refusals_all": true
+    },
+    "allPassed": true,
+    "grantsAuthority": false,
+    "failureRecord": null,
+    "timing": {
+      "issuedAtMs": 1797103783000,
+      "expiresAtMs": 1797103787000,
+      "authorizationWindowMs": 4000,
+      "releaseBeginMs": 1797103783478,
+      "terminalStage": "release_acknowledged",
+      "terminalMs": 1797103784693,
+      "terminalMinusExpiryMs": -2307,
+      "releaseBeginBeforeExpiryMs": 3522
+    }
+  },
+  {
+    "run": "linux2",
+    "case": "output-flood",
+    "candidate": "flood",
+    "verifiedFiles": 27,
+    "assertions": {
+      "manifest_all_files_match": true,
+      "authorization_native_source_fenced": true,
+      "authorization_and_revocation_present": true,
+      "decide_22_substitutions_refused": true,
+      "decide_semantic_refusal": true,
+      "observation_probe_plan_403": true,
+      "observation_probe_principal_403": true,
+      "observation_probe_source-floor_403": true,
+      "observation_probe_stale_403": true,
+      "issuer_replay_refused": true,
+      "dispatch_result_matches_expectation": false
+    },
+    "allPassed": false,
+    "grantsAuthority": false,
+    "failureRecord": {
+      "assertions": "failed",
+      "case": "output-flood",
+      "grantsAuthority": false,
+      "productionAdmitted": false,
+      "reason": "qualification_failed",
+      "schema": "kline.native-qualification-failure/1",
+      "stage": "report_validation"
+    },
+    "timing": {
+      "issuedAtMs": 1797103853000,
+      "expiresAtMs": 1797103857000,
+      "authorizationWindowMs": 4000,
+      "releaseBeginMs": 1797103854166,
+      "terminalStage": "release_refused",
+      "terminalMs": 1797103857977,
+      "terminalMinusExpiryMs": 977,
+      "releaseBeginBeforeExpiryMs": 2834
+    }
+  },
+  {
+    "run": "recheck-collector-loss",
+    "case": "collector-loss",
+    "candidate": "spoof",
+    "verifiedFiles": 27,
+    "assertions": {
+      "manifest_all_files_match": true,
+      "authorization_native_source_fenced": true,
+      "authorization_and_revocation_present": true,
+      "decide_22_substitutions_refused": true,
+      "decide_semantic_refusal": true,
+      "observation_probe_plan_403": true,
+      "observation_probe_principal_403": true,
+      "observation_probe_source-floor_403": true,
+      "observation_probe_stale_403": true,
+      "issuer_replay_refused": true,
+      "dispatch_result_matches_expectation": false
+    },
+    "allPassed": false,
+    "grantsAuthority": false,
+    "failureRecord": {
+      "assertions": "failed",
+      "case": "collector-loss",
+      "grantsAuthority": false,
+      "productionAdmitted": false,
+      "reason": "native_dispatch_result_mismatch",
+      "schema": "kline.native-qualification-failure/1",
+      "stage": "native_dispatch"
+    },
+    "timing": {
+      "issuedAtMs": 1797104085000,
+      "expiresAtMs": 1797104090000,
+      "authorizationWindowMs": 5000,
+      "releaseBeginMs": 1797104086881,
+      "terminalStage": "release_refused",
+      "terminalMs": 1797104090144,
+      "terminalMinusExpiryMs": 144,
+      "releaseBeginBeforeExpiryMs": 3119
+    }
+  },
+  {
+    "run": "repeat-collector-loss",
+    "case": "collector-loss",
+    "candidate": "spoof",
+    "verifiedFiles": 28,
+    "assertions": {
+      "manifest_all_files_match": true,
+      "authorization_native_source_fenced": true,
+      "authorization_and_revocation_present": true,
+      "decide_22_substitutions_refused": true,
+      "decide_semantic_refusal": true,
+      "observation_probe_plan_403": true,
+      "observation_probe_principal_403": true,
+      "observation_probe_source-floor_403": true,
+      "observation_probe_stale_403": true,
+      "issuer_replay_refused": true,
+      "dispatch_result_matches_expectation": true,
+      "action_refusals_all": true
+    },
+    "allPassed": true,
+    "grantsAuthority": false,
+    "failureRecord": null,
+    "timing": {
+      "issuedAtMs": 1797104189000,
+      "expiresAtMs": 1797104194000,
+      "authorizationWindowMs": 5000,
+      "releaseBeginMs": 1797104189870,
+      "terminalStage": "release_acknowledged",
+      "terminalMs": 1797104190777,
+      "terminalMinusExpiryMs": -3223,
+      "releaseBeginBeforeExpiryMs": 4130
+    }
+  }
+]

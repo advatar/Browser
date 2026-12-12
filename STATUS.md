@@ -2140,3 +2140,4 @@ Final evidence:
 - `git diff --check` passed.
 
 - [x] #278 Publish the eleven-epic GWEC acceptance matrix, local reruns, source pins and open qualification gates.
+- [x] #278 review (PR #279): per-case Linux assertion summaries re-derived from exported evidence, with the checker; the collector-loss 144 ms figure reproduced from retained timing. ZeroK sandbox-required probe rerun with command, image identity, exit status and redacted stderr under SHA256SUMS. Both original failures stay recorded, and the ZeroK positive gate stays blocked.
