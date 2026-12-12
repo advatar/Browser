@@ -1,0 +1,39 @@
+TAP version 13
+# Subtest: unavailable browser refuses completion without owned temporary artifacts
+ok 1 - unavailable browser refuses completion without owned temporary artifacts
+  ---
+  duration_ms: 1926.578417
+  type: 'test'
+  ...
+# Subtest: controlled browser executes only authenticated sample task
+not ok 2 - controlled browser executes only authenticated sample task
+  ---
+  duration_ms: 2169.006126
+  type: 'test'
+  location: '/app/server.test.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    500 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 500
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///app/server.test.mjs:62:14)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2240.004751

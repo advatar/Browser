@@ -2138,3 +2138,5 @@ Final evidence:
 - GUI Vitest command passed and the Vite 5.4.21 production build succeeded.
 - Both linked worktrees remained clean throughout consolidation.
 - `git diff --check` passed.
+
+- [x] #278 Publish the eleven-epic GWEC acceptance matrix, local reruns, source pins and open qualification gates.
