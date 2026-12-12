@@ -18,6 +18,7 @@
       "dispatch_result_matches_expectation": true,
       "action_refusals_all": true
     },
+    "missingRequired": [],
     "allPassed": true,
     "grantsAuthority": false,
     "failureRecord": null,
@@ -51,6 +52,7 @@
       "dispatch_result_matches_expectation": true,
       "action_refusals_all": true
     },
+    "missingRequired": [],
     "allPassed": true,
     "grantsAuthority": false,
     "failureRecord": null,
@@ -81,8 +83,12 @@
       "observation_probe_source-floor_403": true,
       "observation_probe_stale_403": true,
       "issuer_replay_refused": true,
-      "dispatch_result_matches_expectation": false
+      "dispatch_result_matches_expectation": false,
+      "action_refusals_all": false
     },
+    "missingRequired": [
+      "action-probes.json"
+    ],
     "allPassed": false,
     "grantsAuthority": false,
     "failureRecord": {
@@ -121,8 +127,12 @@
       "observation_probe_source-floor_403": true,
       "observation_probe_stale_403": true,
       "issuer_replay_refused": true,
-      "dispatch_result_matches_expectation": false
+      "dispatch_result_matches_expectation": false,
+      "action_refusals_all": false
     },
+    "missingRequired": [
+      "action-probes.json"
+    ],
     "allPassed": false,
     "grantsAuthority": false,
     "failureRecord": {
@@ -164,6 +174,7 @@
       "dispatch_result_matches_expectation": true,
       "action_refusals_all": true
     },
+    "missingRequired": [],
     "allPassed": true,
     "grantsAuthority": false,
     "failureRecord": null,
