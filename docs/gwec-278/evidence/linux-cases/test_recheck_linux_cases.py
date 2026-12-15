@@ -10,7 +10,8 @@ import recheck_linux_cases as rc
 
 FIELDS = [f'f{i:02d}' for i in range(22)]
 
-def write_case(root, run, case, released=True, drop=(), mutate=None, keep_manifest_entry=False):
+def write_case(root, run, case, released=True, drop=(), mutate=None, keep_manifest_entry=False,
+               unlisted=(), extra=None):
     d = pathlib.Path(root) / run / 'public' / case
     d.mkdir(parents=True)
     effect = {'params': [{'dimension': f, 'value': {'type': 'digest'}} for f in FIELDS]}
@@ -33,6 +34,7 @@ def write_case(root, run, case, released=True, drop=(), mutate=None, keep_manife
             durableIntentInstanceReconsumeRefused=True, durableBindingReconsumeRefused=True)
     if mutate:
         mutate(files)
+    files.update(extra or {})
     manifest = {}
     for name, value in files.items():
         raw = json.dumps(value).encode()
@@ -40,6 +42,8 @@ def write_case(root, run, case, released=True, drop=(), mutate=None, keep_manife
         if name not in drop:
             (d / name).write_bytes(raw)
         elif not keep_manifest_entry:
+            del manifest[name]
+        if name in unlisted:
             del manifest[name]
     (d / 'manifest.json').write_text(json.dumps(manifest))
     return f'{run}/{case}'
@@ -89,6 +93,49 @@ class Recheck(unittest.TestCase):
         r = self.run_one(case='expiry', released=False)
         self.assertTrue(r['allPassed'])
         self.assertNotIn('action_refusals_all', r['assertions'])
+
+    # Reviewer recheck 13 Dec 2026 (Browser#279 comment 7668383810).
+    def test_required_file_present_but_unmanifested_fails(self):
+        for name in ('action-probes.json', 'action-result.json', 'evidence.json'):
+            with self.subTest(name=name):
+                r = self.run_one(unlisted=(name,))
+                self.assertFalse(r['allPassed'])
+                self.assertFalse(r['assertions']['manifest_all_files_match'])
+                self.assertIn(name, r['unmanifestedRequired'])
+
+    def test_failure_record_vetoes_passing_assertions(self):
+        for listed in (False, True):
+            with self.subTest(listed=listed):
+                with tempfile.TemporaryDirectory() as root:
+                    spec = write_case(root, 'run', 'descendant',
+                                      extra={'failure.json': {'error': 'fixture failure'}},
+                                      unlisted=() if listed else ('failure.json',))
+                    if not listed:
+                        (pathlib.Path(root) / 'run/public/descendant/failure.json').write_text('{"error":"x"}')
+                    r = rc.check(root, spec)
+                self.assertTrue(all(r['assertions'].values()))
+                self.assertIsNotNone(r['failureRecord'])
+                self.assertFalse(r['allPassed'])
+
+    def test_incomplete_assertion_set_fails(self):
+        original = rc.RELEASED_ASSERTIONS
+        rc.RELEASED_ASSERTIONS = original + ['not_evaluated_by_checker']
+        try:
+            r = self.run_one()
+        finally:
+            rc.RELEASED_ASSERTIONS = original
+        self.assertTrue(all(r['assertions'].values()))
+        self.assertEqual(r['expectedAssertions'], 13)
+        self.assertFalse(r['allPassed'])
+
+    def test_unmanifested_timing_is_not_reported(self):
+        timing = {'events': [{'stage': 'release_begin', 'epochMillis': 1797033601000},
+                             {'stage': 'refused', 'epochMillis': 1797033606144}]}
+        r = self.run_one(extra={'action-timings.json': timing}, unlisted=('action-timings.json',))
+        self.assertIsInstance(r['timing'], str)
+        self.assertTrue(r['allPassed'])  # timing is reported only, never an acceptance input
+        r = self.run_one(extra={'action-timings.json': timing})
+        self.assertEqual(r['timing']['terminalMinusExpiryMs'], 1144)
 
 if __name__ == '__main__':
     unittest.main()

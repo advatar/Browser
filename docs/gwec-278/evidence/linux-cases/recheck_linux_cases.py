@@ -12,9 +12,25 @@ Required exported files per case (absence is a failed assertion, never a skip):
                   source-floor,stale}.json
   released cases: action-result.json, action-probes.json (every case except
                   expiry, as in Kline run_suite.py)
-  timing (optional, reported only): action-timings.json
+  timing (optional, reported only): action-timings.json; reported only when
+                  it and authorization.json are listed in, and match, the manifest
+
+A case passes only if every required file is present, listed in manifest.json
+and matches its listed digest; the exact required assertion set is present and
+true; and no failure.json is retained (a failure record vetoes success).
 """
 import datetime, hashlib, json, pathlib, sys
+
+REQUIRED = ['evidence.json', 'authorization.json', 'revocation-result.json', 'decide-probes.json',
+            'native-input.json', 'issuer-replay-probes.json',
+            *(f'observation-probe-{m}.json' for m in ('plan', 'principal', 'source-floor', 'stale'))]
+RELEASED_REQUIRED = ['action-result.json', 'action-probes.json']
+ASSERTIONS = ['manifest_all_files_match', 'authorization_native_source_fenced',
+              'authorization_and_revocation_present', 'decide_22_substitutions_refused',
+              'decide_semantic_refusal',
+              *(f'observation_probe_{m}_403' for m in ('plan', 'principal', 'source-floor', 'stale')),
+              'issuer_replay_refused', 'dispatch_result_matches_expectation']
+RELEASED_ASSERTIONS = ['action_refusals_all']
 
 def load(p):
     return json.loads(p.read_bytes())
@@ -41,10 +57,18 @@ def check(root, spec):
     a, missing = {}, []
     fault = {'expiry': 'expiry'}.get(case)
     released = fault != 'expiry'
+    required = REQUIRED + (RELEASED_REQUIRED if released else [])
+    def digest_ok(manifest, n):
+        return (n in manifest and (d / n).is_file() and
+                'sha256:' + hashlib.sha256((d / n).read_bytes()).hexdigest() == manifest[n])
     def manifest_ok():
         manifest = need(d / 'manifest.json')
-        return manifest and all((d / n).is_file() and
-            'sha256:' + hashlib.sha256((d / n).read_bytes()).hexdigest() == h for n, h in manifest.items())
+        unlisted = [n for n in required if n not in manifest]
+        out['unmanifestedRequired'] = unlisted
+        # Every required file must be hashed; a present-but-unlisted file is unverified.
+        return (isinstance(manifest, dict) and manifest and not unlisted and
+                all(digest_ok(manifest, n) for n in manifest))
+    out = {}
     assertion(a, missing, 'manifest_all_files_match', manifest_ok)
     assertion(a, missing, 'authorization_native_source_fenced',
               lambda: need(d / 'evidence.json').get('authorization') == 'native_decide_action_source_fenced_fixture')
@@ -77,12 +101,21 @@ def check(root, spec):
                       durableIntentInstanceReconsumeRefused=True, durableBindingReconsumeRefused=True))
     ev = load(d / 'evidence.json') if (d / 'evidence.json').is_file() else {}
     manifest = load(d / 'manifest.json') if (d / 'manifest.json').is_file() else {}
+    failure = d / 'failure.json'
+    expected = ASSERTIONS + (RELEASED_ASSERTIONS if released else [])
+    complete = sorted(a) == sorted(expected)
     out = dict(run=run, case=case, candidate=ev.get('candidate'), verifiedFiles=len(manifest),
-               assertions=a, missingRequired=sorted(set(missing)), allPassed=all(a.values()) and not missing, grantsAuthority=False,
-               failureRecord=load(d / 'failure.json') if (d / 'failure.json').is_file() else None)
+               assertions=a, expectedAssertions=len(expected), missingRequired=sorted(set(missing)),
+               unmanifestedRequired=out.get('unmanifestedRequired', required),
+               failureRecord=load(failure) if failure.is_file() else None, grantsAuthority=False)
+    # A retained failure record contradicts success, whatever the assertions say.
+    out['allPassed'] = (complete and all(a.values()) and not missing and
+                        not out['unmanifestedRequired'] and not failure.exists())
     t = d / 'action-timings.json'
     auth = d / 'authorization.json'
-    if t.is_file() and auth.is_file():
+    if t.is_file() and auth.is_file() and not (digest_ok(manifest, t.name) and digest_ok(manifest, auth.name)):
+        out['timing'] = 'unverified: timing or authorization file not bound by the manifest'
+    elif t.is_file() and auth.is_file():
         events = {e['stage']: e['epochMillis'] for e in load(t)['events']}
         p = load(auth)['payload']
         exp = int(datetime.datetime.strptime(p['expires_at'], '%Y-%m-%dT%H:%M:%SZ')

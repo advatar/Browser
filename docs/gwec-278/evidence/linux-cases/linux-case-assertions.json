@@ -18,10 +18,12 @@
       "dispatch_result_matches_expectation": true,
       "action_refusals_all": true
     },
+    "expectedAssertions": 12,
     "missingRequired": [],
-    "allPassed": true,
-    "grantsAuthority": false,
+    "unmanifestedRequired": [],
     "failureRecord": null,
+    "grantsAuthority": false,
+    "allPassed": true,
     "timing": {
       "issuedAtMs": 1797103822000,
       "expiresAtMs": 1797103827000,
@@ -52,10 +54,12 @@
       "dispatch_result_matches_expectation": true,
       "action_refusals_all": true
     },
+    "expectedAssertions": 12,
     "missingRequired": [],
-    "allPassed": true,
-    "grantsAuthority": false,
+    "unmanifestedRequired": [],
     "failureRecord": null,
+    "grantsAuthority": false,
+    "allPassed": true,
     "timing": {
       "issuedAtMs": 1797103783000,
       "expiresAtMs": 1797103787000,
@@ -73,7 +77,7 @@
     "candidate": "flood",
     "verifiedFiles": 27,
     "assertions": {
-      "manifest_all_files_match": true,
+      "manifest_all_files_match": false,
       "authorization_native_source_fenced": true,
       "authorization_and_revocation_present": true,
       "decide_22_substitutions_refused": true,
@@ -86,11 +90,14 @@
       "dispatch_result_matches_expectation": false,
       "action_refusals_all": false
     },
+    "expectedAssertions": 12,
     "missingRequired": [
       "action-probes.json"
     ],
-    "allPassed": false,
-    "grantsAuthority": false,
+    "unmanifestedRequired": [
+      "action-result.json",
+      "action-probes.json"
+    ],
     "failureRecord": {
       "assertions": "failed",
       "case": "output-flood",
@@ -100,6 +107,8 @@
       "schema": "kline.native-qualification-failure/1",
       "stage": "report_validation"
     },
+    "grantsAuthority": false,
+    "allPassed": false,
     "timing": {
       "issuedAtMs": 1797103853000,
       "expiresAtMs": 1797103857000,
@@ -117,7 +126,7 @@
     "candidate": "spoof",
     "verifiedFiles": 27,
     "assertions": {
-      "manifest_all_files_match": true,
+      "manifest_all_files_match": false,
       "authorization_native_source_fenced": true,
       "authorization_and_revocation_present": true,
       "decide_22_substitutions_refused": true,
@@ -130,11 +139,14 @@
       "dispatch_result_matches_expectation": false,
       "action_refusals_all": false
     },
+    "expectedAssertions": 12,
     "missingRequired": [
       "action-probes.json"
     ],
-    "allPassed": false,
-    "grantsAuthority": false,
+    "unmanifestedRequired": [
+      "action-result.json",
+      "action-probes.json"
+    ],
     "failureRecord": {
       "assertions": "failed",
       "case": "collector-loss",
@@ -144,6 +156,8 @@
       "schema": "kline.native-qualification-failure/1",
       "stage": "native_dispatch"
     },
+    "grantsAuthority": false,
+    "allPassed": false,
     "timing": {
       "issuedAtMs": 1797104085000,
       "expiresAtMs": 1797104090000,
@@ -174,10 +188,12 @@
       "dispatch_result_matches_expectation": true,
       "action_refusals_all": true
     },
+    "expectedAssertions": 12,
     "missingRequired": [],
-    "allPassed": true,
-    "grantsAuthority": false,
+    "unmanifestedRequired": [],
     "failureRecord": null,
+    "grantsAuthority": false,
+    "allPassed": true,
     "timing": {
       "issuedAtMs": 1797104189000,
       "expiresAtMs": 1797104194000,
