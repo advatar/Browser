@@ -1,6 +1,13 @@
 ## Private-overlay test configuration (#247)
 
 - [x] All four routing tests passed with explicit local adapter fixtures. The disabled-default recorder also passed. Xcode reported five passes and zero skips on macOS.
+- [x] #203 macOS build-for-testing passed with the MainActor recorder and #247 fixtures on Swift tree 470178fa. Used UniversalInteractionKit 41f8d982 and gateway SDK 555092ca with the committed Package.resolved unchanged. The current local UI kit requires a different A2UI revision.
+
+## #282 — GUI dependency compatibility
+
+- [x] #250 Playwright 1.65.2 and its test runner passed frozen npm and pnpm workspace and standalone installs, the GUI unit test and production builds on Node 24.19.0. Six Chromium tests passed against orbit-shell-ui d64882e.
+- [x] #254 and #281 Vitest, UI and coverage 5.0.5 passed all four frozen install, build, unit, UI startup and coverage checks. Six Chromium checks passed on the npm workspace.
+- [x] #252 and #283 GUI Vite 8.4.1 and 8.4.4 passed the same four install checks and six Chromium cases with #280 workspace semver 7.8.6. The GUI now uses 8.4.4. Root npm retains Vite 6.4.6 for other consumers.
 
 ## Embedded wallet test isolation (#251)
 
@@ -2142,3 +2149,8 @@ Final evidence:
 - GUI Vitest command passed and the Vite 5.4.21 production build succeeded.
 - Both linked worktrees remained clean throughout consolidation.
 - `git diff --check` passed.
+
+- [x] #278 Publish the eleven-epic GWEC acceptance matrix, local reruns, source pins and open qualification gates.
+- [x] #278 review (PR #279): per-case Linux assertion summaries re-derived from exported evidence, with the checker; the collector-loss 144 ms figure reproduced from retained timing. ZeroK sandbox-required probe rerun with command, image identity, exit status and redacted stderr under SHA256SUMS. Both original failures stay recorded, and the ZeroK positive gate stays blocked.
+- [x] #278 follow-up review (r4901026204): the Linux checker fails explicitly on any absent mandatory file (action-probes.json for released cases), and the required files are documented. A synthetic self-test covers 6 cases; it fails against the previous checker. Published output regenerated: the passes are unchanged at 12/12, and the two failures are now 10/12 with action-probes.json missing.
+- [x] #278 evidence-integrity recheck (comment 7668383810): every required file must also be listed in, and match, the manifest; a retained failure.json vetoes success; the exact assertion set is required; timing is reported only when manifest-bound. Four new self-test controls (10 total) fail against d83daf23. Regenerated: passes unchanged at 12/12; both failures now 9/12.
