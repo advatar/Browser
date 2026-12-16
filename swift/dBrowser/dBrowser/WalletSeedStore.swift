@@ -25,11 +25,15 @@ enum WalletSeedFactory {
     }
 }
 
+protocol WalletSeedProviding {
+    func loadOrCreateSeed(account: String) -> String
+}
+
 /// Persists the embedded wallet seed in the system Keychain, scoped to this device and only
 /// readable after first unlock. If the Keychain is unavailable (for example an unentitled test
 /// host), it transparently falls back to a process-lifetime in-memory cache so behavior degrades
 /// gracefully instead of trapping. In a normally-entitled app build the seed is Keychain-backed.
-final class KeychainWalletSeedStore {
+final class KeychainWalletSeedStore: WalletSeedProviding {
     private let service: String
     private var inMemoryFallback: [String: String] = [:]
 

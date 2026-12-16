@@ -1,0 +1,151 @@
+{
+  "worker_sha256": "38925dc2f578737e8861ba531a5f53ddd18721b0188979af739ae469d15e5008",
+  "cases": [
+    {
+      "case": "capture",
+      "worker_error": null,
+      "sha256": "2d3fc035752be6a22e95b6d4e5e9867ea18277795742f999984eb700249a860f",
+      "revision": "3204d755c2df9042c92e65ebf9aef2892f62412775e8faec076f979cf367b25b"
+    },
+    {
+      "case": "wrapped",
+      "worker_error": null,
+      "sha256": "10c48974272af16e6b80aec9f420e4222ea323d5f84a7841e343d55032a5b2f1",
+      "revision": "3204d755c2df9042c92e65ebf9aef2892f62412775e8faec076f979cf367b25b"
+    },
+    {
+      "case": "byte-limit",
+      "worker_error": null,
+      "sha256": "d89e0513a8d443f6667e14cf119235fb87681ca52f635f63f98094db1e1e32d9",
+      "revision": "3204d755c2df9042c92e65ebf9aef2892f62412775e8faec076f979cf367b25b"
+    },
+    {
+      "case": "one-byte-over",
+      "worker_error": "Refused",
+      "sha256": "f3c25a0d468a66d3180b1d7068544cd2fc7b4a2e0c20733017d34afb102895e6",
+      "revision": null
+    },
+    {
+      "case": "invalid-utf8",
+      "worker_error": "UnicodeDecodeError",
+      "sha256": "8a06afcc5452ede14fac7dedbd53423a3898b81c8674e7234b295554e5ebc972",
+      "revision": null
+    },
+    {
+      "case": "duplicate-wrapper",
+      "worker_error": "ValueError",
+      "sha256": "2bc8c4d5f88e3f487b67ed9503bfa6633c4c9f03b583a5086d4f5c21eee7b749",
+      "revision": null
+    },
+    {
+      "case": "duplicate-nested",
+      "worker_error": "ValueError",
+      "sha256": "7cbd8fe3865bb92421dbf0b51bc3654a59f4207810be51d0ca9c3c0cd36ac5b4",
+      "revision": null
+    },
+    {
+      "case": "non-json",
+      "worker_error": "ValueError",
+      "sha256": "839a1bd1c10ac6496e3bfb85ff4483c11316a698c2d81480bc4f4e08a5f24ae1",
+      "revision": null
+    },
+    {
+      "case": "nested",
+      "worker_error": "Refused",
+      "sha256": "bb0fe1604ba08f14daa9daf72e5db17b282e6e357c43d7b85b56f2d68334fedb",
+      "revision": null
+    },
+    {
+      "case": "stale",
+      "worker_error": "Refused",
+      "sha256": "4555e87196ca5846a9824ddbb58e25f2710400e748d87d972054437a480e9a7e",
+      "revision": null
+    },
+    {
+      "case": "operations-0",
+      "worker_error": null,
+      "sha256": "d1dd9f368ef41973745ac8103e560858a50231e2dbcba20df39cba6fbf46699f",
+      "revision": "66475f5da78b254a030d1aa2281d517c3b494b5f26905383c7669a3129ce36a6"
+    },
+    {
+      "case": "operations-15",
+      "worker_error": null,
+      "sha256": "4d0059e886f43a862ce90088fe67c8a872f1dcd9a6f7d86eabc2161e6e3685a9",
+      "revision": "46d587f7faeddd67c0fa3709416706241d0df708c160680f7b7e98a3ab1915a6"
+    },
+    {
+      "case": "operations-16",
+      "worker_error": "Refused",
+      "sha256": "6cbb0d66e99efd2626911d043a5ac1de0faa1a9cfc5ee78837cceee0fc5fd21e",
+      "revision": null
+    },
+    {
+      "case": "publisher",
+      "worker_error": "Refused",
+      "sha256": "ce0db754ad72c552f4107f61c77ad57a5ede298a50c473c195de5f5a055b9284",
+      "revision": null
+    },
+    {
+      "case": "pap_conformance",
+      "worker_error": "Refused",
+      "sha256": "12138b9a8eae68441542f2b1e6d66c7ae336ea72845087514860682a3902b8d2",
+      "revision": null
+    },
+    {
+      "case": "qualification",
+      "worker_error": "Refused",
+      "sha256": "74ce564d1090cab8cdc4166e74bd33079897f212fb58923fa18f8f0b3989a53e",
+      "revision": null
+    },
+    {
+      "case": "origin",
+      "worker_error": "Refused",
+      "sha256": "64cc1ab2c60be98a5396ff259e66e83c4ceed766032e46d5c318e7b29e930ef4",
+      "revision": null
+    },
+    {
+      "case": "start",
+      "worker_error": "Refused",
+      "sha256": "b057fe73acbd620677e4f9f69de21ff4f41abe4eead564c0a59681b7e9badb62",
+      "revision": null
+    },
+    {
+      "case": "authority",
+      "worker_error": "Refused",
+      "sha256": "24df966997bff09e46877e2b3bf42ed4a8dd85c86533d4e89b6f8d904f2422f4",
+      "revision": null
+    },
+    {
+      "case": "effect",
+      "worker_error": "Refused",
+      "sha256": "569d4652cf183bfdecebeead5a7280a3ce2af22946cc0e145167de68a060c34e",
+      "revision": null
+    },
+    {
+      "case": "path",
+      "worker_error": "Refused",
+      "sha256": "43d94eec86519967f08dbc75e873af960de0126c77582645e86690439d7c75f8",
+      "revision": null
+    },
+    {
+      "case": "name",
+      "worker_error": "Refused",
+      "sha256": "ffc48fb6a02f691b262754ee190d5c9f39ab419e88c63449518dff794f6ef0a8",
+      "revision": null
+    },
+    {
+      "case": "inputSchema",
+      "worker_error": "Refused",
+      "sha256": "f93e9d4396a50ce065ec7bca468ae67d45b5e0fdf5aa2ee463b7239205d1cc38",
+      "revision": null
+    },
+    {
+      "case": "outputSchema",
+      "worker_error": "Refused",
+      "sha256": "e943239f8fe61714abf1b4138a10ae111c3fa443bc644e2b67088da533f0b90a",
+      "revision": null
+    }
+  ],
+  "installed": false,
+  "release_permission": false
+}
