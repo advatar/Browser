@@ -2138,3 +2138,8 @@ Final evidence:
 - GUI Vitest command passed and the Vite 5.4.21 production build succeeded.
 - Both linked worktrees remained clean throughout consolidation.
 - `git diff --check` passed.
+
+- [x] #278 Publish the eleven-epic GWEC acceptance matrix, local reruns, source pins and open qualification gates.
+- [x] #278 review (PR #279): per-case Linux assertion summaries re-derived from exported evidence, with the checker; the collector-loss 144 ms figure reproduced from retained timing. ZeroK sandbox-required probe rerun with command, image identity, exit status and redacted stderr under SHA256SUMS. Both original failures stay recorded, and the ZeroK positive gate stays blocked.
+- [x] #278 follow-up review (r4901026204): the Linux checker fails explicitly on any absent mandatory file (action-probes.json for released cases), and the required files are documented. A synthetic self-test covers 6 cases; it fails against the previous checker. Published output regenerated: the passes are unchanged at 12/12, and the two failures are now 10/12 with action-probes.json missing.
+- [x] #278 evidence-integrity recheck (comment 7668383810): every required file must also be listed in, and match, the manifest; a retained failure.json vetoes success; the exact assertion set is required; timing is reported only when manifest-bound. Four new self-test controls (10 total) fail against d83daf23. Regenerated: passes unchanged at 12/12; both failures now 9/12.

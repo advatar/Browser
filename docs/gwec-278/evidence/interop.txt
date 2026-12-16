@@ -1,0 +1,6 @@
+PASS origin log controls: GET, POST, HEAD, OPTIONS
+PASS positive: 5 TLS commands, 10 expected fixture GETs, no unexpected requests
+PASS drift: 4 TLS commands, 9 expected fixture GETs, no unexpected requests
+PASS wrong-id: 4 TLS commands, 10 expected fixture GETs, no unexpected requests
+PASS bad-auth: 1 TLS commands, 3 expected fixture GETs, no unexpected requests
+PASS 4 actual Swift wire / TLS / Chromium offline fixture journeys; not installed Kline or real navigation
