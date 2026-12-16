@@ -2333,6 +2333,40 @@ final class BrowserViewModel: ObservableObject {
         return runID
     }
 
+    func previewPoppyFixtureOffers(origin: String, destination: String) async throws -> PoppyOfferPreview {
+        let query = try PoppyOfferQuery(origin: origin, destination: destination)
+        let client = try PoppyOfferFixture.shared.client()
+        let offers = try await client.offers(for: query, configuration: PoppyOfferFixture.configuration())
+        try Task.checkCancellation()
+
+        let recall: OpenMindMemoryRecallResult
+        if activeLLMModel.trustBoundary == .onDevice, openMindMemoryClient.hasRemoteHTTPEndpoint {
+            recall = .unavailable("Remote OpenMind recall is disabled for the selected on-device model.")
+        } else {
+            recall = await openMindMemoryClient.recall(
+                prompt: "Retrieve only explicit current aisle or window seating preferences for local ranking of synthetic flight offers.",
+                pageURLString: nil,
+                pageSnapshot: nil
+            )
+        }
+        try Task.checkCancellation()
+        let summaries = recall.decision.status == .allowed ? recall.memories.map(\.summary) : []
+        let notice: String
+        switch recall.decision.status {
+        case .allowed:
+            notice = "Used \(summaries.count) approved memory summaries locally. Only explicit seating preferences affect this preview."
+        case .denied:
+            notice = "Memory access was denied. Showing the fixture's original order."
+        case .stepUpRequired:
+            notice = "Memory access needs approval. Showing the fixture's original order."
+        case .unavailable:
+            notice = "OpenMind memory is unavailable. Showing the fixture's original order."
+        }
+        return PoppyOfferPreview(
+            query: query, offers: PoppyOfferRanking.rank(offers, approvedSummaries: summaries), memoryNotice: notice
+        )
+    }
+
     @discardableResult
     func requestOpenMindStepUp() -> Task<Void, Never>? {
         guard let recall = latestOpenMindRecall,
