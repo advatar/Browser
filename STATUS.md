@@ -1,3 +1,8 @@
+## Private-overlay test configuration (#247)
+
+- [x] All four routing tests passed with explicit local adapter fixtures. The disabled-default recorder also passed. Xcode reported five passes and zero skips on macOS.
+- [x] #203 macOS build-for-testing passed with the MainActor recorder and #247 fixtures on Swift tree 470178fa. Used UniversalInteractionKit 41f8d982 and gateway SDK 555092ca with the committed Package.resolved unchanged. The current local UI kit requires a different A2UI revision.
+
 ## #282 — GUI dependency compatibility
 
 - [x] #250 Playwright 1.65.2 and its test runner passed frozen npm and pnpm workspace and standalone installs, the GUI unit test and production builds on Node 24.19.0. Six Chromium tests passed against orbit-shell-ui d64882e.
