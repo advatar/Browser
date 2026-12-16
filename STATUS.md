@@ -1,3 +1,9 @@
+## Poppy read-only integration — #214
+
+- [x] Discover and show advertised Poppy 1.x channels in Copilot for the current HTTPS site. Verified five discovery tests, including a URLSession fixture that checks the outgoing request.
+- [x] #215 macOS arm64 build-for-testing and all five native discovery tests passed on Swift tree 99bb56d9 with the #203 package revisions.
+- [ ] Add signed-out offer lookup and governed local OpenMind ranking.
+
 ## Private-overlay test configuration (#247)
 
 - [x] All four routing tests passed with explicit local adapter fixtures. The disabled-default recorder also passed. Xcode reported five passes and zero skips on macOS.
