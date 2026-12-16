@@ -1,0 +1,1 @@
+docker run --rm --network none gwec-zerok:c63c0276 node --input-type=module -e 'import {chromium} from "playwright";const b=await chromium.launch({executablePath:chromium.executablePath(),chromiumSandbox:true,headless:true});await b.close()'

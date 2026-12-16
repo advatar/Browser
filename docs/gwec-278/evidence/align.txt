@@ -1,0 +1,11 @@
+test_worker_vectors (test_candidate_bytes.CandidateFiles.test_worker_vectors) ... ok
+test_actual_browser_capture (test_fixture_candidate.FixtureCandidateTests.test_actual_browser_capture) ... ok
+test_digest_and_duplicate_refusal (test_fixture_candidate.FixtureCandidateTests.test_digest_and_duplicate_refusal) ... ok
+test_integrity_is_not_authority (test_fixture_candidate.FixtureCandidateTests.test_integrity_is_not_authority) ... ok
+test_operation_refusals_even_with_recomputed_digest (test_fixture_candidate.FixtureCandidateTests.test_operation_refusals_even_with_recomputed_digest) ... ok
+test_semantic_refusals_even_with_recomputed_digest (test_fixture_candidate.FixtureCandidateTests.test_semantic_refusals_even_with_recomputed_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.041s
+
+OK

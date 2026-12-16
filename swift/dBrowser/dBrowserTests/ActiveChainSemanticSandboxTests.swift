@@ -127,8 +127,23 @@ struct ActiveChainSemanticSandboxTests {
     @Test
     func canonicalVectorVerifierAcceptsExactEnvelope() throws {
         let verifier = ActiveChainCanonicalVectorVerifier(configuration: .current)
-        let vector = try verifier.verify(vectorText, expectedVectorID: "principal-v1")
-        #expect(vector.envelope.count == 9)
+        // Envelope from testing/vectors/canonical/principal-v1.txt at reviewedRevision.
+        let reference = """
+        vector=principal-v1
+        type_tag=0x0020
+        schema_version=1
+        envelope_hex=002000019a0211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111104222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444000000000000000700555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555000000000000000000000000000003e8000000000000002a000000000000002b
+        """
+        let vector = try verifier.verify(reference, expectedVectorID: "principal-v1")
+        #expect(vector.typeTag == 0x0020)
+        #expect(vector.envelope.count == 288)
+        #expect(throws: ActiveChainVectorError.hashMismatch) {
+            try verifier.verify(vectorText, expectedVectorID: "principal-v1")
+        }
+        let unpinnedID = "credential-v1"
+        #expect(throws: ActiveChainVectorError.hashMismatch) {
+            try verifier.verify(reference.replacing("principal-v1", with: unpinnedID), expectedVectorID: unpinnedID)
+        }
     }
 
     @Test
