@@ -1,3 +1,8 @@
+## #282 — GUI dependency compatibility
+
+- [ ] Align Playwright for #250 across root and standalone npm and pnpm installs and run GUI checks.
+- [ ] Reconcile Vite and Vitest peer upgrades for #252 and #254.
+
 ## Pinned principal vector (#176)
 
 - [x] Bound principal-v1 to the source and envelope SHA-256 digests at ActiveChain 2befc06b. The real 288-byte vector passed and unpinned or substituted envelopes were refused. All 12 sandbox tests passed.
