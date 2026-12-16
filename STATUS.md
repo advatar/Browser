@@ -2,7 +2,7 @@
 
 - [x] #250 Playwright 1.65.2 and its test runner passed frozen npm and pnpm workspace and standalone installs, the GUI unit test and production builds on Node 24.19.0. Six Chromium tests passed against orbit-shell-ui d64882e.
 - [x] #254 and #281 Vitest, UI and coverage 5.0.5 passed all four frozen install, build, unit, UI startup and coverage checks. Six Chromium checks passed on the npm workspace.
-- [x] #252 and #280 GUI Vite 8.4.1 passed the same four install checks and six Chromium cases with workspace semver 7.8.6. Root npm retains Vite 6.4.6 for other consumers.
+- [x] #252 and #283 GUI Vite 8.4.1 and 8.4.4 passed the same four install checks and six Chromium cases with #280 workspace semver 7.8.6. The GUI now uses 8.4.4. Root npm retains Vite 6.4.6 for other consumers.
 
 ## Embedded wallet test isolation (#251)
 
