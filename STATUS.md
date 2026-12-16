@@ -1,3 +1,8 @@
+## #282 — GUI dependency compatibility
+
+- [x] #250 Playwright 1.65.2 and its test runner passed frozen npm and pnpm workspace and standalone installs, the GUI unit test and production builds on Node 24.19.0. Six Chromium tests passed against orbit-shell-ui d64882e.
+- [ ] Reconcile Vite and Vitest peer upgrades for #252 and #254.
+
 ## Embedded wallet test isolation (#251)
 
 - [x] Mocked wallet tests use per-fixture seeds. The disposable-account Keychain integration test and all 348 macOS unit tests passed with #218 integrated, including the view-model case that explicitly enables its local overlay fixture.
