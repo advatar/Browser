@@ -1,0 +1,224 @@
+[
+  {
+    "run": "linux2",
+    "case": "descendant",
+    "manifestSha256": "4d6c55b98edf9f19bc14f02447c7ab2edc6bd69e73d5c5fd725e2c2199509813",
+    "verifiedFiles": 28
+  },
+  {
+    "run": "linux2",
+    "case": "forged-output",
+    "manifestSha256": "41a34dcf6bc862c48943b78dd3dce904bca851caa8a1ec8320652b8d30cd7d0a",
+    "verifiedFiles": 28
+  },
+  {
+    "run": "linux2",
+    "case": "output-flood",
+    "manifestSha256": "6b8776c854584f25c0584fdcaf0c7bbdbdbd79fd6da467a2172a3c0afd7ce0f5",
+    "verifiedFiles": 27,
+    "failure": {
+      "assertions": "failed",
+      "case": "output-flood",
+      "grantsAuthority": false,
+      "productionAdmitted": false,
+      "reason": "qualification_failed",
+      "schema": "kline.native-qualification-failure/1",
+      "stage": "report_validation"
+    }
+  },
+  {
+    "run": "recheck-output-flood",
+    "case": "output-flood",
+    "manifestSha256": "0db3f3824d68fbf56dc9a696c5297ecb9998bf788b7d22b60b2f9aeda644ce58",
+    "verifiedFiles": 28,
+    "summary": {
+      "schema": "kline.native-disposable-linux-suite/1",
+      "cases": [
+        {
+          "case": "output-flood",
+          "assertions": "passed",
+          "nativeRelease": true,
+          "committedRevocationRefused": true,
+          "evidence": "output-flood/evidence.json",
+          "ownerServiceBinary": {
+            "Auctor": "a03176aaa4f1131046adaa4344fbd7675b61f866b1dffa1c9a46453681c05628",
+            "ARC_INTAKE": "bd1392fd1d6ac36723d31d7aab00c3fc391aa198a84b3cf23694adb319a56ec0"
+          },
+          "ownerSource": "03a5b57efa52538aa16c92d451889c6fb73a571c"
+        }
+      ],
+      "productionAdmitted": false,
+      "grantsAuthority": false,
+      "swiftProposalBinaryDigest": "sha256:4a5c79cb3cc474aedb310b5cfd721ce243bf040d5c5ee827f80d6ef767208717",
+      "authority": "native_decide_action_with_real_source_fence",
+      "principalContext": "operator_installed_synthetic_auctor_fixture",
+      "signing": "qualification_host_test_custody",
+      "coverage": "UNKNOWN_NONATOMIC_DOCKER_DIAGNOSTIC"
+    }
+  },
+  {
+    "run": "recheck-expiry",
+    "case": "expiry",
+    "manifestSha256": "bf64266380f5971b33793fcc0732ae64a63937bd3a515075360f468c6da70b27",
+    "verifiedFiles": 26,
+    "summary": {
+      "schema": "kline.native-disposable-linux-suite/1",
+      "cases": [
+        {
+          "case": "expiry",
+          "assertions": "passed",
+          "nativeRelease": false,
+          "committedRevocationRefused": true,
+          "evidence": "expiry/evidence.json",
+          "ownerServiceBinary": {
+            "Auctor": "a03176aaa4f1131046adaa4344fbd7675b61f866b1dffa1c9a46453681c05628",
+            "ARC_INTAKE": "bd1392fd1d6ac36723d31d7aab00c3fc391aa198a84b3cf23694adb319a56ec0"
+          },
+          "ownerSource": "03a5b57efa52538aa16c92d451889c6fb73a571c"
+        }
+      ],
+      "productionAdmitted": false,
+      "grantsAuthority": false,
+      "swiftProposalBinaryDigest": "sha256:4a5c79cb3cc474aedb310b5cfd721ce243bf040d5c5ee827f80d6ef767208717",
+      "authority": "native_decide_action_with_real_source_fence",
+      "principalContext": "operator_installed_synthetic_auctor_fixture",
+      "signing": "qualification_host_test_custody",
+      "coverage": "UNKNOWN_NONATOMIC_DOCKER_DIAGNOSTIC"
+    }
+  },
+  {
+    "run": "recheck-runtime-loss",
+    "case": "runtime-loss",
+    "manifestSha256": "c27d7afd53e1a4f1a78022d731e4105037d27a236bebb323d5dab0bb4b0f906d",
+    "verifiedFiles": 28,
+    "summary": {
+      "schema": "kline.native-disposable-linux-suite/1",
+      "cases": [
+        {
+          "case": "runtime-loss",
+          "assertions": "passed",
+          "nativeRelease": true,
+          "committedRevocationRefused": true,
+          "evidence": "runtime-loss/evidence.json",
+          "ownerServiceBinary": {
+            "Auctor": "a03176aaa4f1131046adaa4344fbd7675b61f866b1dffa1c9a46453681c05628",
+            "ARC_INTAKE": "bd1392fd1d6ac36723d31d7aab00c3fc391aa198a84b3cf23694adb319a56ec0"
+          },
+          "ownerSource": "03a5b57efa52538aa16c92d451889c6fb73a571c"
+        }
+      ],
+      "productionAdmitted": false,
+      "grantsAuthority": false,
+      "swiftProposalBinaryDigest": "sha256:4a5c79cb3cc474aedb310b5cfd721ce243bf040d5c5ee827f80d6ef767208717",
+      "authority": "native_decide_action_with_real_source_fence",
+      "principalContext": "operator_installed_synthetic_auctor_fixture",
+      "signing": "qualification_host_test_custody",
+      "coverage": "UNKNOWN_NONATOMIC_DOCKER_DIAGNOSTIC"
+    }
+  },
+  {
+    "run": "recheck-collector-loss",
+    "case": "collector-loss",
+    "manifestSha256": "216a74b35804bd1f35adf85cbe84d17ec17c1f9a39e7b64ccf6ed8e917efc475",
+    "verifiedFiles": 27,
+    "failure": {
+      "assertions": "failed",
+      "case": "collector-loss",
+      "grantsAuthority": false,
+      "productionAdmitted": false,
+      "reason": "native_dispatch_result_mismatch",
+      "schema": "kline.native-qualification-failure/1",
+      "stage": "native_dispatch"
+    }
+  },
+  {
+    "run": "recheck-start-response-loss",
+    "case": "start-response-loss",
+    "manifestSha256": "a651fb79140e8f1eb988e2d4c9b6d8b6032ba986fdee82a69f9e0ea017ac7343",
+    "verifiedFiles": 28,
+    "summary": {
+      "schema": "kline.native-disposable-linux-suite/1",
+      "cases": [
+        {
+          "case": "start-response-loss",
+          "assertions": "passed",
+          "nativeRelease": true,
+          "committedRevocationRefused": true,
+          "evidence": "start-response-loss/evidence.json",
+          "ownerServiceBinary": {
+            "Auctor": "a03176aaa4f1131046adaa4344fbd7675b61f866b1dffa1c9a46453681c05628",
+            "ARC_INTAKE": "bd1392fd1d6ac36723d31d7aab00c3fc391aa198a84b3cf23694adb319a56ec0"
+          },
+          "ownerSource": "03a5b57efa52538aa16c92d451889c6fb73a571c"
+        }
+      ],
+      "productionAdmitted": false,
+      "grantsAuthority": false,
+      "swiftProposalBinaryDigest": "sha256:4a5c79cb3cc474aedb310b5cfd721ce243bf040d5c5ee827f80d6ef767208717",
+      "authority": "native_decide_action_with_real_source_fence",
+      "principalContext": "operator_installed_synthetic_auctor_fixture",
+      "signing": "qualification_host_test_custody",
+      "coverage": "UNKNOWN_NONATOMIC_DOCKER_DIAGNOSTIC"
+    }
+  },
+  {
+    "run": "recheck-removal-response-loss",
+    "case": "removal-response-loss",
+    "manifestSha256": "6fe486f15ddf0d1d5572a4a20a70491b4d64168e99d4e10753af09e54f06bea3",
+    "verifiedFiles": 29,
+    "summary": {
+      "schema": "kline.native-disposable-linux-suite/1",
+      "cases": [
+        {
+          "case": "removal-response-loss",
+          "assertions": "passed",
+          "nativeRelease": true,
+          "committedRevocationRefused": true,
+          "evidence": "removal-response-loss/evidence.json",
+          "ownerServiceBinary": {
+            "Auctor": "a03176aaa4f1131046adaa4344fbd7675b61f866b1dffa1c9a46453681c05628",
+            "ARC_INTAKE": "bd1392fd1d6ac36723d31d7aab00c3fc391aa198a84b3cf23694adb319a56ec0"
+          },
+          "ownerSource": "03a5b57efa52538aa16c92d451889c6fb73a571c"
+        }
+      ],
+      "productionAdmitted": false,
+      "grantsAuthority": false,
+      "swiftProposalBinaryDigest": "sha256:4a5c79cb3cc474aedb310b5cfd721ce243bf040d5c5ee827f80d6ef767208717",
+      "authority": "native_decide_action_with_real_source_fence",
+      "principalContext": "operator_installed_synthetic_auctor_fixture",
+      "signing": "qualification_host_test_custody",
+      "coverage": "UNKNOWN_NONATOMIC_DOCKER_DIAGNOSTIC"
+    }
+  },
+  {
+    "run": "repeat-collector-loss",
+    "case": "collector-loss",
+    "manifestSha256": "055538fa971e618a8f29ed3f19f845dfaeebc9d2416a07fdb28a84664a9a509f",
+    "verifiedFiles": 28,
+    "summary": {
+      "schema": "kline.native-disposable-linux-suite/1",
+      "cases": [
+        {
+          "case": "collector-loss",
+          "assertions": "passed",
+          "nativeRelease": true,
+          "committedRevocationRefused": true,
+          "evidence": "collector-loss/evidence.json",
+          "ownerServiceBinary": {
+            "Auctor": "a03176aaa4f1131046adaa4344fbd7675b61f866b1dffa1c9a46453681c05628",
+            "ARC_INTAKE": "bd1392fd1d6ac36723d31d7aab00c3fc391aa198a84b3cf23694adb319a56ec0"
+          },
+          "ownerSource": "03a5b57efa52538aa16c92d451889c6fb73a571c"
+        }
+      ],
+      "productionAdmitted": false,
+      "grantsAuthority": false,
+      "swiftProposalBinaryDigest": "sha256:4a5c79cb3cc474aedb310b5cfd721ce243bf040d5c5ee827f80d6ef767208717",
+      "authority": "native_decide_action_with_real_source_fence",
+      "principalContext": "operator_installed_synthetic_auctor_fixture",
+      "signing": "qualification_host_test_custody",
+      "coverage": "UNKNOWN_NONATOMIC_DOCKER_DIAGNOSTIC"
+    }
+  }
+]

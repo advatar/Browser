@@ -1,0 +1,10 @@
+date_utc: 2026-12-12T22:22:17Z
+image: gwec-zerok:c63c0276
+image_id: sha256:492bb38250c0b1651aa43b9021eaa7be8f37b90ebf99efa7dc9e396bc301ed47
+created: 2026-12-12T19:24:27.746918838Z
+os_arch: linux/arm64
+user: pwuser
+docker_server: 29.9.3 linux/arm64 kernel=7.0.14-linuxkit
+security_options: [name=seccomp,profile=builtin name=cgroupns]
+
+base_image_from_build_log: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:f1e7e01021efd65dd1a2c56064be399f3e4de00fd021ac561325f2bfbb2b837a
