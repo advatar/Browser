@@ -1,7 +1,8 @@
 ## #282 — GUI dependency compatibility
 
 - [x] #250 Playwright 1.65.2 and its test runner passed frozen npm and pnpm workspace and standalone installs, the GUI unit test and production builds on Node 24.19.0. Six Chromium tests passed against orbit-shell-ui d64882e.
-- [ ] Reconcile Vite and Vitest peer upgrades for #252 and #254.
+- [x] #254 and #281 Vitest, UI and coverage 5.0.5 passed all four frozen install, build, unit, UI startup and coverage checks. Six Chromium checks passed on the npm workspace.
+- [ ] Reconcile the Vite upgrade in #252.
 
 ## Embedded wallet test isolation (#251)
 
