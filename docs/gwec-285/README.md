@@ -4,6 +4,22 @@
 
 **0/11 release-qualified.** This run used the M5 Max with 128 GiB, arm64 macOS 27.3, Xcode 27.3, Swift 6.4.4, Python 3.12.13, Playwright 1.57.0 and Docker 29.9.3. Test counts in separate suites can overlap. [Owner snapshot](evidence/owners.json) records PR base and head revisions, observed checks and merge state at initial inspection. Empty checks or review decisions give no assurance. The Action required-check API returned 403.
 
+## Follow-up at 04:29 UTC
+
+These results supersede the early open local Ubuntu and spent-grant checks below. The initial snapshot and both expiry trials remain available. All five new PRs require independent review. No checks were reported for the new heads. Commits carry [skip ci].
+
+| Owner and source | Reproduction and observed boundary |
+|---|---|
+| [Action #165](https://github.com/advatar/Action/pull/165) over #163 → #160 | [Installed host evidence](https://github.com/advatar/Action/tree/3c5be2e209dc64a4dd173fee177909ec13b0e42b/docs/qualification/evidence/gwec-installed-164-20261219) at implementation 2bcbed92f54001f39c86b5a14beb71c0a219cac9. A debug ELF exceeded 64 MiB before configuration validation. Package debug line tables brought it under the unchanged limit. macOS 249 passed, 10 ignored. Translated Ubuntu amd64 271 passed, 11 ignored. Zero failures in both final suites. Hosted #163 remains red. |
+| [Causal #239](https://github.com/advatar/Causal/pull/239) over #238 | [Final session and failure history](https://github.com/advatar/Causal/tree/1d2df8db1203a031071843823728e760649de114/contracts/independent-outcome-observation/v2/20261219) with Action 2bcbed92, Auctor 9e1b53c40247daeac06a3aa94e1d817b6a913a2a, Decide cce0b331dcb189c9659b7b45fd95e6799aa2d294 (#155 → #151), Causal 1647d3eba889ab59e7670d5b497fc694c9a98687 and Align a885b3dc68c14ba0ce9e9737ad3cf1bf93235562. One journal, five distinct grants and confirmations, five spent-grant refusals, no extra traffic. Six zero-request negatives and one lost reply remaining UNKNOWN. Same-host only. |
+| [Effect #67](https://github.com/advatar/Effect/pull/67) over #64 | [Document vectors and relay inventory](https://github.com/advatar/Effect/tree/57e495f04c96963fc75ac55ac60378bb744a0795/docs/verification/browser-fixture-document) at 40e8234246671bdf6b4cf79b5a0dab39803884c1. 28 cases match across Python, Swift and Rust. The separate Swift relay observed ten GETs including three before initialization. Each needs its own authorized operation. |
+| [OpenMind #481](https://github.com/advatar/OpenMind/pull/481) over f44a279e6b44526a59d18626b1fe6b974e3c10ff | [Synthetic provider](https://github.com/advatar/OpenMind/tree/d239ecdfc8f1ceffdb1c5564ad8fccf9a8dc242c/integrations/poppy) scope withdrawal and refresh. 147 tests with 259 subtests and a separate seven smoke checks. No approved external tenant or installed vault. |
+| [Decide #144](https://github.com/advatar/Decide/issues/144#issuecomment-7860719935) | Software ML-DSA-65 interoperability at Auctor 7c47ece1be238f697bc7d84f3ce86ff9ad61d910 and Decide 5bd24c2882a9990692ec9618341443850514f23c. Installed authorization, rotation and hardware custody remain unqualified. |
+
+On resumption check [#222](https://github.com/advatar/Browser/issues/222), the current stack heads, review threads and Kline reservation first. Obtain authorized hosted Linux verification on the corrected Action stack. After the current reservation ends, use Kline's work-unit protocol for [#463](https://github.com/advatar/Kline/issues/463), forward both checkpoint callbacks and qualify a signed installation against the original journal with interruption and restart. Bind the ten retrievals at the trusted host before enabling the downstream journey. Preserve separate negative runs and every earlier failure.
+
+## Initial observations
+
 | Epic | Evidence in this run | Remaining gate |
 |---|---|---|
 | [E1](https://github.com/advatar/Browser/issues/223) | [#277](https://github.com/advatar/Browser/pull/277) actual navigation in Chromium 143.0.7499.4, Playwright WebKit 26.0 and native WKWebView on 27.3. [Nine gates](evidence/qualification.json) passed. | dBrowser application, devices, session recovery and installed common driver |

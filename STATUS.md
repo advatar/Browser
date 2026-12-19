@@ -2173,3 +2173,4 @@ Final evidence:
 ## GWEC #285 / #222
 
 - [x] Record all three actual navigation outcomes, verify the evidence inventory and refresh the release matrix without changing earlier evidence.
+- [x] Reconcile final Linux replay, native attribution, connector scope and document identity evidence with the initial snapshot.
