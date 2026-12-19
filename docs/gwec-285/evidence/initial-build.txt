@@ -1,0 +1,38 @@
+native_webkit/GWECNativeWebKitNavigation.swift:232:1: error: statements are not allowed at the top level
+230 |
+231 | let input = FileHandle.standardInput.readDataToEndOfFile()
+232 | guard input.count <= 64 * 1024, let config = try? JSONDecoder().decode(Config.self, from: input) else {
+    | `- error: statements are not allowed at the top level
+233 |     emit(["status": "failed", "reason": "invalid_config"])
+234 |     exit(2)
+
+native_webkit/GWECNativeWebKitNavigation.swift:238:1: error: expressions are not allowed at the top level
+236 |
+237 | let application = NSApplication.shared
+238 | application.setActivationPolicy(.prohibited)
+    | `- error: expressions are not allowed at the top level
+239 | Task { @MainActor in
+240 |     do {
+
+native_webkit/GWECNativeWebKitNavigation.swift:239:1: error: expressions are not allowed at the top level
+237 | let application = NSApplication.shared
+238 | application.setActivationPolicy(.prohibited)
+239 | Task { @MainActor in
+    | `- error: expressions are not allowed at the top level
+240 |     do {
+241 |         emit(try await run(config))
+
+native_webkit/GWECNativeWebKitNavigation.swift:248:1: error: expressions are not allowed at the top level
+246 |     }
+247 | }
+248 | DispatchQueue.main.asyncAfter(deadline: .now() + 60) {
+    | `- error: expressions are not allowed at the top level
+249 |     emit(["status": "failed", "reason": "runner_timeout"])
+250 |     exit(1)
+
+native_webkit/GWECNativeWebKitNavigation.swift:252:1: error: expressions are not allowed at the top level
+250 |     exit(1)
+251 | }
+252 | application.run()
+    | `- error: expressions are not allowed at the top level
+253 |

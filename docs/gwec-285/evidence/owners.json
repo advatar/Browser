@@ -1,0 +1,234 @@
+{
+  "https://github.com/advatar/Action/pull/160": {
+    "baseRefName": "codex/gwec-150-durable-http-uncertainty",
+    "baseRefOid": "876fa131b940a66e67bfda4691aa4a3bc3adde94",
+    "headRefName": "feat/gwec-mcp-bound-release",
+    "headRefOid": "f64836ed2e1319c1a3e5af3064281f7b9f20f149",
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": "",
+    "merge": null,
+    "observed": {}
+  },
+  "https://github.com/advatar/Action/pull/163": {
+    "baseRefName": "feat/gwec-mcp-bound-release",
+    "baseRefOid": "f64836ed2e1319c1a3e5af3064281f7b9f20f149",
+    "headRefName": "work/173-correlated-outcomes",
+    "headRefOid": "88dab15a5391b8d9f58e54e3761d8bdd1b866728",
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": "",
+    "merge": null,
+    "observed": {
+      "SUCCESS": 2,
+      "FAILURE": 2
+    }
+  },
+  "https://github.com/advatar/Align/pull/2354": {
+    "baseRefName": "main",
+    "baseRefOid": "a0a550e62089a8b5b3455ac26d46ba0b960866cb",
+    "headRefName": "work/173-correlated-outcomes",
+    "headRefOid": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": "",
+    "merge": null,
+    "observed": {}
+  },
+  "https://github.com/advatar/Auctor/pull/240": {
+    "baseRefName": "main",
+    "baseRefOid": "19fd3bdddac2c5afbb6fad81cee032d0efba98c5",
+    "headRefName": "feat/gwec-mcp-feed-case",
+    "headRefOid": "9e1b53c40247daeac06a3aa94e1d817b6a913a2a",
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": "",
+    "merge": null,
+    "observed": {}
+  },
+  "https://github.com/advatar/BrIAn/pull/964": {
+    "baseRefName": "main",
+    "baseRefOid": "fc70b4faf99710a03c7b3ef6e915af04621a9578",
+    "headRefName": "codex/gwec-963-native-qualification-evidence",
+    "headRefOid": "bd6158f45ae9836376a6941c0de4d62a2f67fe95",
+    "state": "MERGED",
+    "isDraft": false,
+    "reviewDecision": "",
+    "merge": "da0eafb6e33911f0c7eb0193ec8bee080c323116",
+    "observed": {}
+  },
+  "https://github.com/advatar/Browser/pull/277": {
+    "baseRefName": "codex/gwec-272-clock-control-registration",
+    "baseRefOid": "58c955f34109e8d53d889245784b96f3c9e701f2",
+    "headRefName": "claude/gwec-276-single-browser-launch",
+    "headRefOid": "44b93e154b6cd1f674a22f6dd0129ce83b7ef8db",
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": "",
+    "merge": null,
+    "observed": {}
+  },
+  "https://github.com/advatar/Browser/pull/279": {
+    "baseRefName": "main",
+    "baseRefOid": "ddd2386e74db0195c83e5695011fb33603273b8a",
+    "headRefName": "feat/278-gwec-qualification",
+    "headRefOid": "68257511ddf2a15b13e758557717df8f57b1db18",
+    "state": "MERGED",
+    "isDraft": false,
+    "reviewDecision": "",
+    "merge": "e39c71d56b5933aa57ea43ab642dbd43cf6ffdef",
+    "observed": {}
+  },
+  "https://github.com/advatar/Causal/pull/237": {
+    "baseRefName": "main",
+    "baseRefOid": "7fc6de00010e56813cfa8088837039da739cd440",
+    "headRefName": "work/171-pending-recovery",
+    "headRefOid": "c5606f6dc3b63035b3a50d20b207aa5b3e3ac7c0",
+    "state": "MERGED",
+    "isDraft": false,
+    "reviewDecision": "",
+    "merge": "d78e0d179fce2df8dcf1a4993fa4082d241b063a",
+    "observed": {}
+  },
+  "https://github.com/advatar/Causal/pull/238": {
+    "baseRefName": "main",
+    "baseRefOid": "d78e0d179fce2df8dcf1a4993fa4082d241b063a",
+    "headRefName": "work/173-outcome-v2",
+    "headRefOid": "6ae9fe99ccb534864957b08d60f7066b2d0bd3b2",
+    "state": "MERGED",
+    "isDraft": false,
+    "reviewDecision": "",
+    "merge": "1647d3eba889ab59e7670d5b497fc694c9a98687",
+    "observed": {}
+  },
+  "https://github.com/advatar/Decide/pull/145": {
+    "baseRefName": "main",
+    "baseRefOid": "506b18ccc94ed3143993ffc13b95ed0adefcb474",
+    "headRefName": "feat/144-pq-verdict-output-v2",
+    "headRefOid": "fb07e663af71337a484177223db84854f8c9d67b",
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": "",
+    "merge": null,
+    "observed": {}
+  },
+  "https://github.com/advatar/Decide/pull/146": {
+    "baseRefName": "feat/144-pq-verdict-output-v2",
+    "baseRefOid": "fb07e663af71337a484177223db84854f8c9d67b",
+    "headRefName": "feat/144-native-pq-authority-epoch-20261204",
+    "headRefOid": "5bd24c2882a9990692ec9618341443850514f23c",
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": "",
+    "merge": null,
+    "observed": {}
+  },
+  "https://github.com/advatar/Decide/pull/151": {
+    "baseRefName": "main",
+    "baseRefOid": "af36d39573eb03cf85e93e847e4800fd10f43025",
+    "headRefName": "feat/gwec-mcp-decision",
+    "headRefOid": "62576b2167621a531145d5ec6122b8ec16e845ba",
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": "",
+    "merge": null,
+    "observed": {}
+  },
+  "https://github.com/advatar/Decide/pull/155": {
+    "baseRefName": "feat/gwec-mcp-decision",
+    "baseRefOid": "62576b2167621a531145d5ec6122b8ec16e845ba",
+    "headRefName": "work/173-distinct-mcp-grants",
+    "headRefOid": "cce0b331dcb189c9659b7b45fd95e6799aa2d294",
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": "",
+    "merge": null,
+    "observed": {
+      "QUEUED": 10
+    }
+  },
+  "https://github.com/advatar/Effect/pull/64": {
+    "baseRefName": "main",
+    "baseRefOid": "6fabf2b03e17d9724f80a24f0d6a4f66fa707483",
+    "headRefName": "codex/gwec-63-mcp-lifecycle-identities",
+    "headRefOid": "1bedc5314ce20195b249dc2f6661c9fcdcec231c",
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": "",
+    "merge": null,
+    "observed": {}
+  },
+  "https://github.com/advatar/Kline/pull/441": {
+    "baseRefName": "main",
+    "baseRefOid": "5f2237c554d6471af95dcbe24d0077c49078c1bc",
+    "headRefName": "feat/440-gwec-action-channel",
+    "headRefOid": "cc1bd06ed3a423e2b2f610aba43ab448de98a952",
+    "state": "MERGED",
+    "isDraft": false,
+    "reviewDecision": "",
+    "merge": "6459cb774d801b6daea6cdced668370b5f06669f",
+    "observed": {
+      "SKIPPED": 1,
+      "SUCCESS": 5,
+      "FAILURE": 1
+    }
+  },
+  "https://github.com/advatar/Kline/pull/458": {
+    "baseRefName": "main",
+    "baseRefOid": "dceb51c85d43efa742b16a94c336e712aeff5dfd",
+    "headRefName": "feat/450-outcome",
+    "headRefOid": "289a60cc2f10a3721087f120f3953bcd3d6651a2",
+    "state": "MERGED",
+    "isDraft": false,
+    "reviewDecision": "",
+    "merge": "2d2788d96c3948a037b119a03c99292cbfeb343b",
+    "observed": {
+      "SKIPPED": 1,
+      "SUCCESS": 6
+    }
+  },
+  "https://github.com/advatar/KlineBench/pull/90": {
+    "baseRefName": "main",
+    "baseRefOid": "274d47f6d162887d465744e26c3aad1361f67da5",
+    "headRefName": "codex/gwec-77-observed-web-qualification",
+    "headRefOid": "23763d8227517c3c37c50ce9053948104a420b53",
+    "state": "MERGED",
+    "isDraft": false,
+    "reviewDecision": "",
+    "merge": "1ff24c0cf648ac4d4bb1c40dcd058369296a6426",
+    "observed": {}
+  },
+  "https://github.com/advatar/KlineBench/pull/93": {
+    "baseRefName": "codex/gwec-77-observed-web-qualification",
+    "baseRefOid": "31f5b64ebd9c85873adddc38e567e28d9ec7165f",
+    "headRefName": "review/gwec-77-replay-baseline-20261214",
+    "headRefOid": "9c8c21641880f847d50bb4837928536b22e97aa0",
+    "state": "MERGED",
+    "isDraft": false,
+    "reviewDecision": "",
+    "merge": "23763d8227517c3c37c50ce9053948104a420b53",
+    "observed": {}
+  },
+  "https://github.com/advatar/OpenMind/pull/463": {
+    "baseRefName": "main",
+    "baseRefOid": "b7bed4690bd4c70729c02758acfcde5290ab507d",
+    "headRefName": "codex/gwec-462-disclosure-freshness",
+    "headRefOid": "6d9914bd1497a827f40ac677b9ab93f86be0cbb3",
+    "state": "MERGED",
+    "isDraft": false,
+    "reviewDecision": "",
+    "merge": "2cdd3757a91d99f079928833b6462a4cd3c7d9df",
+    "observed": {}
+  },
+  "https://github.com/advatar/ZeroK/pull/96": {
+    "baseRefName": "main",
+    "baseRefOid": "7bfaa1b5d61c5b85d8a60b8023b23a97637ab00a",
+    "headRefName": "codex/gwec-93-sandboxed-chromium",
+    "headRefOid": "c63c0276d8f003bc0e775c2eb585370534a57bec",
+    "state": "MERGED",
+    "isDraft": false,
+    "reviewDecision": "",
+    "merge": "ff44102fb45c038a712bf9208b080c4e3d1adcd6",
+    "observed": {}
+  }
+}
