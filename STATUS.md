@@ -1,3 +1,8 @@
+## Governed Computer Execution — #287 / #222
+
+- [ ] Qualify bounded desktop proposals, AppKit readback and consent controls on synthetic fixtures.
+- [ ] Validate installed DeepSeek, Kline authority and BrIAn integration independently before any production route.
+
 ## Poppy signed-out fixture — #216
 
 - [x] Implement delegated ES256 signed-out requests scoped to a configured offer endpoint. Qualify signature, delegation, audience, freshness, replay and company-specific identities with ephemeral local fixture keys.
