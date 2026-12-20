@@ -1707,7 +1707,8 @@ enum LLMConversationContextRenderer {
         model: LLMModelProfile,
         latestPageSnapshot: PageSnapshot?,
         relatedPageSnapshots: [PageSnapshot] = [],
-        memoryRecall: OpenMindMemoryRecallResult? = nil
+        memoryRecall: OpenMindMemoryRecallResult? = nil,
+        compressionBatchSize: Int = 16
     ) -> LLMRenderedConversationContext {
         var memoryCitations = LLMMemoryContextPolicy.boundedCitations(
             from: memoryRecall?.memories ?? []
@@ -1723,7 +1724,7 @@ enum LLMConversationContextRenderer {
             .suffix(4)
             .map { "- \($0.message)" }
             .joined(separator: "\n")
-        var renderedMessages = conversation.messages.map(renderMessage)
+        var renderedMessages = conversation.messages.map(renderMessage)[...]
         var compressedMessages: [(id: UUID, text: String)] = []
         let containsHistoricalPageContext = conversation.messages.contains {
             $0.pageURLString != nil
@@ -1732,6 +1733,12 @@ enum LLMConversationContextRenderer {
         }
         let tokenBudget = effectiveTokenBudget(for: model)
 
+        // Every retained message appears verbatim in the prompt. Its UTF-8
+        // length alone is a lower bound, even if a committed summary shrinks.
+        // Skip only prefixes that cannot fit. Near the boundary the original
+        // exact check still decides which artifact and messages to include.
+        let batchLimit = min(16, max(1, compressionBatchSize))
+        var retainedBytes = renderedMessages.reduce(0) { $0 + $1.text.utf8.count }
         while estimatedTokens(for: prompt(
             model: model,
             switchEvents: switchEvents,
@@ -1746,7 +1753,12 @@ enum LLMConversationContextRenderer {
             containsHistoricalPageContext: containsHistoricalPageContext,
             memoryCitations: memoryCitations
         )) > tokenBudget, renderedMessages.count > 2 {
-            compressedMessages.append(renderedMessages.removeFirst())
+            for _ in 0..<min(batchLimit, renderedMessages.count - 2) {
+                let removed = renderedMessages.removeFirst()
+                compressedMessages.append(removed)
+                retainedBytes -= removed.text.utf8.count
+                if retainedBytes <= tokenBudget { break }
+            }
         }
 
         while estimatedTokens(for: prompt(
