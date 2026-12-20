@@ -457,6 +457,8 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
         lastError: "Aptos Move light-client service not checked yet."
     )
     @Published private(set) var chainTrustSnapshot: ChainTrustRegistry
+    weak var localChatExecutor: (any LocalChatExecuting)?
+    var selectedLocalTarget: LocalChatTarget?
     private let walletSeedStore: any WalletSeedProviding
     private static let embeddedWalletSeedAccount = "embedded-browser-wallet"
     private var retainedEmbeddedWalletProfile: EmbeddedWalletProfile?
@@ -987,7 +989,24 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
         }
 
         if request.preferredModelID == LLMModelRegistry.localGemmaID {
-            let failureMessage = LLMModelRegistry.localMLXUnavailableReason
+            var failureMessage = LLMModelRegistry.localMLXUnavailableReason
+            if let executor = localChatExecutor, let target = selectedLocalTarget,
+               target == executor.currentState.chatTarget {
+                do {
+                    try Task.checkCancellation()
+                    let text = try await executor.completeLocalChat(adapterPrompt, target: target)
+                    try Task.checkCancellation()
+                    guard target == selectedLocalTarget, executor.currentState.chatTarget == target,
+                          !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                        throw URLError(.badServerResponse)
+                    }
+                    return CopilotRunResult(title: "On-device MLX", summary: text,
+                                            suggestions: [], mode: .local, usageProviderKey: "mlx-native")
+                } catch {
+                    failureMessage = Task.isCancelled ? "Local inference cancelled." :
+                        "Local inference failed. Refresh SwiftLM and validate the running model."
+                }
+            }
             return CopilotRunResult(
                 title: "Local MLX unavailable",
                 summary: "",

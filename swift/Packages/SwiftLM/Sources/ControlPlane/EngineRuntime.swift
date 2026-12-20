@@ -247,7 +247,24 @@ enum ProcessSupervisor {
     }
 }
 
+private final class LocalEngineDelegate: NSObject, URLSessionTaskDelegate {
+    func urlSession(_ session: URLSession, task: URLSessionTask,
+                    willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
+                    completionHandler: @escaping @Sendable (URLRequest?) -> Void) {
+        completionHandler(nil)
+    }
+}
+
 enum EngineHTTPClient {
+    private static let session: URLSession = {
+        let config = URLSessionConfiguration.ephemeral
+        config.httpCookieStorage = nil
+        config.urlCredentialStorage = nil
+        config.urlCache = nil
+        return URLSession(configuration: config, delegate: LocalEngineDelegate(), delegateQueue: nil)
+    }()
+
+
     static func request(
         engine: ManagedEngine,
         path: String,
@@ -269,7 +286,11 @@ enum EngineHTTPClient {
             request.setValue(value, forHTTPHeaderField: key)
         }
 
-        let (data, response) = try await URLSession.shared.data(for: request)
+        guard request.url?.host == "127.0.0.1", request.url?.scheme == "http",
+              request.url?.port == Int(engine.instance.port) else {
+            throw APIErrorEnvelope(code: "ENGINE_PROXY_FAILED", message: "Expected the bound loopback engine.")
+        }
+        let (data, response) = try await session.data(for: request)
         guard let httpResponse = response as? HTTPURLResponse else {
             throw APIErrorEnvelope(code: "ENGINE_PROXY_FAILED", message: "Engine returned a non-HTTP response.")
         }

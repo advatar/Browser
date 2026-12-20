@@ -1381,6 +1381,45 @@ public actor ControlPlaneService {
         return engine
     }
 
+    /// Bind a local turn to a specific previously validated process. Neither
+    /// engine selection nor a retry is permitted after the user selected it.
+    public func completeLocalChat(modelID: String, instanceID: String, prompt: String,
+                                  developerKey: String) async throws -> String {
+        let auth = HTTPRequest(method: "POST", path: "/v1/chat/completions", query: [:],
+                               headers: ["authorization": "Bearer " + developerKey], body: Data())
+        func admittedEngine() throws -> ManagedEngine {
+            try Task.checkCancellation()
+            try requireAuthorized(auth)
+            let engine = try runningEngine(for: modelID)
+            guard engine.instance.id == instanceID, engine.instance.status == .ready,
+                  engine.instance.backendId == BackendKind.mlxNative.rawValue,
+                  engine.launchSpec.requestMode == .chat, !engine.launchSpec.enableTools,
+                  let model = models[modelID], model.status == .ready,
+                  let validation = model.lastValidation, validation.modelId == modelID,
+                  validation.backendId == engine.instance.backendId,
+                  validation.supportsLoad, validation.supportsChat, !validation.needsCustomChatTemplate,
+                  validation.riskTier == .safe || validation.riskTier == .caution else {
+                throw APIErrorEnvelope(code: "ENGINE_NOT_READY", message: "Validate and warm the selected MLX model.")
+            }
+            return engine
+        }
+        let engine = try admittedEngine()
+        let body = try Self.encoder.encode(OpenAIChatCompletionRequest(
+            model: engine.plan.engineModelName, messages: [ChatMessagePayload(role: "user", content: prompt)],
+            stream: false, maxTokens: min(512, engine.launchSpec.maxOutputTokens)
+        ))
+        let (data, _) = try await EngineHTTPClient.request(engine: engine, path: "/v1/chat/completions",
+                                                           method: "POST", body: body)
+        let current = try admittedEngine()
+        let result = try Self.decoder.decode(OpenAIChatCompletionResponse.self, from: data)
+        guard current === engine, result.model == engine.plan.engineModelName,
+              let message = result.choices.first?.message, message.role == "assistant",
+              !message.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw APIErrorEnvelope(code: "INVALID_COMPLETION", message: "No valid local reply.")
+        }
+        return message.content
+    }
+
     private func proxyChatCompletion(rawBody: Data) async throws -> HTTPResponse {
         let payload = try decode(OpenAIChatCompletionRequest.self, from: rawBody)
         let engine = try runningEngine(for: payload.model)

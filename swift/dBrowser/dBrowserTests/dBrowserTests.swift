@@ -10182,6 +10182,59 @@ struct dBrowserTests {
     }
 
     @MainActor
+    @Test func localLLMNativeBindingRequiresExactlyOneValidatedWarmEngine() {
+        var state = Self.localLLMConnectedFixture(statusLine: "Synthetic")
+        state.mode = .embedded
+        state.recommendedImport.sourceKind = .local
+        state.recommendedImport.sourceRef = "/models/gemma"
+        #expect(state.chatTarget == nil)
+        state.activeEngines[0].backendID = "mlx-native"
+        #expect(state.chatTarget == nil)
+        state.models[0].validatedForNativeChat = true
+        #expect(state.chatTarget == LocalChatTarget(modelID: "model.gemma", instanceID: "engine.gemma"))
+        state.activeEngines[0].isWarm = false
+        #expect(state.chatTarget == nil)
+        state.activeEngines[0].isWarm = true
+        state.activeEngines.append(state.activeEngines[0])
+        #expect(state.chatTarget == nil)
+        state.activeEngines.removeLast()
+        state.models[0].source = "local: /models/other"
+        #expect(state.chatTarget == nil)
+    }
+
+    @MainActor
+    @Test func localLLMCopilotCompletesOnlyWhileItsTargetRemainsCurrent() async {
+        var state = Self.localLLMConnectedFixture(statusLine: "Synthetic")
+        state.mode = .embedded
+        state.recommendedImport.sourceKind = .local
+        state.recommendedImport.sourceRef = "/models/gemma"
+        state.activeEngines[0].backendID = "mlx-native"
+        state.models[0].validatedForNativeChat = true
+        let manager = MockLocalLLMManager(initialState: state, refreshState: .disconnected())
+        let browser = makeIsolatedBrowserViewModel(localLLMManager: manager)
+        browser.selectLLMModel(LLMModelRegistry.localGemmaID)
+        #expect(browser.activeLLMModel.availability.isRunnable)
+        let request = CopilotRunRequest(prompt: "Synthetic", preferredModelID: LLMModelRegistry.localGemmaID)
+        let result = await browser.runtimeBridge.runCopilot(request)
+        #expect(result.summary == "Synthetic fixture reply")
+        #expect(result.usageProviderKey == "mlx-native")
+        let cancelled = Task { @MainActor in await browser.runtimeBridge.runCopilot(request) }
+        cancelled.cancel()
+        let abandoned = await cancelled.value
+        #expect(abandoned.executionFailureMessage != nil)
+        #expect(manager.calls.count == 1)
+        manager.replaceDuringCompletion = true
+        let stale = await browser.runtimeBridge.runCopilot(request)
+        #expect(stale.summary.isEmpty)
+        #expect(stale.executionFailureMessage != nil)
+        await browser.refreshLocalLLMManagement()
+        #expect(!browser.activeLLMModel.availability.isRunnable)
+        let stopped = await browser.runtimeBridge.runCopilot(request)
+        #expect(stopped.executionFailureMessage != nil)
+        #expect(manager.calls == ["complete:engine.gemma", "complete:engine.gemma", "refresh"])
+    }
+
+    @MainActor
     @Test func onDeviceCopilotFailsClosedWithoutSyntheticInferenceOrRemoteRecall() async {
         let capturedMemoryRequests = JSONRequestCapture()
         let memoryHarness = Self.makeOpenMindMemorySession(
@@ -15639,7 +15692,14 @@ private final class BrowserConnectorNetworkCapture: @unchecked Sendable {
 }
 
 @MainActor
-private final class MockLocalLLMManager: LocalLLMManaging {
+private final class MockLocalLLMManager: LocalLLMManaging, LocalChatExecuting {
+    var replaceDuringCompletion = false
+    func completeLocalChat(_ prompt: String, target: LocalChatTarget) async throws -> String {
+        calls.append("complete:" + target.instanceID)
+        if replaceDuringCompletion { currentState.activeEngines.removeAll() }
+        return "Synthetic fixture reply"
+    }
+
     private(set) var currentState: LocalLLMManagementState
     private let refreshState: LocalLLMManagementState
     private(set) var calls: [String] = []

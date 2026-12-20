@@ -203,6 +203,7 @@ final class BrowserViewModel: ObservableObject {
         self.llmConversations = restoredLLMArchive.conversations
         self.copilotToolProposals = Array(restoredLLMState.conversation.toolProposals.reversed())
         self.localLLMState = self.localLLMManager.currentState
+        runtimeBridge.localChatExecutor = self.localLLMManager as? any LocalChatExecuting
         self.tabs = [tab]
         self.activeTabID = tab.id
         self.addressText = initialURL
@@ -210,6 +211,7 @@ final class BrowserViewModel: ObservableObject {
         self.copilotWorkflows = copilotWorkflowStore.load()
         self.researchLedgers = researchLedgerStore.load()
         self.developerWorkflowRuns = developerWorkflowStore.load()
+        updateLocalChatAvailability()
         if restoredLLMState.shouldPersist || reconciliation.didChange {
             persistLLMConversation()
         }
@@ -2928,6 +2930,7 @@ final class BrowserViewModel: ObservableObject {
     }
 
     private func normalizeSelectedLLMModelIfNeeded() {
+        updateLocalChatAvailability()
         let restoredModel = Self.restoredLLMModel(for: selectedLLMModelID, models: llmModelOptions)
         guard restoredModel.id != selectedLLMModelID else { return }
         selectedLLMModelID = restoredModel.id
@@ -3662,8 +3665,21 @@ final class BrowserViewModel: ObservableObject {
     private func performLocalLLMAction(_ action: () async -> LocalLLMManagementState) async {
         guard localLLMState.isWorking == false else { return }
         localLLMState.isWorking = true
+        updateLocalChatAvailability()
         let nextState = await action()
         localLLMState = nextState
+        updateLocalChatAvailability()
+    }
+
+    private func updateLocalChatAvailability() {
+        let target = localLLMState.chatTarget
+        runtimeBridge.selectedLocalTarget = runtimeBridge.localChatExecutor == nil ? nil : target
+        guard let index = llmModelOptions.firstIndex(where: { $0.id == LLMModelRegistry.localGemmaID }) else { return }
+        let runnable = runtimeBridge.selectedLocalTarget != nil
+        llmModelOptions[index].availability = runnable ? .available : .unavailable(LLMModelRegistry.localMLXUnavailableReason)
+        llmModelOptions[index].detail = runnable ? "Validated Python MLX Native text chat, on device." :
+            "Start Embedded, validate the recommended model and warm its Python MLX Native engine."
+        llmModelOptions[index].maximumOutputTokens = 512
     }
 
     private func isCopilotContextEligible(_ tab: BrowserTab) -> Bool {

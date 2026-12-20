@@ -135,6 +135,8 @@ struct LocalLLMModelSummary: Identifiable, Equatable {
     var capabilities: [String]
     var warnings: [String]
 
+    var validatedForNativeChat = false
+
     var canInspect: Bool {
         status != "inspecting"
     }
@@ -219,6 +221,35 @@ struct LocalLLMManagementState: Equatable {
     }
 }
 
+struct LocalChatTarget: Equatable {
+    let modelID: String
+    let instanceID: String
+}
+
+extension LocalLLMManagementState {
+    var recommendedSource: String {
+        let kind = recommendedImport.sourceKind == .local ? "local" : "hf"
+        return "\(kind): \(recommendedImport.sourceRef)"
+    }
+
+    var chatTarget: LocalChatTarget? {
+        guard mode == .embedded, health == "ok", lastError == nil, !isWorking else { return nil }
+        let matches = models.filter { $0.source == recommendedSource }
+        guard matches.count == 1, let model = matches.first, model.status == "ready",
+              model.validatedForNativeChat, model.capabilities.contains("Chat") else { return nil }
+        let engines = activeEngines.filter { $0.modelID == model.id }
+        guard engines.count == 1, let engine = engines.first, engine.isWarm,
+              engine.backendID == "mlx-native" else { return nil }
+        return LocalChatTarget(modelID: model.id, instanceID: engine.id)
+    }
+}
+
+@MainActor
+protocol LocalChatExecuting: AnyObject {
+    var currentState: LocalLLMManagementState { get }
+    func completeLocalChat(_ prompt: String, target: LocalChatTarget) async throws -> String
+}
+
 @MainActor
 protocol LocalLLMManaging: AnyObject {
     var currentState: LocalLLMManagementState { get }
@@ -234,7 +265,7 @@ protocol LocalLLMManaging: AnyObject {
 }
 
 @MainActor
-final class LocalLLMManager: LocalLLMManaging {
+final class LocalLLMManager: LocalLLMManaging, LocalChatExecuting {
     nonisolated static let defaultBaseURLString = "http://127.0.0.1:8400"
 
     private(set) var currentState: LocalLLMManagementState
@@ -248,6 +279,18 @@ final class LocalLLMManager: LocalLLMManaging {
         self.currentState = .disconnected()
 #if os(macOS)
         self.client = ControlPlaneClient()
+#endif
+    }
+
+    func completeLocalChat(_ prompt: String, target: LocalChatTarget) async throws -> String {
+#if os(macOS)
+        guard let host, let key = host.secrets.plaintextKey, currentState.chatTarget == target else {
+            throw URLError(.notConnectedToInternet)
+        }
+        return try await host.service.completeLocalChat(modelID: target.modelID, instanceID: target.instanceID,
+                                                        prompt: prompt, developerKey: key)
+#else
+        throw URLError(.unsupportedURL)
 #endif
     }
 
@@ -347,12 +390,18 @@ final class LocalLLMManager: LocalLLMManaging {
 #endif
     }
 
+    private func preferredBackend(for id: String) -> String? {
+        currentState.models.contains { $0.id == id && $0.source == currentState.recommendedSource }
+            ? "mlx-native" : nil
+    }
+
     func validateModel(id: String) async -> LocalLLMManagementState {
 #if os(macOS)
         do {
-            let report = try await client.validateModel(id: id)
+            guard let host else { throw URLError(.userAuthenticationRequired) }
+            let report = try await host.service.validateModel(id: id, preferredBackendId: preferredBackend(for: id))
             return await loadOverview(
-                mode: host == nil ? .connected : .embedded,
+                mode: .embedded,
                 successStatus: "Validated \(id) on \(report.backendId) with \(report.riskTier.rawValue) risk."
             )
         } catch {
@@ -367,7 +416,8 @@ final class LocalLLMManager: LocalLLMManaging {
 #if os(macOS)
         do {
             let instance = try await client.launch(
-                LaunchSpec(modelId: id, requestMode: .chat, maxContext: 8_192, maxOutputTokens: 512)
+                LaunchSpec(modelId: id, preferredBackendId: preferredBackend(for: id),
+                           requestMode: .chat, maxContext: 8_192, maxOutputTokens: 512, enableTools: false)
             )
             return await loadOverview(
                 mode: host == nil ? .connected : .embedded,
@@ -496,7 +546,12 @@ final class LocalLLMManager: LocalLLMManaging {
             sizeOnDisk: byteCount(model.sizeOnDiskBytes, style: .file),
             contextWindow: model.defaultContextWindow.map(String.init) ?? "unknown",
             capabilities: capabilities.isEmpty ? ["Uninspected"] : capabilities,
-            warnings: model.capabilities.warnings + (model.lastValidation?.warnings ?? [])
+            warnings: model.capabilities.warnings + (model.lastValidation?.warnings ?? []),
+            validatedForNativeChat: model.lastValidation.map {
+                $0.modelId == model.id && $0.backendId == BackendKind.mlxNative.rawValue &&
+                $0.supportsLoad && $0.supportsChat && !$0.needsCustomChatTemplate &&
+                ($0.riskTier == .safe || $0.riskTier == .caution)
+            } ?? false
         )
     }
 

@@ -2174,3 +2174,8 @@ Final evidence:
 
 - [x] Keep management in process and require the external API key for inference. Preserve only minimal public health.
 - [x] Recover or explicitly rotate the key in Keychain and verify management separation, credential lifecycle and app build.
+
+## Authenticated local Copilot (#183)
+
+- [x] Bind the registered Gemma profile to one explicitly validated Python MLX engine on the embedded SwiftLM host. Use rendered context, refuse stale identity and cancellation, and keep other providers out of the failure path.
+- [x] Test native registry and runtime transitions, plus SwiftLM engine admission, inference and stop with a disposable synthetic adapter.
