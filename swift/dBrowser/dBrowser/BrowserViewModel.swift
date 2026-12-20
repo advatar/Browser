@@ -39,7 +39,7 @@ final class BrowserViewModel: ObservableObject {
     @Published var addressText: String
     @Published var selectedPanel: BrowserPanel?
     @Published var history: [BrowserHistoryEntry] = []
-    @Published var bookmarks: [BrowserBookmark] = BrowserBookmark.defaults
+    @Published private(set) var bookmarks: [BrowserBookmark]
     @Published var webCommand: BrowserWebCommandRequest?
     @Published var automationRequest: BrowserAutomationRequest?
     @Published var adBlockingMode: BrowserAdBlockingMode
@@ -170,6 +170,7 @@ final class BrowserViewModel: ObservableObject {
         restoredLLMArchive.upsertConversation(restoredLLMState.conversation, select: true)
         restoredLLMArchive.selectedModelID = restoredLLMState.selectedModelID
         self.runtimeBridge = runtimeBridge
+        self.bookmarks = runtimeBridge.localState?.load(.bookmarks, fallback: BrowserBookmark.defaults) ?? BrowserBookmark.defaults
         self.connectorCoordinator = connectorCoordinator ?? BrowserConnectorCoordinator()
         self.workflowStore = copilotWorkflowStore
         self.researchLedgerStore = researchLedgerStore
@@ -1092,7 +1093,23 @@ final class BrowserViewModel: ObservableObject {
         guard tab.urlString != BrowserURLResolver.homeURLString else { return }
         guard !tab.isTraceMinimized else { return }
         guard bookmarks.contains(where: { $0.urlString == tab.urlString }) == false else { return }
-        bookmarks.insert(BrowserBookmark(title: tab.title, urlString: tab.urlString), at: 0)
+        let updated = [BrowserBookmark(title: tab.title, urlString: tab.urlString)] + bookmarks
+        if runtimeBridge.localState?.save(updated, to: .bookmarks) != false { bookmarks = updated }
+    }
+
+    var activeBookmark: BrowserBookmark? {
+        guard let tab = activeTab, !tab.isTraceMinimized else { return nil }
+        return bookmarks.first { $0.urlString == tab.urlString }
+    }
+
+    func removeBookmark(_ bookmark: BrowserBookmark) {
+        let updated = bookmarks.filter { $0.id != bookmark.id }
+        if runtimeBridge.localState?.save(updated, to: .bookmarks) != false { bookmarks = updated }
+    }
+
+    func toggleActiveBookmark() {
+        if let activeBookmark { removeBookmark(activeBookmark) }
+        else { addActivePageBookmark() }
     }
 
     func goBack() {

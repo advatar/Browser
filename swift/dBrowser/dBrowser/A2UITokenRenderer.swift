@@ -421,16 +421,25 @@ struct A2UIAppStoreListing: Identifiable, Equatable {
 @MainActor
 final class A2UIAppStore: ObservableObject {
     @Published private(set) var listings: [A2UIAppStoreListing]
+    private let localState: BrowserLocalState?
+    private var installationDates: [String: Date]
     @Published private(set) var installedApps: [String: A2UIAppInstallState]
     @Published private(set) var previewingListingID: String?
 
     init(
         listings: [A2UIAppStoreListing]? = nil,
         installedApps: [String: A2UIAppInstallState] = [:],
-        previewingListingID: String? = nil
+        previewingListingID: String? = nil,
+        localState: BrowserLocalState? = nil
     ) {
+        self.localState = localState
+        let saved = localState?.load(.installations, fallback: [String: Date]()) ?? [:]
+        self.installationDates = saved
         self.listings = listings ?? A2UIAppStoreListing.featured
         self.installedApps = installedApps
+        for listing in self.listings {
+            if let date = saved[listing.id] { self.installedApps[listing.id] = .installed(date) }
+        }
         self.previewingListingID = previewingListingID
     }
 
@@ -457,6 +466,10 @@ final class A2UIAppStore: ObservableObject {
     }
 
     func install(_ listing: A2UIAppStoreListing, installedAt: Date = Date()) {
+        var updated = installationDates
+        updated[listing.id] = installedAt
+        guard localState?.save(updated, to: .installations) != false else { return }
+        installationDates = updated
         installedApps[listing.id] = .installed(installedAt)
     }
 
@@ -468,11 +481,16 @@ final class A2UIAppStore: ObservableObject {
         if !state(for: listing).isInstalled {
             install(listing, installedAt: openedAt)
         }
+        guard state(for: listing).isInstalled else { return }
         installedApps[listing.id] = .running(openedAt)
         preview(listing)
     }
 
     func uninstall(_ listing: A2UIAppStoreListing) {
+        var updated = installationDates
+        updated.removeValue(forKey: listing.id)
+        guard localState?.save(updated, to: .installations) != false else { return }
+        installationDates = updated
         installedApps.removeValue(forKey: listing.id)
         if previewingListingID == listing.id {
             previewingListingID = nil

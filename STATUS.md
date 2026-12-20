@@ -69,6 +69,12 @@ The shared mutation handler requires a current exact grant for autosave, Submit 
 - Local verification: Node v24.22.1; `npm run check:mobile-browser-fixture` and all 21 tests in `npm run test:mobile-browser-fixture` pass. Workflow YAML parses; independent code review found no remaining fixture-scope blocker.
 - Native WebKit and iOS simulator/device qualification are tracked in [#210](https://github.com/advatar/Browser/issues/210). App suspension and real authorization integration remain unqualified by this fixture.
 
+## Durable local browser state (#181)
+
+- [x] Persist explicit bookmark changes, installed app IDs, bounded audit receipts and MCP configuration in separate versioned device-only Keychain records. Keep live connection, preview and execution state transient.
+- [x] Exercise isolated restart, migration, removal, invalid data and write failures. Recheck #174, #176 and #202 on current main.
+- [x] Check combined compatibility with #290 and #291. Signed macOS preview passed 63 focused cases.
+
 ## Shared A2UI layer — #202 (2026-10-14)
 
 - [x] Pin `a2ui-swift` to the shared `advatar/a2ui-swift@57d4244` (UIK UniversalA2UI, advatar/UniversalInteractionKit#89); drop the orphaned upstream `c98cdcc` pin and swift-foundation-icu.
