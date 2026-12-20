@@ -1758,6 +1758,12 @@ struct BrowserWebCommandRequest: Equatable, Identifiable {
     let command: BrowserWebCommand
 }
 
+enum BrowserNavigationFailure: String, Equatable {
+    case cancelled = "Navigation cancelled"
+    case failed = "Page failed to load"
+    case terminated = "Web content process stopped"
+}
+
 struct BrowserNavigationUpdate: Equatable {
     let tabID: UUID
     let urlString: String?
@@ -1765,6 +1771,9 @@ struct BrowserNavigationUpdate: Equatable {
     let isLoading: Bool
     let canGoBack: Bool
     let canGoForward: Bool
+    var failure: BrowserNavigationFailure? = nil
+    var modelLoadRevision: UInt64? = nil
+    var finishedDocument = false
 }
 
 struct BrowserTab: Identifiable, Equatable {
@@ -1777,6 +1786,7 @@ struct BrowserTab: Identifiable, Equatable {
     /// the mirrored URL without advancing this revision, preventing SwiftUI
     /// reconciliation from replaying those requests as body-less GETs.
     var modelLoadRevision: UInt64
+    var navigationFailure: BrowserNavigationFailure? = nil
     var isLoading: Bool
     var canGoBack: Bool
     var canGoForward: Bool

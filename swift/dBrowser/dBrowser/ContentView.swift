@@ -232,6 +232,9 @@ struct ContentView: View {
     private var statusBar: some View {
         HStack(spacing: 8) {
             Image(systemName: browser.activeTab?.isLoading == true ? "network" : "lock.shield")
+            if let failure = browser.activeTab?.navigationFailure {
+                Text(failure.rawValue).foregroundStyle(.orange)
+            }
             Text(browser.activeTab?.displayURL ?? "Home")
                 .lineLimit(1)
                 .accessibilityIdentifier("active-url")
@@ -269,8 +272,11 @@ private struct BrowserAddressAutocompleteField: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            TextField("Search or enter address", text: $browser.addressText)
+            TextField("Search or enter address", text: Binding(get: { browser.addressText }, set: browser.editAddress))
                 .focused(isFocused)
+                .onChange(of: isFocused.wrappedValue) { _, focused in
+                    if !focused { browser.endAddressEditing() }
+                }
                 .browserAddressFieldStyle()
                 .onSubmit(onCommit)
 

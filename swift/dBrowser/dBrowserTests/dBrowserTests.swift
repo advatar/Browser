@@ -8779,14 +8779,16 @@ struct dBrowserTests {
             let resolved = await waitForActiveURL(in: model, resolvedURLString)
             #expect(resolved)
             #expect(model.activeTab?.mobileNotice == nil)
+            finishActivePageLoad(in: model)
             #expect(model.history.first?.urlString == resolvedURLString)
         }
     }
 
     @MainActor
     @Test func viewModelTracksNavigationAndBookmarks() {
-        let model = BrowserViewModel()
+        let model = makeIsolatedBrowserViewModel()
         model.navigate("example.com")
+        finishActivePageLoad(in: model)
         #expect(model.activeTab?.urlString == "https://example.com")
         #expect(model.history.first?.urlString == "https://example.com")
 
@@ -9011,6 +9013,7 @@ struct dBrowserTests {
     @Test func openingCurrentRecentReloadsActivePage() {
         let model = makeIsolatedBrowserViewModel()
         model.navigate("https://example.com")
+        finishActivePageLoad(in: model)
         guard let entry = model.history.first else {
             Issue.record("Expected a recent history entry")
             return
@@ -9031,8 +9034,11 @@ struct dBrowserTests {
     @Test func openingOlderRecentNavigatesAndMovesItToTop() {
         let model = makeIsolatedBrowserViewModel()
         model.navigate("https://first.example")
+        finishActivePageLoad(in: model)
         model.navigate("https://second.example")
+        finishActivePageLoad(in: model)
         model.navigate("https://third.example")
+        finishActivePageLoad(in: model)
         guard let firstEntry = model.history.first(where: { $0.urlString == "https://first.example" }) else {
             Issue.record("Expected the first URL in history")
             return
@@ -9045,6 +9051,7 @@ struct dBrowserTests {
         #expect(model.activeTab?.urlString == "https://first.example")
         #expect(model.addressText == "https://first.example")
         #expect(model.activeTab?.isLoading == true)
+        finishActivePageLoad(in: model)
         #expect(model.history.map(\.urlString) == [
             "https://first.example",
             "https://third.example",
@@ -9150,7 +9157,9 @@ struct dBrowserTests {
     @Test func addressAutocompleteUsesPreviouslyVisitedURLs() {
         let model = makeIsolatedBrowserViewModel()
         model.navigate("https://example.com/docs/start")
+        finishActivePageLoad(in: model)
         model.navigate("https://docs.ipfs.tech/concepts/ipns")
+        finishActivePageLoad(in: model)
         model.addressText = "exa"
 
         let suggestions = model.addressAutocompleteSuggestions()
@@ -9165,7 +9174,9 @@ struct dBrowserTests {
     @Test func addressAutocompleteRanksURLPrefixMatchesBeforeContainsMatches() {
         let model = makeIsolatedBrowserViewModel()
         model.navigate("https://example.com/docs")
+        finishActivePageLoad(in: model)
         model.navigate("https://docs.example.com/guide")
+        finishActivePageLoad(in: model)
         model.addressText = "example"
 
         let suggestions = model.addressAutocompleteSuggestions()
@@ -9180,8 +9191,11 @@ struct dBrowserTests {
     @Test func addressAutocompleteDeduplicatesHistoryAndHidesExactMatch() {
         let model = makeIsolatedBrowserViewModel()
         model.navigate("https://repeat.example/path")
+        finishActivePageLoad(in: model)
         model.navigate("https://other.example")
+        finishActivePageLoad(in: model)
         model.navigate("https://repeat.example/path")
+        finishActivePageLoad(in: model)
         model.addressText = "repeat"
 
         let suggestions = model.addressAutocompleteSuggestions()
@@ -10291,6 +10305,54 @@ struct dBrowserTests {
         #expect(model.copilotRuns.first?.events.contains { $0.kind == .cancelled } == true)
     }
 
+    @MainActor
+    @Test func navigationFailuresNeverEnterHistoryOrOverwriteAddressDraft() throws {
+        for failure in [BrowserNavigationFailure.failed, .cancelled, .terminated] {
+            let model = makeIsolatedBrowserViewModel()
+            model.navigate("https://pending.invalid")
+            #expect(model.history.isEmpty)
+            let tab = try #require(model.activeTab)
+            model.editAddress("unfinished text")
+            model.applyNavigationUpdate(.init(tabID: tab.id, urlString: "https://other.invalid", title: "Failure",
+                                               isLoading: false, canGoBack: false, canGoForward: false,
+                                               failure: failure, modelLoadRevision: tab.modelLoadRevision))
+            #expect(model.addressText == "unfinished text")
+            #expect(model.activeTab?.navigationFailure == failure)
+            #expect(model.activeTab?.isLoading == false)
+            #expect(model.history.isEmpty)
+            model.endAddressEditing()
+            #expect(model.addressText == tab.urlString)
+        }
+    }
+
+    @MainActor
+    @Test func navigationRedirectPreservesAddressDraftAndRejectsStaleFinish() throws {
+        let model = makeIsolatedBrowserViewModel()
+        model.navigate("https://first.invalid")
+        let before = try #require(model.activeTab)
+        model.navigate("https://second.invalid")
+        let current = try #require(model.activeTab)
+        model.editAddress("draft")
+        model.applyNavigationUpdate(.init(tabID: before.id, urlString: before.urlString, title: "Old",
+                                           isLoading: false, canGoBack: false, canGoForward: false,
+                                           modelLoadRevision: before.modelLoadRevision))
+        #expect(model.history.isEmpty)
+        #expect(model.activeTab?.urlString == current.urlString)
+        model.applyNavigationUpdate(.init(tabID: current.id, urlString: "https://final.invalid", title: "New",
+                                           isLoading: false, canGoBack: true, canGoForward: false,
+                                           modelLoadRevision: current.modelLoadRevision))
+        #expect(model.addressText == "draft")
+        #expect(model.history.map(\.urlString) == ["https://final.invalid"])
+        model.endAddressEditing()
+        #expect(model.addressText == "https://final.invalid")
+        model.navigate("about:home")
+        model.applyNavigationUpdate(.init(tabID: current.id, urlString: current.urlString, title: "Stale",
+                                           isLoading: false, canGoBack: true, canGoForward: false,
+                                           modelLoadRevision: current.modelLoadRevision))
+        #expect(model.activeTab?.urlString == "about:home")
+        #expect(model.history.map(\.urlString) == ["https://final.invalid"])
+    }
+
     @Test func navigationUpdateDrivesTabLifecycleAndHistory() {
         let model = makeIsolatedBrowserViewModel()
         let tabID = model.activeTabID
@@ -10428,6 +10490,7 @@ struct dBrowserTests {
     @Test func smartHistoryRecallRespectsOptOutAndDeletion() {
         let model = makeIsolatedBrowserViewModel()
         model.navigate("https://example.com/private-notes")
+        finishActivePageLoad(in: model)
         #expect(model.smartHistoryRecall("private notes").first?.entry.urlString == "https://example.com/private-notes")
 
         model.setSmartHistoryIndexing(enabled: false, forDomain: "example.com")
