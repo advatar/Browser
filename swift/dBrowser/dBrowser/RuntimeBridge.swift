@@ -396,6 +396,7 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
     @Published private(set) var latestAFMA2ACallResult: AFMA2ACallResult?
     @Published private(set) var latestLLMGatewayTokenPurchase: LLMGatewayTokenPurchaseReceipt?
 
+    let localState: BrowserLocalState?
     private let configuration: RuntimeBridgeConfiguration
     private let explorerCatalog: BlockchainExplorerCatalog = .default
     private let afmServicesClient: AFMServicesClient
@@ -457,7 +458,6 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
         lastError: "Aptos Move light-client service not checked yet."
     )
     @Published private(set) var chainTrustSnapshot: ChainTrustRegistry
-    let localState: BrowserLocalState?
     private let walletSeedStore: any WalletSeedProviding
     private static let embeddedWalletSeedAccount = "embedded-browser-wallet"
     private var retainedEmbeddedWalletProfile: EmbeddedWalletProfile?
