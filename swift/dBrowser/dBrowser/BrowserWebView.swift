@@ -60,6 +60,7 @@ struct BrowserWebView: BrowserViewRepresentable {
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
+        context.coordinator.observeDocument(webView)
         webView.allowsBackForwardNavigationGestures = true
 #if os(macOS)
         webView.setValue(false, forKey: "drawsBackground")
@@ -87,6 +88,38 @@ struct BrowserWebView: BrowserViewRepresentable {
         var pendingTimeouts: [UUID: DispatchWorkItem] = [:]
         var ownedApprovedAutomationRequestIDs = Set<UUID>()
         var navigationGenerationAwaitingModelUpdate: UInt64?
+        private var currentNavigation: WKNavigation?
+        private var currentRevision: UInt64?
+        private var finishedURL: URL?
+        private var lastTitle: String?
+        private var documentObservations: [NSKeyValueObservation] = []
+
+        func observeDocument(_ webView: WKWebView) {
+            documentObservations = [
+                webView.observe(\.url, options: [.new]) { [weak self] view, _ in
+                    Task { @MainActor [weak view] in
+                        if let view { self?.publishDocumentChange(view) }
+                    }
+                },
+                webView.observe(\.title, options: [.new]) { [weak self] view, _ in
+                    Task { @MainActor [weak view] in
+                        if let view { self?.publishDocumentChange(view) }
+                    }
+                }
+            ]
+        }
+
+        private func publishDocumentChange(_ webView: WKWebView) {
+            guard currentNavigation == nil, !webView.isLoading,
+                  currentRevision == parent.tab.modelLoadRevision,
+                  let previous = finishedURL, let url = webView.url,
+                  url.scheme == previous.scheme, url.host == previous.host, url.port == previous.port,
+                  url.user == nil, url.password == nil,
+                  url != previous || webView.title != lastTitle else { return }
+            finishedURL = url
+            lastTitle = webView.title
+            publish(webView: webView, isLoading: false)
+        }
         let automationDispatchOwnerID = UUID()
         let encoder = JSONEncoder()
         let decoder = JSONDecoder()
@@ -152,7 +185,9 @@ struct BrowserWebView: BrowserViewRepresentable {
         private func loadTabIfNeeded(_ webView: WKWebView) {
             guard let url = parent.tab.loadableURL else { return }
             guard modelLoadTracker.shouldHandle(parent.tab.modelLoadRevision) else { return }
-            webView.load(URLRequest(url: url))
+            finishedURL = nil
+            currentRevision = parent.tab.modelLoadRevision
+            currentNavigation = webView.load(URLRequest(url: url))
         }
 
         func applyAutomationIfNeeded(_ request: BrowserAutomationRequest?, webView: WKWebView) {
@@ -308,32 +343,50 @@ struct BrowserWebView: BrowserViewRepresentable {
             // generation increments through an async delegate publication, so
             // URL/isLoading alone cannot safely authorize a same-URL reload in
             // the interval before SwiftUI propagates the new generation back.
+            currentNavigation = navigation
+            finishedURL = nil
+            currentRevision = parent.tab.modelLoadRevision
             navigationGenerationAwaitingModelUpdate = parent.navigationGeneration
             publish(webView: webView, isLoading: true)
         }
 
         func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+            guard currentNavigation === navigation else { return }
             publish(webView: webView, isLoading: true)
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            guard currentNavigation === navigation else { return }
             navigationGenerationAwaitingModelUpdate = nil
-            publish(webView: webView, isLoading: false)
+            finishedURL = webView.url
+            lastTitle = webView.title
+            publish(webView: webView, isLoading: false, finishedDocument: true)
+            currentNavigation = nil
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+            guard currentNavigation === navigation else { return }
+            currentNavigation = nil
             navigationGenerationAwaitingModelUpdate = nil
-            publish(webView: webView, isLoading: false)
+            let reason = error as NSError
+            let cancelled = reason.domain == NSURLErrorDomain && reason.code == NSURLErrorCancelled
+            publish(webView: webView, isLoading: false, failure: cancelled ? .cancelled : .failed)
         }
 
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+            guard currentNavigation === navigation else { return }
+            currentNavigation = nil
             navigationGenerationAwaitingModelUpdate = nil
-            publish(webView: webView, isLoading: false)
+            let reason = error as NSError
+            let cancelled = reason.domain == NSURLErrorDomain && reason.code == NSURLErrorCancelled
+            publish(webView: webView, isLoading: false, failure: cancelled ? .cancelled : .failed)
         }
 
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            currentNavigation = nil
             navigationGenerationAwaitingModelUpdate = nil
-            publish(webView: webView, isLoading: false)
+            finishedURL = nil
+            publish(webView: webView, isLoading: false, failure: .terminated)
         }
 
         func webView(
@@ -357,14 +410,17 @@ struct BrowserWebView: BrowserViewRepresentable {
             }
         }
 
-        private func publish(webView: WKWebView, isLoading: Bool) {
+        private func publish(webView: WKWebView, isLoading: Bool,
+                             failure: BrowserNavigationFailure? = nil, finishedDocument: Bool = false) {
             let update = BrowserNavigationUpdate(
                 tabID: parent.tab.id,
                 urlString: webView.url?.absoluteString,
                 title: webView.title,
                 isLoading: isLoading,
                 canGoBack: webView.canGoBack,
-                canGoForward: webView.canGoForward
+                canGoForward: webView.canGoForward,
+                failure: failure, modelLoadRevision: currentRevision,
+                finishedDocument: finishedDocument
             )
             DispatchQueue.main.async {
                 self.parent.onNavigationUpdate(update)

@@ -62,24 +62,24 @@ final class HyperactiveWebCoordinator: ObservableObject {
     /// Accepts either a native UIK `ServiceCard` document or a plain A2A agent
     /// card (wrapped via `A2AAdapter`). Returns `true` if a service was entered.
     @discardableResult
-    func discover(urlString: String) async -> Bool {
+    func discover(urlString: String, isCurrent: @MainActor () -> Bool = { true }) async -> Bool {
         guard let origin = Self.origin(of: urlString) else { return false }
         let cardURL = origin.appendingPathComponent(".well-known/agent-card.json")
         guard
             let (data, response) = try? await URLSession.shared.data(from: cardURL),
+            isCurrent(), response.url == cardURL,
             (response as? HTTPURLResponse)?.statusCode == 200
         else { return false }
 
         // Native Hyperactive Web discovery document.
         if let card = try? JSONDecoder().decode(ServiceCard.self, from: data), !card.capabilities.isEmpty {
             await register(card)
-            try? await enter(serviceID: card.id)
-            return true
+            return await enterDiscovered(card.id, isCurrent: isCurrent)
         }
 
         // Plain A2A agent card: build an adapter + card from discovered skills.
         let adapter = A2AAdapter(id: origin.host ?? urlString, agentBaseURL: origin)
-        guard let capabilities = try? await adapter.discover(), !capabilities.isEmpty else { return false }
+        guard let capabilities = try? await adapter.discover(), isCurrent(), !capabilities.isEmpty else { return false }
         await resolver.registerAdapter(adapter)
         let links = capabilities.map {
             CapabilityLink(capability: $0, adapterID: adapter.id, href: cardURL.absoluteString, method: .delegate)
@@ -94,8 +94,15 @@ final class HyperactiveWebCoordinator: ObservableObject {
             capabilities: links
         )
         await register(card)
-        try? await enter(serviceID: card.id)
-        return true
+        return await enterDiscovered(card.id, isCurrent: isCurrent)
+    }
+
+    private func enterDiscovered(_ id: String, isCurrent: @MainActor () -> Bool) async -> Bool {
+        guard isCurrent(), let surface = try? await resolver.enter(serviceID: id, zoom: .summary),
+              let card = await registry.card(id: id), isCurrent() else { return false }
+        activeService = card
+        await present(surface)
+        return isCurrent()
     }
 
     /// Register a discovered service card and index its affordances for routing.

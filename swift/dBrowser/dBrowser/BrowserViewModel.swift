@@ -37,6 +37,19 @@ final class BrowserViewModel: ObservableObject {
     @Published var tabs: [BrowserTab]
     @Published var activeTabID: UUID
     @Published var addressText: String
+    private var editingAddressFor: UUID?
+    private var discoveryRevisions: [UUID: UInt64] = [:]
+
+    func editAddress(_ draft: String) {
+        editingAddressFor = activeTabID
+        addressText = draft
+    }
+
+    func endAddressEditing() {
+        guard editingAddressFor == activeTabID else { return }
+        editingAddressFor = nil
+        addressText = activeTab?.urlString ?? BrowserURLResolver.homeURLString
+    }
     @Published var selectedPanel: BrowserPanel?
     @Published var history: [BrowserHistoryEntry] = []
     @Published var bookmarks: [BrowserBookmark] = BrowserBookmark.defaults
@@ -538,6 +551,7 @@ final class BrowserViewModel: ObservableObject {
         if selectedPanel != .copilot {
             selectedPanel = nil
         }
+        editingAddressFor = nil
         activeTabID = id
         selectedCopilotContextTabIDs.remove(id)
         latestDOMQueryResult = nil
@@ -586,6 +600,7 @@ final class BrowserViewModel: ObservableObject {
     }
 
     func closeTab(_ id: UUID) {
+        discoveryRevisions[id] = nil
         searchTasksByTabID.removeValue(forKey: id)?.cancel()
         searchSessionsByTabID[id] = nil
         cancelCopilotRuns(boundTo: id, reason: "Target tab closed.")
@@ -625,6 +640,9 @@ final class BrowserViewModel: ObservableObject {
 
     func navigate(_ rawInput: String) {
         guard let index = activeTabIndex else { return }
+        editingAddressFor = nil
+        tabs[index].navigationFailure = nil
+        discoveryRevisions[tabs[index].id] = nil
         if selectedPanel != .copilot {
             selectedPanel = nil
         }
@@ -656,7 +674,6 @@ final class BrowserViewModel: ObservableObject {
             tabs[index].title = title
             tabs[index].urlString = url.absoluteString
             tabs[index].loadURLString = nil
-            tabs[index].modelLoadRevision &+= 1
             tabs[index].mobileNotice = nil
             tabs[index].isLoading = true
             tabs[index].isPrivateOverlay = false
@@ -664,8 +681,8 @@ final class BrowserViewModel: ObservableObject {
             tabs[index].isTorrentTransfer = false
             tabs[index].torrentTransferNetworkID = nil
             addressText = url.absoluteString
-            recordHistory(title: title, urlString: url.absoluteString)
-            probeHyperactiveWeb(url)
+            tabs[index].modelLoadRevision &+= 1
+            discoveryRevisions[tabs[index].id] = tabs[index].modelLoadRevision
             searchSessionsByTabID[tabs[index].id] = nil
         case .privateOverlay(let raw, let network, let message):
             resolveThroughRuntimeBridge(raw: raw, fallbackMessage: message, tabID: tabs[index].id, privateOverlayNetwork: network)
@@ -813,11 +830,19 @@ final class BrowserViewModel: ObservableObject {
     /// Probe a navigated page for a Hyperactive Web service card. If one is
     /// found, the capability surface is rendered and the panel is surfaced so the
     /// user can act on it alongside the page.
-    private func probeHyperactiveWeb(_ url: URL) {
-        guard let coordinator = hyperactiveWeb else { return }
+    private func probeHyperactiveWeb(_ url: URL, tabID: UUID) {
+        guard let coordinator = hyperactiveWeb, tabID == activeTabID else { return }
+        let generation = navigationGeneration(for: tabID)
+        let current: @MainActor () -> Bool = { [weak self] in
+            guard let self else { return false }
+            return activeTabID == tabID && activeTab?.urlString == url.absoluteString &&
+                activeTab?.navigationFailure == nil && activeTab?.isLoading == false &&
+                navigationGeneration(for: tabID) == generation
+        }
         Task { [weak self] in
-            let entered = await coordinator.discover(urlString: url.absoluteString)
-            guard entered, let self else { return }
+            guard current() else { return }
+            let entered = await coordinator.discover(urlString: url.absoluteString, isCurrent: current)
+            guard entered, current(), let self else { return }
             if self.selectedPanel == nil {
                 self.selectedPanel = .hyperactiveWeb
             }
@@ -2702,6 +2727,19 @@ final class BrowserViewModel: ObservableObject {
 
     func applyNavigationUpdate(_ update: BrowserNavigationUpdate) {
         guard let index = tabs.firstIndex(where: { $0.id == update.tabID }) else { return }
+        if let revision = update.modelLoadRevision {
+            guard revision == tabs[index].modelLoadRevision, tabs[index].loadableURL != nil,
+                  searchSessionsByTabID[update.tabID] == nil else { return }
+        }
+        tabs[index].navigationFailure = update.failure
+        if update.failure != nil {
+            discoveryRevisions[update.tabID] = nil
+            tabs[index].isLoading = false
+            tabs[index].canGoBack = update.canGoBack
+            tabs[index].canGoForward = update.canGoForward
+            beginPageNavigation(for: update.tabID, reason: "Web navigation did not complete.")
+            return
+        }
         let updatedURLString = update.urlString?.trimmingCharacters(in: .whitespacesAndNewlines)
         let urlDidChange = updatedURLString.map { !$0.isEmpty && $0 != tabs[index].urlString } == true
         let didStartLoading = update.isLoading && !tabs[index].isLoading
@@ -2720,7 +2758,7 @@ final class BrowserViewModel: ObservableObject {
             } else {
                 tabs[index].urlString = urlString
             }
-            if update.tabID == activeTabID {
+            if update.tabID == activeTabID, editingAddressFor != update.tabID {
                 addressText = tabs[index].isTraceMinimized ? tabs[index].urlString : urlString
             }
         }
@@ -2730,6 +2768,11 @@ final class BrowserViewModel: ObservableObject {
 
         if !tabs[index].isTraceMinimized, !update.isLoading, let urlString = update.urlString, !urlString.isEmpty {
             recordHistory(title: tabs[index].title, urlString: urlString)
+            let requested = discoveryRevisions.removeValue(forKey: update.tabID)
+            if update.finishedDocument, requested == tabs[index].modelLoadRevision, let url = URL(string: urlString), url.scheme == "https",
+               url.user == nil, url.password == nil {
+                probeHyperactiveWeb(url, tabID: update.tabID)
+            }
         }
     }
 
@@ -2843,7 +2886,7 @@ final class BrowserViewModel: ObservableObject {
             tabs[index].privateOverlayNetworkID = privateOverlayNetwork?.id
             tabs[index].isTorrentTransfer = isTorrentTransferResolution
             tabs[index].torrentTransferNetworkID = torrentTransferNetwork?.id
-            if tabID == activeTabID {
+            if tabID == activeTabID, editingAddressFor != tabID {
                 addressText = resolution.originalInput
             }
             return
@@ -2860,7 +2903,7 @@ final class BrowserViewModel: ObservableObject {
             tabs[index].privateOverlayNetworkID = privateOverlayNetwork?.id
             tabs[index].isTorrentTransfer = false
             tabs[index].torrentTransferNetworkID = nil
-            if tabID == activeTabID {
+            if tabID == activeTabID, editingAddressFor != tabID {
                 addressText = resolution.originalInput
             }
             return
@@ -2877,7 +2920,7 @@ final class BrowserViewModel: ObservableObject {
             tabs[index].privateOverlayNetworkID = nil
             tabs[index].isTorrentTransfer = true
             tabs[index].torrentTransferNetworkID = torrentTransferNetwork?.id
-            if tabID == activeTabID {
+            if tabID == activeTabID, editingAddressFor != tabID {
                 addressText = resolution.originalInput
             }
             return
@@ -2894,10 +2937,9 @@ final class BrowserViewModel: ObservableObject {
         tabs[index].privateOverlayNetworkID = nil
         tabs[index].isTorrentTransfer = false
         tabs[index].torrentTransferNetworkID = nil
-        if tabID == activeTabID {
+        if tabID == activeTabID, editingAddressFor != tabID {
             addressText = resolvedURLString
         }
-        recordHistory(title: title, urlString: resolvedURLString)
     }
 
     private func recordHistory(title: String, urlString: String) {
@@ -3669,6 +3711,7 @@ final class BrowserViewModel: ObservableObject {
     private func isCopilotContextEligible(_ tab: BrowserTab) -> Bool {
         guard
             !tab.isTraceMinimized,
+            tab.navigationFailure == nil,
             tab.mobileNotice == nil,
             tab.urlString != BrowserURLResolver.homeURLString,
             let url = URL(string: tab.urlString),
