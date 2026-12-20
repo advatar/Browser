@@ -19,3 +19,12 @@ xcodebuild test -jobs 2 -project swift/dBrowser/dBrowser.xcodeproj -scheme dBrow
 ```
 
 Initial attempts encountered an incompatible sibling UI kit, missing submodule and test helper actor isolation. The first 43-test run failed the real isolated Keychain save. Adding the app's own access group fixed that failure. The expanded run passed 51 Swift Testing cases across three suites with no skips. The Keychain case used a random test service, read the updated synthetic record through a new store and deleted only that item. Remaining restart cases reconstruct objects with isolated storage. No full app termination, simulator, live payments or external provider qualification was performed.
+
+## Integration preview
+
+The original overlap with #291 at RuntimeBridge and STATUS was resolved by relocating the configuration declaration and task entry. An isolated export of the Swift tree produced by git merge-tree --write-tree 16797349b18bd012815faf0b6899e63ec376b8fa da9a10bd83901bc55958ef4d89cf6ff0fa44541e (tree 87e88da9a6528a8f63468657f5700c3b9426fdd2) passed 63 signed macOS arm64 tests, no skips or failures. Use the same locked dependencies, pinned blst and this selection. No main branch was changed by the preview.
+
+```sh
+export D="$PWD/swift/dBrowser/dBrowser"
+xcodebuild test -jobs 2 -project swift/dBrowser/dBrowser.xcodeproj -scheme dBrowser -destination 'platform=macOS,arch=arm64' -disableAutomaticPackageResolution -skipPackageUpdates -parallel-testing-enabled NO -only-testing:dBrowserTests/ActiveChainSemanticSandboxTests -only-testing:dBrowserTests/DurableStateTests $(sed -nE 's/.*@Test func ([A-Za-z0-9_]*(localLLM|LocalLLM|SwiftLM|onDeviceCopilot|a2ui|macOS27|advantageScorecardTracksLocalDeveloper|mcpConfiguration|mcpServerBlockchain|runtimeBridgeValidatesMCP|runtimeBridgeWalletExplorer|browserViewModelSurfacesMCP|llmGateway|swiftLLMConversationUsesLLMGateway|bittorrentRouting|builtInVPN|runtimeBridgeSurfacesBuiltInVPN|torrentNavigationUses|developerWorkflow|runtimeBridgeWalletPolicy)[A-Za-z0-9_]*)\(.*/-only-testing:dBrowserTests\/dBrowserTests\/\1()/p' "$D/../dBrowserTests/dBrowserTests.swift")
+```

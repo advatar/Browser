@@ -73,7 +73,7 @@ The shared mutation handler requires a current exact grant for autosave, Submit 
 
 - [x] Persist explicit bookmark changes, installed app IDs, bounded audit receipts and MCP configuration in separate versioned device-only Keychain records. Keep live connection, preview and execution state transient.
 - [x] Exercise isolated restart, migration, removal, invalid data and write failures. Recheck #174, #176 and #202 on current main.
-- [ ] Check combined compatibility with #290 and #291.
+- [x] Check combined compatibility with #290 and #291. Signed macOS preview passed 63 focused cases.
 
 ## Shared A2UI layer — #202 (2026-10-14)
 
