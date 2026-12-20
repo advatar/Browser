@@ -48,15 +48,6 @@ struct LocalLLMPanelView: View {
 
                     HStack(spacing: 8) {
                         Button {
-                            Task { await browser.connectLocalLLMControlPlane() }
-                        } label: {
-                            Label("Connect", systemImage: "link")
-                        }
-                        .buttonStyle(.bordered)
-                        .disabled(state.isWorking)
-                        .accessibilityIdentifier("local-llm-connect")
-
-                        Button {
                             Task { await browser.bootstrapLocalLLMControlPlane() }
                         } label: {
                             Label("Start Embedded", systemImage: "play.circle")
@@ -265,7 +256,7 @@ struct LocalLLMHardwareView: View {
                     LocalLLMMetricTile(title: "Unified Memory", value: hardware.unifiedMemory, systemImage: "memorychip")
                     LocalLLMMetricTile(title: "Free Disk", value: hardware.freeDisk, systemImage: "internaldrive")
                     LocalLLMMetricTile(title: "GPU Cores", value: hardware.gpuCores, systemImage: "cpu")
-                    LocalLLMMetricTile(title: "API Key", value: developerKeyPreview ?? "none", systemImage: "key")
+                    LocalLLMMetricTile(title: "Key fingerprint", value: developerKeyPreview ?? "none", systemImage: "key")
                 }
                 Text(hardware.osVersion)
                     .font(.caption)
@@ -273,7 +264,7 @@ struct LocalLLMHardwareView: View {
             } else {
                 EmptyPanelView(
                     title: "Hardware unavailable",
-                    message: "Start Embedded or connect to a running SwiftLM control plane to collect this Mac's hardware snapshot."
+                    message: "Start Embedded to collect this Mac's hardware snapshot."
                 )
                 .accessibilityIdentifier("local-llm-hardware-unavailable")
             }
@@ -296,7 +287,7 @@ struct LocalLLMBackendsView: View {
                 .font(.headline)
 
             if backends.isEmpty {
-                EmptyPanelView(title: "No runtime data", message: "Connect or start the SwiftLM control plane to inspect MLX and vLLM runtime availability.")
+                EmptyPanelView(title: "No runtime data", message: "Start Embedded to inspect MLX and vLLM runtime availability.")
             } else {
                 ForEach(backends) { backend in
                     HStack(alignment: .top, spacing: 12) {
@@ -351,7 +342,7 @@ struct LocalLLMModelsView: View {
                 .font(.headline)
 
             if models.isEmpty {
-                EmptyPanelView(title: "No imported models", message: "Import the recommended Gemma model or connect to an existing SwiftLM library.")
+                EmptyPanelView(title: "No imported models", message: "Import the recommended Gemma model or select a local model.")
             } else {
                 ForEach(models) { model in
                     VStack(alignment: .leading, spacing: 10) {

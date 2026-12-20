@@ -13,6 +13,7 @@ public struct DeveloperAPISecrets: Sendable {
     public let plaintextKey: String?
     public let keyHash: String
     private let previewText: String
+    fileprivate var backingStore: DeveloperKeyStore?
 
     public var preview: String {
         previewText
@@ -20,8 +21,12 @@ public struct DeveloperAPISecrets: Sendable {
 
     public static func generate() -> DeveloperAPISecrets {
         let plaintext = "sk-swiftlm-\(UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased())"
+        return recovered(plaintext)
+    }
+
+    static func recovered(_ plaintext: String) -> Self {
         let hash = SHA256.hash(data: Data(plaintext.utf8)).compactMap { String(format: "%02x", $0) }.joined()
-        return DeveloperAPISecrets(plaintextKey: plaintext, keyHash: hash, previewText: "\(plaintext.prefix(10))...")
+        return DeveloperAPISecrets(plaintextKey: plaintext, keyHash: hash, previewText: "sha256-" + String(hash.prefix(10)))
     }
 
     public static func restore(keyHash: String, preview: String) -> DeveloperAPISecrets {
@@ -173,7 +178,15 @@ public final class ControlPlaneHost: @unchecked Sendable {
 
     public static func bootstrap(
         port: UInt16 = 8_400,
-        paths: ApplicationPaths = .defaultPaths()
+        paths: ApplicationPaths = .defaultPaths(),
+        rotateDeveloperKey: Bool = false
+    ) async throws -> ControlPlaneHost {
+        try await bootstrap(port: port, paths: paths, keyStore: .device(root: paths.root), rotateDeveloperKey: rotateDeveloperKey)
+    }
+
+    static func bootstrap(
+        port: UInt16 = 8_400, paths: ApplicationPaths, keyStore: DeveloperKeyStore,
+        rotateDeveloperKey: Bool = false
     ) async throws -> ControlPlaneHost {
         let logger = AppLogger()
         await logger.log(level: "info", category: "control-plane", message: "Starting control plane bootstrap.", metadata: [
@@ -196,20 +209,12 @@ public final class ControlPlaneHost: @unchecked Sendable {
                 "osVersion": hardware.osVersion
             ])
 
-            let secrets: DeveloperAPISecrets
-            if let persisted = try persistence.database.decodableSetting(PersistedDeveloperAPIKey.self, for: "developer_api_key") {
-                secrets = .restore(keyHash: persisted.keyHash, preview: persisted.preview)
-                await logger.log(level: "info", category: "control-plane", message: "Restored persisted developer API key.", metadata: [
-                    "preview": secrets.preview
-                ])
-            } else {
-                let generated = DeveloperAPISecrets.generate()
-                let persisted = PersistedDeveloperAPIKey(keyHash: generated.keyHash, preview: generated.preview, createdAt: Time.nowISO8601())
-                try persistence.database.upsertSetting(key: "developer_api_key", value: persisted)
-                secrets = generated
-                await logger.log(level: "info", category: "control-plane", message: "Generated developer API key.", metadata: [
-                    "preview": secrets.preview
-                ])
+            var secrets = try keyStore.loadOrCreate(rotate: rotateDeveloperKey)
+            secrets.backingStore = keyStore
+            let previous = try persistence.database.decodableSetting(PersistedDeveloperAPIKey.self, for: "developer_api_key")
+            if previous?.keyHash != secrets.keyHash || previous?.preview != secrets.preview {
+                let metadata = PersistedDeveloperAPIKey(keyHash: secrets.keyHash, preview: secrets.preview, createdAt: Time.nowISO8601())
+                try persistence.database.upsertSetting(key: "developer_api_key", value: metadata)
             }
 
             let service = try await ControlPlaneService.bootstrap(
@@ -375,7 +380,7 @@ public actor ControlPlaneService {
     }
 
     public func developerAPIStatus() -> DeveloperAPIStatus {
-        DeveloperAPIStatus(baseURL: baseURL, requiresAPIKey: false, currentKeyPreview: secrets.preview)
+        DeveloperAPIStatus(baseURL: baseURL, requiresAPIKey: true, currentKeyPreview: secrets.preview)
     }
 
     public func health() -> AppHealth {
@@ -406,11 +411,22 @@ public actor ControlPlaneService {
     }
 
     public func handle(request: HTTPRequest) async -> HTTPResponse {
+        if request.method == "GET", request.path == "/app/v1/health" {
+            return .json(body: Data(#"{"status":"ok"}"#.utf8))
+        }
+        // Explicit external surface. A developer key never grants app management.
+        switch (request.method, request.path) {
+        case ("GET", "/v1/models"), ("POST", "/v1/chat/completions"),
+             ("POST", "/v1/embeddings"), ("POST", "/v1/responses"):
+            return await dispatch(request)
+        default:
+            return errorResponse(APIErrorEnvelope(code: "MANAGEMENT_PRIVATE", message: "Use the embedded app."), statusCode: 403)
+        }
+    }
+
+    func dispatch(_ request: HTTPRequest) async -> HTTPResponse {
         do {
             switch (request.method, request.path) {
-            case ("GET", "/app/v1/health"):
-                await refreshBackends()
-                return try json(health())
             case ("GET", "/app/v1/hardware"):
                 return try json(hardware)
             case ("GET", "/app/v1/backends"):
@@ -764,7 +780,7 @@ public actor ControlPlaneService {
         }
 
         let port = try PortAllocator.nextAvailablePort()
-        let internalAPIKey: String? = adapter.id == BackendKind.vllmMetal.rawValue ? secrets.plaintextKey : nil
+        let internalAPIKey: String? = adapter.id == BackendKind.vllmMetal.rawValue ? DeveloperAPISecrets.generate().plaintextKey : nil
         let plan = try adapter.launchPlan(
             model: model,
             spec: spec,
@@ -1022,7 +1038,17 @@ public actor ControlPlaneService {
     }
 
     private func requireAuthorized(_ request: HTTPRequest) throws {
-        _ = request
+        guard let key = secrets.plaintextKey, let header = request.headers["authorization"],
+              header.hasPrefix("Bearer "), header.utf8.count == 7 + key.utf8.count,
+              SHA256.hash(data: Data(header.utf8.dropFirst(7))) == SHA256.hash(data: Data(key.utf8)) else {
+            throw APIErrorEnvelope(code: "API_KEY_REQUIRED", message: "Valid developer authorization required.")
+        }
+        // Other hosts sharing this installation may have rotated the key.
+        if let store = secrets.backingStore {
+            guard let current = try? store.read(), SHA256.hash(data: current) == SHA256.hash(data: Data(key.utf8)) else {
+                throw APIErrorEnvelope(code: "API_KEY_REQUIRED", message: "Valid developer authorization required.")
+            }
+        }
     }
 
     private func seedProfilesIfNeeded(for model: ModelRecord) {
@@ -1341,9 +1367,23 @@ public actor ControlPlaneService {
         return managed
     }
 
+    // A developer credential permits inference only. Never let a proxy call
+    // implicitly provision a runtime or launch a stopped engine.
+    private func runningEngine(for modelID: String, preferredBackendId: String? = nil) throws -> ManagedEngine {
+        let matches = managedEngines.values.filter { engine in
+            engine.instance.modelId == modelID && engine.isRunning &&
+            (engine.instance.status == .ready || engine.instance.status == .busy) &&
+            (preferredBackendId == nil || engine.instance.backendId == preferredBackendId)
+        }
+        guard matches.count == 1, let engine = matches.first else {
+            throw APIErrorEnvelope(code: "ENGINE_NOT_READY", message: "Select one running engine in the app.")
+        }
+        return engine
+    }
+
     private func proxyChatCompletion(rawBody: Data) async throws -> HTTPResponse {
         let payload = try decode(OpenAIChatCompletionRequest.self, from: rawBody)
-        let engine = try await ensureEngine(for: payload.model, mode: .chat)
+        let engine = try runningEngine(for: payload.model)
         let rewrittenBody = try rewriteModelID(in: rawBody, to: engine.plan.engineModelName)
         let (data, _) = try await EngineHTTPClient.request(engine: engine, path: "/v1/chat/completions", method: "POST", body: rewrittenBody)
         return .json(body: data)
@@ -1351,7 +1391,7 @@ public actor ControlPlaneService {
 
     private func proxyEmbeddings(rawBody: Data) async throws -> HTTPResponse {
         let payload = try decode(EmbeddingsRequest.self, from: rawBody)
-        let engine = try await ensureEngine(for: payload.model, mode: .embeddings, preferredBackendId: BackendKind.vllmMetal.rawValue)
+        let engine = try runningEngine(for: payload.model, preferredBackendId: BackendKind.vllmMetal.rawValue)
         guard engine.plan.supportsDirectEmbeddings else {
             throw APIErrorEnvelope(
                 code: "MODEL_UNSUPPORTED",
@@ -1366,7 +1406,7 @@ public actor ControlPlaneService {
 
     private func proxyResponses(rawBody: Data) async throws -> HTTPResponse {
         let payload = try parseResponsesRequest(from: rawBody)
-        let engine = try await ensureEngine(for: payload.model, mode: .responses, preferredBackendId: BackendKind.vllmMetal.rawValue)
+        let engine = try runningEngine(for: payload.model, preferredBackendId: BackendKind.vllmMetal.rawValue)
         if engine.plan.supportsDirectResponses {
             let rewrittenBody = try rewriteModelID(in: rawBody, to: engine.plan.engineModelName)
             let (data, _) = try await EngineHTTPClient.request(engine: engine, path: "/v1/responses", method: "POST", body: rewrittenBody)
@@ -1374,12 +1414,14 @@ public actor ControlPlaneService {
         }
 
         let chatRequest = OpenAIChatCompletionRequest(
-            model: payload.model,
+            model: engine.plan.engineModelName,
             messages: [ChatMessagePayload(role: "user", content: payload.promptText)],
             maxTokens: payload.maxOutputTokens,
             temperature: payload.temperature
         )
-        let completion = try await chatCompletion(chatRequest)
+        let (raw, _) = try await EngineHTTPClient.request(engine: engine, path: "/v1/chat/completions",
+                                                         method: "POST", body: Self.encoder.encode(chatRequest))
+        let completion = try Self.decoder.decode(OpenAIChatCompletionResponse.self, from: raw)
         let content = completion.choices.first?.message.content ?? ""
         let response = ResponseEnvelope(
             id: Identifiers.prefixed("resp"),

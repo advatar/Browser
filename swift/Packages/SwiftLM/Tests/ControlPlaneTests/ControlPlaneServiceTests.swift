@@ -1,6 +1,9 @@
+import CryptoKit
+import Security
 import Contracts
 import LoggingKit
 import Network
+import Synchronization
 import RuntimeAdapters
 import Storage
 import Testing
@@ -38,7 +41,11 @@ func controlPlaneBootstrapPersistsStateAndDeveloperAPIKeyMetadata() async throws
     let paths = ApplicationPaths(root: root)
     defer { try? FileManager.default.removeItem(at: root) }
 
-    let host1 = try await ControlPlaneHost.bootstrap(paths: paths)
+    let stored = Mutex<Data?>(nil)
+    let vault = DeveloperKeyStore(read: { stored.withLock { $0 } }, write: { data, _ in
+        stored.withLock { $0 = data }
+    })
+    let host1 = try await ControlPlaneHost.bootstrap(paths: paths, keyStore: vault)
     #expect(host1.secrets.plaintextKey != nil)
 
     let imported = try await host1.service.importModel(
@@ -52,11 +59,24 @@ func controlPlaneBootstrapPersistsStateAndDeveloperAPIKeyMetadata() async throws
         CreateConversationRequest(title: "Persist me", modelId: imported.id)
     )
 
-    let host2 = try await ControlPlaneHost.bootstrap(paths: paths)
-    #expect(host2.secrets.plaintextKey == nil)
+    let host2 = try await ControlPlaneHost.bootstrap(paths: paths, keyStore: vault)
+    #expect(host2.secrets.keyHash == host1.secrets.keyHash)
     #expect(host2.secrets.preview == host1.secrets.preview)
 
-    let overview = await host2.service.overview()
+    let overview = try await ControlPlaneClient(host: host2).fetchOverview()
+    let oldKey = try #require(host1.secrets.plaintextKey)
+    let request = HTTPRequest(method: "GET", path: "/v1/models", query: [:],
+                              headers: ["authorization": "Bearer " + oldKey], body: Data())
+    let accepted = await host2.service.handle(request: request)
+    #expect(accepted.statusCode == 200)
+    await host1.stop()
+    await host2.stop()
+    let rotated = try await ControlPlaneHost.bootstrap(paths: paths, keyStore: vault, rotateDeveloperKey: true)
+    let refused = await rotated.service.handle(request: request)
+    #expect(refused.statusCode == 401)
+    #expect(rotated.secrets.keyHash != host2.secrets.keyHash)
+    let previousHost = await host2.service.handle(request: request)
+    #expect(previousHost.statusCode == 401)
     #expect(overview.models.contains(where: { $0.id == imported.id }))
     #expect(overview.conversations.contains(where: { $0.title == "Persist me" }))
 }
@@ -304,7 +324,7 @@ func controlPlaneRewritesPublicModelIDForMLXProxyRequests() async throws {
 }
 
 @Test
-func controlPlaneAllowsUnauthenticatedAndStaleKeyProxyRequests() async throws {
+func controlPlaneRefusesUnauthenticatedAndStaleKeyProxyRequests() async throws {
     let root = URL(fileURLWithPath: NSTemporaryDirectory())
         .appending(path: "swiftlm-tests-\(UUID().uuidString.lowercased())")
     let paths = ApplicationPaths(root: root)
@@ -348,7 +368,7 @@ func controlPlaneAllowsUnauthenticatedAndStaleKeyProxyRequests() async throws {
             body: requestBody
         )
     )
-    #expect(unauthenticatedResponse.statusCode == 200)
+    #expect(unauthenticatedResponse.statusCode == 401)
 
     let staleKeyResponse = await service.handle(
         request: HTTPRequest(
@@ -359,7 +379,7 @@ func controlPlaneAllowsUnauthenticatedAndStaleKeyProxyRequests() async throws {
             body: requestBody
         )
     )
-    #expect(staleKeyResponse.statusCode == 200)
+    #expect(staleKeyResponse.statusCode == 401)
 
     let modelsResponse = await service.handle(
         request: HTTPRequest(
@@ -370,10 +390,39 @@ func controlPlaneAllowsUnauthenticatedAndStaleKeyProxyRequests() async throws {
             body: Data()
         )
     )
-    #expect(modelsResponse.statusCode == 200)
+    #expect(modelsResponse.statusCode == 401)
 
     let developerAPI = await service.overview().developerAPI
-    #expect(developerAPI.requiresAPIKey == false)
+    #expect(developerAPI.requiresAPIKey)
+    let key = try #require(secrets.plaintextKey)
+    let bearer = ["authorization": "Bearer " + key]
+    let cold = await service.handle(request: HTTPRequest(method: "POST", path: "/v1/chat/completions",
+                                                         query: [:], headers: bearer, body: requestBody))
+    #expect(cold.statusCode == 422)
+    let afterRefusal = await service.activity()
+    #expect(afterRefusal.activeInstances.isEmpty)
+    let routes = ["models/import", "backends/test/install", "engines/launch", "engines/test/stop",
+                  "engines/test/restart", "conversations", "profiles", "benchmarks/run"]
+    for headers in [[:], bearer] {
+        for route in routes {
+            let result = await service.handle(request: HTTPRequest(method: "POST", path: "/app/v1/" + route,
+                                                                   query: [:], headers: headers, body: Data()))
+            #expect(result.statusCode == 403)
+        }
+        for path in ["/metrics", "/app/v1/logs", "/app/v1/overview", "/app/v1/conversations"] {
+            let result = await service.handle(request: HTTPRequest(method: "GET", path: path,
+                                                                   query: [:], headers: headers, body: Data()))
+            #expect(result.statusCode == 403)
+        }
+    }
+    for path in ["/v1/responses", "/v1/embeddings"] {
+        let result = await service.handle(request: HTTPRequest(method: "POST", path: path,
+                                                               query: [:], headers: [:], body: Data()))
+        #expect(result.statusCode == 401)
+    }
+    let health = await service.handle(request: HTTPRequest(method: "GET", path: "/app/v1/health",
+                                                            query: [:], headers: [:], body: Data()))
+    #expect(health.body == Data(#"{"status":"ok"}"#.utf8))
 
     let activity = await service.activity()
     if let instanceID = activity.activeInstances.first?.instanceId {
@@ -857,4 +906,74 @@ private struct MockModelCatalog: ModelCatalogSearching {
     func fetchModelCard(id: String) async throws -> ModelCatalogCard {
         try await modelCardHandler(id)
     }
+}
+
+@Test
+func externalListenerSeparatesManagementFromInference() async throws {
+    let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let port = try PortAllocator.nextAvailablePort()
+    let stored = Mutex<Data?>(nil)
+    let vault = DeveloperKeyStore(read: { stored.withLock { $0 } }, write: { data, _ in
+        stored.withLock { $0 = data }
+    })
+    let host = try await ControlPlaneHost.bootstrap(port: UInt16(port), paths: ApplicationPaths(root: root), keyStore: vault)
+    try await host.start()
+    defer { host.server.stop() }
+    let session = URLSession(configuration: .ephemeral)
+    defer { session.invalidateAndCancel() }
+    let key = try #require(host.secrets.plaintextKey)
+    func status(_ method: String, _ path: String, authenticated: Bool) async throws -> Int {
+        let url = try #require(URL(string: "http://127.0.0.1:\(port)" + path))
+        var request = URLRequest(url: url)
+        request.httpMethod = method
+        if authenticated { request.setValue("Bearer " + key, forHTTPHeaderField: "Authorization") }
+        let (_, response) = try await session.data(for: request)
+        return try #require(response as? HTTPURLResponse).statusCode
+    }
+    let health = try await status("GET", "/app/v1/health", authenticated: false)
+    #expect(health == 200)
+    let denied = try await status("GET", "/v1/models", authenticated: false)
+    #expect(denied == 401)
+    let allowed = try await status("GET", "/v1/models", authenticated: true)
+    #expect(allowed == 200)
+    for authenticated in [false, true] {
+        let forbidden = try await status("POST", "/app/v1/models/import", authenticated: authenticated)
+        #expect(forbidden == 403)
+    }
+    let overview = try await ControlPlaneClient(host: host).fetchOverview()
+    #expect(overview.models.isEmpty)
+}
+
+@Test
+func unavailableOrMalformedKeyStoreDoesNotIssueCredentials() {
+    let malformed = DeveloperKeyStore(read: { Data("malformed".utf8) }, write: { _, _ in Issue.record("Unexpected write") })
+    #expect(throws: CocoaError.self) { try malformed.loadOrCreate(rotate: false) }
+    let locked = DeveloperKeyStore(read: { throw CocoaError(.fileReadNoPermission) }, write: { _, _ in Issue.record("Unexpected write") })
+    #expect(throws: CocoaError.self) { try locked.loadOrCreate(rotate: false) }
+    let unwritable = DeveloperKeyStore(read: { nil }, write: { _, _ in throw CocoaError(.fileWriteNoPermission) })
+    #expect(throws: CocoaError.self) { try unwritable.loadOrCreate(rotate: false) }
+}
+
+@Test
+func developerCredentialRoundTripsIsolatedKeychainItem() throws {
+    let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+    let account = Data(SHA256.hash(data: Data(root.standardizedFileURL.path.utf8))).base64EncodedString()
+    let query: [String: Any] = [
+        kSecClass as String: kSecClassGenericPassword,
+        kSecAttrService as String: "com.advatarsystems.SwiftLM.external",
+        kSecAttrAccount as String: account
+    ]
+    let vault = DeveloperKeyStore.device(root: root)
+    let first = try vault.loadOrCreate(rotate: false)
+    defer {
+        let status = SecItemDelete(query as CFDictionary)
+        #expect(status == errSecSuccess)
+    }
+    let reopened = try DeveloperKeyStore.device(root: root).loadOrCreate(rotate: false)
+    #expect(reopened.keyHash == first.keyHash)
+    let rotated = try vault.loadOrCreate(rotate: true)
+    #expect(rotated.keyHash != first.keyHash)
+    let current = try DeveloperKeyStore.device(root: root).loadOrCreate(rotate: false)
+    #expect(current.keyHash == rotated.keyHash)
 }
