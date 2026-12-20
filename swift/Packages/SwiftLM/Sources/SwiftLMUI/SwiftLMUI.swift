@@ -158,32 +158,12 @@ final class AppModel: ObservableObject {
         defer { loading = false }
         log("UI bootstrap started.")
         do {
-            let reuseDecider = EmbeddedControlPlaneReuseDecider()
-            if await reuseDecider.initialMode() == .existing {
-                self.host = nil
-                self.client = ControlPlaneClient()
-                statusLine = "Connected to existing control plane at http://127.0.0.1:8400"
-                log("Connected to an existing control plane at http://127.0.0.1:8400.")
-            } else {
-                log("Attempting embedded control plane bootstrap.")
-                let host = try await ControlPlaneHost.bootstrap()
-                log("Embedded control plane bootstrap completed. Attempting to start HTTP server.")
-                do {
-                    try await host.start()
-                    self.host = host
-                    self.client = ControlPlaneClient(apiKey: host.secrets.plaintextKey)
-                    statusLine = "Embedded control plane running at http://127.0.0.1:8400"
-                    log("Embedded control plane started successfully. apiKeyPreview=\(host.secrets.preview)")
-                } catch {
-                    if await reuseDecider.recoveryMode(afterStartError: error) == .existing {
-                        self.host = nil
-                        self.client = ControlPlaneClient()
-                        statusLine = "Connected to existing control plane at http://127.0.0.1:8400"
-                        log("Connected to an existing control plane after detecting a port-ownership race on http://127.0.0.1:8400.")
-                    } else {
-                        throw error
-                    }
-                }
+            if host == nil {
+                let candidate = try await ControlPlaneHost.bootstrap()
+                try await candidate.start()
+                host = candidate
+                client = ControlPlaneClient(host: candidate)
+                statusLine = "Managing the embedded SwiftLM control plane."
             }
             log("Refreshing overview after bootstrap.")
             do {
@@ -1203,7 +1183,7 @@ struct SettingsView: View {
                             .fontDesign(.rounded)
                         MetricPill(label: "Base URL", value: overview.developerAPI.baseURL)
                         MetricPill(label: "API Key", value: overview.developerAPI.currentKeyPreview ?? "Unavailable")
-                        Text("External `/v1/*` routes require the bootstrap key. Internal app routes use `/app/v1/*` on the same localhost control plane.")
+                        Text("External inference requires the developer key stored in Keychain. Management is available only in this app.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }

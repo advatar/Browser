@@ -253,31 +253,15 @@ final class LocalLLMManager: LocalLLMManaging {
 
     func refresh() async -> LocalLLMManagementState {
 #if os(macOS)
-        return await loadOverview(
-            mode: host == nil ? .connected : .embedded,
-            successStatus: host == nil
-                ? "Connected to SwiftLM control plane at \(Self.defaultBaseURLString)."
-                : "Embedded SwiftLM control plane is running at \(Self.defaultBaseURLString)."
-        )
+        guard host != nil else { return setState(.disconnected(message: "Start Embedded to manage SwiftLM.")) }
+        return await loadOverview(mode: .embedded, successStatus: "Managing embedded SwiftLM.")
 #else
         return setState(.unavailable("SwiftLM control-plane management is currently available on macOS."))
 #endif
     }
 
     func connect() async -> LocalLLMManagementState {
-#if os(macOS)
-        if let host {
-            await host.stop()
-            self.host = nil
-        }
-        client = ControlPlaneClient()
-        return await loadOverview(
-            mode: .connected,
-            successStatus: "Connected to existing SwiftLM control plane at \(Self.defaultBaseURLString)."
-        )
-#else
-        return setState(.unavailable("SwiftLM control-plane management is currently available on macOS."))
-#endif
+        await bootstrapEmbeddedControlPlane()
     }
 
     func bootstrapEmbeddedControlPlane() async -> LocalLLMManagementState {
@@ -292,20 +276,12 @@ final class LocalLLMManager: LocalLLMManaging {
             self.client = ControlPlaneClient()
         }
 
-        if let overview = try? await client.fetchOverview() {
-            return setState(snapshot(
-                from: overview,
-                mode: .connected,
-                statusLine: "Reused existing SwiftLM control plane at \(Self.defaultBaseURLString)."
-            ))
-        }
-
         do {
             let candidateHost = try await ControlPlaneHost.bootstrap()
             do {
                 try await candidateHost.start()
                 self.host = candidateHost
-                self.client = ControlPlaneClient(apiKey: candidateHost.secrets.plaintextKey)
+                self.client = ControlPlaneClient(host: candidateHost)
                 let state = await loadOverview(
                     mode: .embedded,
                     successStatus: "Embedded SwiftLM control plane is running at \(Self.defaultBaseURLString)."
@@ -318,15 +294,6 @@ final class LocalLLMManager: LocalLLMManaging {
                 return state
             } catch {
                 await candidateHost.stop()
-                if let overview = try? await ControlPlaneClient().fetchOverview() {
-                    self.host = nil
-                    self.client = ControlPlaneClient()
-                    return setState(snapshot(
-                        from: overview,
-                        mode: .connected,
-                        statusLine: "Connected to existing SwiftLM control plane after the embedded port was already in use."
-                    ))
-                }
                 throw error
             }
         } catch {

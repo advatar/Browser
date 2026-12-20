@@ -5,14 +5,12 @@ import Foundation
 struct SwiftLMControlPlaneMain {
     static func main() async {
         do {
-            let host = try await ControlPlaneHost.bootstrap()
+            let host = try await ControlPlaneHost.bootstrap(
+                rotateDeveloperKey: CommandLine.arguments.dropFirst().elementsEqual(["--rotate-developer-key"])
+            )
             try await host.start()
             print("SwiftLM control plane listening on http://127.0.0.1:8400")
-            if let plaintextKey = host.secrets.plaintextKey {
-                print("Bootstrap API key: \(plaintextKey)")
-            } else {
-                print("Developer API key preview: \(host.secrets.preview)")
-            }
+            print("Developer API key fingerprint: \(host.secrets.preview)")
             while true {
                 try await Task.sleep(for: .seconds(3_600))
             }

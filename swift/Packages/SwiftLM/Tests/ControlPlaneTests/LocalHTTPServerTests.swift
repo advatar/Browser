@@ -82,3 +82,13 @@ private func parsedFailure(from result: HTTPRequestParseResult) -> HTTPRequestPa
     }
     return failure
 }
+
+@Test
+func duplicateAuthorizationIsRejected() {
+    let parser = HTTPRequestParser(maximumBodyBytes: 64)
+    let input = Data("GET /v1/models HTTP/1.1\r\nAuthorization: first\r\nauthorization: second\r\n\r\n".utf8)
+    guard case .failure = parser.parse(input) else {
+        Issue.record("Expected ambiguous authorization to be refused")
+        return
+    }
+}

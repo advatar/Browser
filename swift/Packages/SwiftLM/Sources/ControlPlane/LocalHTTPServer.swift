@@ -52,6 +52,7 @@ public struct HTTPResponse: Sendable {
         case 204: return "No Content"
         case 400: return "Bad Request"
         case 401: return "Unauthorized"
+        case 403: return "Forbidden"
         case 404: return "Not Found"
         case 409: return "Conflict"
         case 413: return "Payload Too Large"
@@ -134,6 +135,9 @@ final class HTTPRequestParser {
             let value = line[line.index(after: colon)...].trimmingCharacters(in: .whitespacesAndNewlines)
             guard key.isEmpty == false else {
                 return .failure(.badRequest("HTTP request header name is missing."))
+            }
+            if key == "authorization", headers[key] != nil {
+                return .failure(.badRequest("Multiple Authorization headers."))
             }
             if key == "content-length", let existing = headers[key], existing != value {
                 return .failure(.badRequest("HTTP request has conflicting Content-Length headers."))

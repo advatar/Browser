@@ -3,10 +3,18 @@ import Foundation
 
 public final class ControlPlaneClient: Sendable {
     public let baseURL: URL
+    private let embedded: ControlPlaneService?
     public let apiKey: String?
+
+    public init(host: ControlPlaneHost) {
+        self.baseURL = URL(string: "http://127.0.0.1:8400")!
+        self.embedded = host.service
+        self.apiKey = host.secrets.plaintextKey
+    }
 
     public init(baseURL: URL = URL(string: "http://127.0.0.1:8400")!, apiKey: String? = nil) {
         self.baseURL = baseURL
+        self.embedded = nil
         self.apiKey = apiKey
     }
 
@@ -128,6 +136,19 @@ public final class ControlPlaneClient: Sendable {
 
     private func send<Response: Decodable>(_ request: URLRequest, url: URL) async throws -> Response {
         let method = request.httpMethod ?? "GET"
+        if let embedded {
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            var query = [String: String]()
+            for item in items { query[item.name] = item.value }
+            var headers = [String: String]()
+            if let value = request.value(forHTTPHeaderField: "Authorization") { headers["authorization"] = value }
+            let result = await embedded.dispatch(HTTPRequest(method: method, path: url.path, query: query,
+                                                             headers: headers, body: request.httpBody ?? Data()))
+            let response = HTTPURLResponse(url: url, statusCode: result.statusCode, httpVersion: nil, headerFields: result.headers)
+            guard let response else { throw URLError(.badServerResponse) }
+            return try decodeResponse(data: result.body, response: response, method: method, url: url)
+        }
+        guard url.path.hasPrefix("/v1/") else { throw URLError(.userAuthenticationRequired) }
         log("Request started \(method) \(url.absoluteString)")
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
