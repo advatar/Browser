@@ -1863,6 +1863,38 @@ struct dBrowserTests {
     }
 
     @MainActor
+    @Test func llmConversationBatchesMatchSingleStepAcrossByteBoundaries() {
+        let model = LLMModelProfile(
+            id: "batch.test", displayName: "Batch", providerKind: .localMLX,
+            trustBoundary: .onDevice, contextWindowTokens: 8192, supportsTools: false,
+            supportsMemoryCitations: true, runtimeMode: .local, availability: .available,
+            detail: "Synthetic projection"
+        )
+        var conversation = LLMConversation(activeModelID: model.id)
+        for index in 0..<51 {
+            conversation.appendMessage(LLMConversationMessage(
+                role: index.isMultiple(of: 2) ? .user : .assistant,
+                text: "Turn \(index) " + String(repeating: "漢🌿 ", count: 32 + index),
+                modelID: index.isMultiple(of: 2) ? nil : model.id
+            ))
+            guard [1, 2, 15, 16, 17, 32, 50].contains(index) else { continue }
+            let ids = conversation.messages.map(\.id)
+            let baseline = LLMConversationContextRenderer.render(
+                conversation: conversation, model: model, latestPageSnapshot: nil, compressionBatchSize: 1
+            )
+            let batch = LLMConversationContextRenderer.render(
+                conversation: conversation, model: model, latestPageSnapshot: nil
+            )
+            #expect(batch.prompt == baseline.prompt)
+            #expect(batch.compressedMessageIDs == baseline.compressedMessageIDs)
+            #expect(batch.includedMessageIDs == baseline.includedMessageIDs)
+            #expect(batch.compressedMessageIDs + batch.includedMessageIDs == ids)
+            #expect(batch.includedMessageIDs.count >= 2)
+            if index == 50 { #expect(batch.compressedMessageIDs.count > 16) }
+        }
+    }
+
+    @MainActor
     @Test func llmConversationRendererCompressesWithoutMutatingLedger() {
         var conversation = LLMConversation(activeModelID: LLMModelRegistry.localGemmaID)
         for index in 0..<12 {

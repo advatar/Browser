@@ -24,6 +24,11 @@ Production identity publication, persistent identity storage, live providers, cl
 - [x] #254 and #281 Vitest, UI and coverage 5.0.5 passed all four frozen install, build, unit, UI startup and coverage checks. Six Chromium checks passed on the npm workspace.
 - [x] #252 and #283 GUI Vite 8.4.1 and 8.4.4 passed the same four install checks and six Chromium cases with #280 workspace semver 7.8.6. The GUI now uses 8.4.4. Root npm retains Vite 6.4.6 for other consumers.
 
+## Bounded conversation projection (#201)
+
+- [x] Batch over-budget conversation prefixes while retaining the existing ordered message IDs, prompt and summary selection.
+- [x] Verify single-step equivalence and existing provider-boundary tests on macOS.
+
 ## Embedded wallet test isolation (#251)
 
 - [x] Mocked wallet tests use per-fixture seeds. The disposable-account Keychain integration test and all 348 macOS unit tests passed with #218 integrated, including the view-model case that explicitly enables its local overlay fixture.
