@@ -1867,8 +1867,15 @@ struct BrowserAddressSuggestion: Identifiable, Equatable {
     var id: String { urlString }
 }
 
-struct BrowserBookmark: Identifiable, Equatable {
-    let id = UUID()
+struct BrowserBookmark: Identifiable, Equatable, Codable {
+    let id: UUID
+
+    init(id: UUID = UUID(), title: String, urlString: String) {
+        self.id = id
+        self.title = title
+        self.urlString = urlString
+    }
+
     let title: String
     let urlString: String
 

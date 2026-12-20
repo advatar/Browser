@@ -23,12 +23,25 @@ var platformBackgroundColor: Color {
 }
 
 struct ContentView: View {
-    @StateObject private var browser = BrowserViewModel()
+    @ObservedObject private var localState = BrowserLocalState.device
+    @StateObject private var browser = BrowserViewModel(
+        initialURL: BrowserURLResolver.homeURLString,
+        runtimeBridge: MobileRuntimeBridge(
+            configuration: RuntimeBridgeConfiguration(llmGateway: .fromEnvironmentOrDisabled()),
+            localState: .device
+        )
+    )
     @FocusState private var addressFieldFocused: Bool
 
     var body: some View {
         BrowserRootLayout(browser: browser) {
             browserWorkspace
+        }
+        .safeAreaInset(edge: .bottom) {
+            if !localState.unavailable.isEmpty {
+                Text("Local storage unavailable. Changes may not be saved. Unlock your device and reopen dBrowser.")
+                    .font(.callout).padding(8)
+            }
         }
         .task {
             BrowserAdBlocker.prewarm()
@@ -106,11 +119,11 @@ struct ContentView: View {
             .help("Go")
 
             Button {
-                browser.addActivePageBookmark()
+                browser.toggleActiveBookmark()
             } label: {
-                Image(systemName: "bookmark")
+                Image(systemName: browser.activeBookmark == nil ? "bookmark" : "bookmark.fill")
             }
-            .help("Bookmark")
+            .help(browser.activeBookmark == nil ? "Bookmark" : "Remove bookmark")
 
             Button {
                 browser.newTab()
@@ -925,9 +938,10 @@ private struct BookmarksPanelView: View {
                     )
                     Spacer()
                     Button {
-                        browser.addActivePageBookmark()
+                        browser.toggleActiveBookmark()
                     } label: {
-                        Label("Add Current", systemImage: "bookmark.badge.plus")
+                        Label(browser.activeBookmark == nil ? "Add Current" : "Remove Current",
+                              systemImage: browser.activeBookmark == nil ? "bookmark.badge.plus" : "bookmark.slash")
                     }
                     .buttonStyle(.bordered)
                     .disabled(browser.activeTab?.urlString == BrowserURLResolver.homeURLString)
@@ -968,6 +982,9 @@ private struct BookmarksPanelView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityHint("Open bookmark")
+                            .contextMenu {
+                                Button("Remove Bookmark", role: .destructive) { browser.removeBookmark(bookmark) }
+                            }
                         }
                     }
                 }
@@ -2940,7 +2957,7 @@ private struct MCPServersPanelView: View {
 }
 
 private struct A2UITokenPanelView: View {
-    @StateObject private var appStore = A2UIAppStore()
+    @StateObject private var appStore = A2UIAppStore(localState: .device)
     @StateObject private var renderer = A2UITokenRenderer()
     @State private var tokenText = A2UIAppStoreListing.travelBooker.tokenStream
     @State private var pendingTokenText: String?
@@ -3801,6 +3818,10 @@ private struct MCPServerCardView: View {
         let servers = await browser.updateMCPServer(draft)
         if let updated = servers.first(where: { $0.id == draft.id }) {
             draft = updated
+        }
+        guard browser.runtimeBridge.localState?.unavailable.contains(.servers) != true else {
+            isWorking = false
+            return
         }
         if let connected = await browser.connectMCPServer(draft.id) {
             draft = connected

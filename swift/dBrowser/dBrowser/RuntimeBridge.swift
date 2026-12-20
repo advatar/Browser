@@ -457,6 +457,7 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
         lastError: "Aptos Move light-client service not checked yet."
     )
     @Published private(set) var chainTrustSnapshot: ChainTrustRegistry
+    let localState: BrowserLocalState?
     private let walletSeedStore: any WalletSeedProviding
     private static let embeddedWalletSeedAccount = "embedded-browser-wallet"
     private var retainedEmbeddedWalletProfile: EmbeddedWalletProfile?
@@ -487,8 +488,10 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
         aptosMoveLightClientServiceClient: MoveLightClientServiceClient? = nil,
         privateOverlayHealthChecker: (any PrivateOverlayRuntimeHealthChecking)? = nil,
         privateOverlayRuntimeManager: (any PrivateOverlayRuntimeManaging)? = nil,
-        walletSeedStore: any WalletSeedProviding = KeychainWalletSeedStore()
+        walletSeedStore: any WalletSeedProviding = KeychainWalletSeedStore(),
+        localState: BrowserLocalState? = nil
     ) {
+        self.localState = localState
         self.walletSeedStore = walletSeedStore
         self.configuration = configuration
         self.afmServicesClient = afmServicesClient ?? AFMServicesClient(configuration: configuration.afmServices)
@@ -506,7 +509,8 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
         self.aptosMoveLightClientServiceClient = aptosMoveLightClientServiceClient ?? MoveLightClientServiceClient(configuration: configuration.aptosMoveLightClient)
         self.privateOverlayHealthChecker = privateOverlayHealthChecker ?? URLSessionPrivateOverlayRuntimeHealthChecker()
         self.privateOverlayRuntimeManager = privateOverlayRuntimeManager ?? LocalPrivateOverlayRuntimeManager()
-        let initialMCPServers = configuration.mcpServers.map(\.sanitizedForSave)
+        let defaults = configuration.mcpServers.map(\.sanitizedForSave)
+        let initialMCPServers = localState?.load(.servers, fallback: defaults).map(Self.offlineServer) ?? defaults
         let initialPrivateOverlaySnapshot = PrivateOverlayRuntimeSnapshot.unchecked(configuration: configuration.privateOverlayAdapters)
         let initialManagedPrivateOverlaySnapshot = PrivateOverlayManagedRuntimeSnapshot.empty
         self.chainTrustSnapshot = configuration.chainTrustRegistry
@@ -565,6 +569,9 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
         )
         self.walletInfo = .disconnected
         self.walletPortfolio = .disconnected.withChainTrust(configuration.chainTrustRegistry)
+        if let localState {
+            walletPortfolio.recentReceipts = Array(localState.load(.receipts, fallback: [WalletTransferReceipt]()).prefix(50))
+        }
         refreshWalletFeatureState()
     }
 
@@ -1316,7 +1323,9 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
     }
 
     func disconnectWallet() async -> WalletBridgeInfo {
+        let audit = walletPortfolio.recentReceipts
         walletPortfolio = WalletPortfolioSnapshot.disconnected.withChainTrust(chainTrustSnapshot)
+        walletPortfolio.recentReceipts = audit
         walletInfo = walletInfo(from: walletPortfolio)
         refreshWalletFeatureState()
         return walletInfo
@@ -1371,6 +1380,7 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
         if walletPortfolio.recentReceipts.count > 50 {
             walletPortfolio.recentReceipts.removeLast(walletPortfolio.recentReceipts.count - 50)
         }
+        localState?.save(walletPortfolio.recentReceipts, to: .receipts)
         walletInfo = walletInfo(from: walletPortfolio)
         return receipt
     }
@@ -1532,26 +1542,36 @@ final class MobileRuntimeBridge: ObservableObject, RuntimeBridge {
 
     func updateMCPServer(_ server: MCPServerConfiguration) async -> [MCPServerConfiguration] {
         let sanitized = server.sanitizedForSave
-        guard let index = mcpServers.firstIndex(where: { $0.id == sanitized.id }) else {
-            mcpServers.append(sanitized)
-            refreshMCPFeatureState()
-            return mcpServers
+        var updated = mcpServers
+        if let index = updated.firstIndex(where: { $0.id == sanitized.id }) {
+            updated[index] = sanitized
+        } else {
+            updated.append(sanitized)
         }
-        mcpServers[index] = sanitized
-        refreshMCPFeatureState()
+        commitServers(updated)
         return mcpServers
+    }
+
+    private static func offlineServer(_ server: MCPServerConfiguration) -> MCPServerConfiguration {
+        var copy = server.sanitizedForSave
+        copy.status = copy.enabled ? MCPServerConfiguration.disconnectedStatus() : .disabled
+        return copy
+    }
+
+    private func commitServers(_ updated: [MCPServerConfiguration]) {
+        guard localState?.save(updated.map(Self.offlineServer), to: .servers) != false else { return }
+        mcpServers = updated
+        refreshMCPFeatureState()
     }
 
     func addMCPServer(transport: MCPServerTransport) async -> MCPServerConfiguration {
         let server = MCPServerConfiguration.newServer(transport: transport)
-        mcpServers.append(server)
-        refreshMCPFeatureState()
+        commitServers(mcpServers + [server])
         return server
     }
 
     func removeMCPServer(_ id: String) async -> [MCPServerConfiguration] {
-        mcpServers.removeAll { $0.id == id }
-        refreshMCPFeatureState()
+        commitServers(mcpServers.filter { $0.id != id })
         return mcpServers
     }
 
