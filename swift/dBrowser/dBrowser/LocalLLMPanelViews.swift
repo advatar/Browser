@@ -26,7 +26,7 @@ struct LocalLLMPanelView: View {
                 PanelHeaderView(
                     title: "Local LLMs",
                     systemImage: BrowserPanel.localLLM.systemImage,
-                    subtitle: "Import and manage local model artifacts and SwiftLM runtimes. Copilot requires a separately connected, runnable inference executor."
+                    subtitle: "Import and manage local model artifacts and SwiftLM runtimes. Copilot uses the validated, warm Python MLX Native text engine."
                 )
 
                 VStack(alignment: .leading, spacing: 12) {
@@ -185,7 +185,7 @@ struct LocalLLMRecommendedModelView: View {
 
             Text(recommended.displayName)
                 .font(.title3.weight(.semibold))
-            Text("Package compatibility: \(recommended.readinessSummary)")
+            Text("Copilot requires Python MLX Native for text chat. Validate and warm the recommended model.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Text(recommended.managementBoundarySummary)

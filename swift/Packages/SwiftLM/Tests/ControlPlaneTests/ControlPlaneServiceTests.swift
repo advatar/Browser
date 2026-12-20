@@ -287,6 +287,24 @@ func controlPlaneRewritesPublicModelIDForMLXProxyRequests() async throws {
         )
     )
 
+    _ = try await service.validateModel(id: model.id, preferredBackendId: BackendKind.mlxNative.rawValue)
+    let spec = LaunchSpec(modelId: model.id, preferredBackendId: BackendKind.mlxNative.rawValue,
+                          requestMode: .chat, maxContext: 8192, maxOutputTokens: 512, enableTools: false)
+    let instance = try await service.launch(spec)
+    let key = try #require(secrets.plaintextKey)
+    let local = try await service.completeLocalChat(modelID: model.id, instanceID: instance.id,
+                                                   prompt: "ready", developerKey: key)
+    #expect(local == "rewritten")
+    await #expect(throws: APIErrorEnvelope.self) {
+        try await service.completeLocalChat(modelID: model.id, instanceID: instance.id,
+                                            prompt: "fixture-redirect", developerKey: key)
+    }
+    for (id, credential) in [("replaced", key), (instance.id, "stale")] {
+        await #expect(throws: APIErrorEnvelope.self) {
+            try await service.completeLocalChat(modelID: model.id, instanceID: id, prompt: "ready", developerKey: credential)
+        }
+    }
+
     let completion = try await service.chatCompletion(
         OpenAIChatCompletionRequest(
             model: model.id,
@@ -317,10 +335,12 @@ func controlPlaneRewritesPublicModelIDForMLXProxyRequests() async throws {
     let routedCompletion = try JSONDecoder().decode(OpenAIChatCompletionResponse.self, from: response.body)
     #expect(routedCompletion.choices.first?.message.content == "rewritten")
 
-    let activity = await service.activity()
-    if let instanceID = activity.activeInstances.first?.instanceId {
-        _ = try? await service.stopEngine(id: instanceID)
+    _ = try await service.stopEngine(id: instance.id)
+    await #expect(throws: APIErrorEnvelope.self) {
+        try await service.completeLocalChat(modelID: model.id, instanceID: instance.id, prompt: "ready", developerKey: key)
     }
+    let activity = await service.activity()
+    #expect(activity.activeInstances.isEmpty)
 }
 
 @Test
@@ -859,6 +879,11 @@ private struct ModelNameRewritingAdapter: EngineAdapter {
             def do_POST(self):
                 length = int(self.headers.get('Content-Length', '0'))
                 payload = json.loads(self.rfile.read(length).decode('utf-8') or '{}')
+                if self.path == '/v1/chat/completions' and payload['messages'][0]['content'] == 'fixture-redirect':
+                    self.send_response(307)
+                    self.send_header('Location', '/unapproved')
+                    self.end_headers()
+                    return
                 if payload.get('model') != expected_model:
                     self._send(404, {'error': f"expected model {expected_model}, got {payload.get('model')}"})
                     return
