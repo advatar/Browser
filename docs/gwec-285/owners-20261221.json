@@ -1,0 +1,475 @@
+{
+  "epics": {
+    "E1": {
+      "state": "OPEN",
+      "updatedAt": "2026-12-12T19:41:54Z",
+      "url": "https://github.com/advatar/Browser/issues/223"
+    },
+    "E10": {
+      "state": "OPEN",
+      "updatedAt": "2026-12-02T07:01:18Z",
+      "url": "https://github.com/advatar/Metabolog/issues/1825"
+    },
+    "E11": {
+      "state": "OPEN",
+      "updatedAt": "2026-12-02T07:01:20Z",
+      "url": "https://github.com/advatar/Browser/issues/225"
+    },
+    "E2": {
+      "state": "OPEN",
+      "updatedAt": "2026-12-19T04:09:08Z",
+      "url": "https://github.com/advatar/Align/issues/2117"
+    },
+    "E3": {
+      "state": "OPEN",
+      "updatedAt": "2026-12-19T04:25:29Z",
+      "url": "https://github.com/advatar/Action/issues/150"
+    },
+    "E4": {
+      "state": "OPEN",
+      "updatedAt": "2026-12-16T07:37:15Z",
+      "url": "https://github.com/advatar/Kline/issues/348"
+    },
+    "E5": {
+      "state": "OPEN",
+      "updatedAt": "2026-12-12T19:41:56Z",
+      "url": "https://github.com/advatar/Browser/issues/224"
+    },
+    "E6": {
+      "state": "OPEN",
+      "updatedAt": "2026-12-19T04:19:22Z",
+      "url": "https://github.com/advatar/OpenMind/issues/460"
+    },
+    "E7": {
+      "state": "OPEN",
+      "updatedAt": "2026-12-13T07:42:21Z",
+      "url": "https://github.com/advatar/BrIAn/issues/944"
+    },
+    "E8": {
+      "state": "OPEN",
+      "updatedAt": "2026-12-12T19:42:00Z",
+      "url": "https://github.com/advatar/ZeroK/issues/78"
+    },
+    "E9": {
+      "state": "OPEN",
+      "updatedAt": "2026-12-14T08:31:52Z",
+      "url": "https://github.com/advatar/KlineBench/issues/77"
+    }
+  },
+  "pull_requests": {
+    "https://github.com/advatar/Action/pull/160": {
+      "baseRefName": "codex/gwec-150-durable-http-uncertainty",
+      "baseRefOid": "876fa131b940a66e67bfda4691aa4a3bc3adde94",
+      "headRefName": "feat/gwec-mcp-bound-release",
+      "headRefOid": "f64836ed2e1319c1a3e5af3064281f7b9f20f149",
+      "isDraft": true,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Action/pull/163": {
+      "baseRefName": "feat/gwec-mcp-bound-release",
+      "baseRefOid": "f64836ed2e1319c1a3e5af3064281f7b9f20f149",
+      "headRefName": "work/173-correlated-outcomes",
+      "headRefOid": "88dab15a5391b8d9f58e54e3761d8bdd1b866728",
+      "isDraft": true,
+      "lastCommitRollup": {
+        "contexts": {
+          "totalCount": 4
+        },
+        "state": "FAILURE"
+      },
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Action/pull/165": {
+      "baseRefName": "work/173-correlated-outcomes",
+      "baseRefOid": "88dab15a5391b8d9f58e54e3761d8bdd1b866728",
+      "headRefName": "feat/164-installed-size",
+      "headRefOid": "3c5be2e209dc64a4dd173fee177909ec13b0e42b",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Align/pull/2354": {
+      "baseRefName": "main",
+      "baseRefOid": "a0a550e62089a8b5b3455ac26d46ba0b960866cb",
+      "headRefName": "work/173-correlated-outcomes",
+      "headRefOid": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+      "isDraft": true,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Auctor/pull/240": {
+      "baseRefName": "main",
+      "baseRefOid": "19fd3bdddac2c5afbb6fad81cee032d0efba98c5",
+      "headRefName": "feat/gwec-mcp-feed-case",
+      "headRefOid": "9e1b53c40247daeac06a3aa94e1d817b6a913a2a",
+      "isDraft": true,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/BrIAn/pull/964": {
+      "baseRefName": "main",
+      "baseRefOid": "fc70b4faf99710a03c7b3ef6e915af04621a9578",
+      "headRefName": "codex/gwec-963-native-qualification-evidence",
+      "headRefOid": "bd6158f45ae9836376a6941c0de4d62a2f67fe95",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": {
+        "oid": "da0eafb6e33911f0c7eb0193ec8bee080c323116"
+      },
+      "reviewDecision": null,
+      "state": "MERGED"
+    },
+    "https://github.com/advatar/Browser/pull/271": {
+      "baseRefName": "main",
+      "baseRefOid": "e35bf42ab19b63fb1bd2c675a608b4608f30719e",
+      "headRefName": "fix/270-governed-web-link-handoffs",
+      "headRefOid": "0cebc370391083538c3e827a4c1815bf7b4afd03",
+      "isDraft": true,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Browser/pull/277": {
+      "baseRefName": "codex/gwec-272-clock-control-registration",
+      "baseRefOid": "58c955f34109e8d53d889245784b96f3c9e701f2",
+      "headRefName": "claude/gwec-276-single-browser-launch",
+      "headRefOid": "44b93e154b6cd1f674a22f6dd0129ce83b7ef8db",
+      "isDraft": true,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Browser/pull/279": {
+      "baseRefName": "main",
+      "baseRefOid": "ddd2386e74db0195c83e5695011fb33603273b8a",
+      "headRefName": "feat/278-gwec-qualification",
+      "headRefOid": "68257511ddf2a15b13e758557717df8f57b1db18",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": {
+        "oid": "e39c71d56b5933aa57ea43ab642dbd43cf6ffdef"
+      },
+      "reviewDecision": null,
+      "state": "MERGED"
+    },
+    "https://github.com/advatar/Browser/pull/286": {
+      "baseRefName": "main",
+      "baseRefOid": "e35bf42ab19b63fb1bd2c675a608b4608f30719e",
+      "headRefName": "feat/285-gwec-qualification",
+      "headRefOid": "68268fd5993e71f14062685c2988f4367b1841a8",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Browser/pull/288": {
+      "baseRefName": "main",
+      "baseRefOid": "e35bf42ab19b63fb1bd2c675a608b4608f30719e",
+      "headRefName": "codex/gwec-desktop-fixture-1219",
+      "headRefOid": "5cb26e653939b9e90a9c602a09d3d72fa6428dfa",
+      "isDraft": true,
+      "lastCommitRollup": {
+        "contexts": {
+          "totalCount": 14
+        },
+        "state": "FAILURE"
+      },
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Browser/pull/289": {
+      "baseRefName": "main",
+      "baseRefOid": "e35bf42ab19b63fb1bd2c675a608b4608f30719e",
+      "headRefName": "feat/181-durable-state",
+      "headRefOid": "96d4f8e3a3eb9672cb33654920172a23a1161fbf",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Browser/pull/290": {
+      "baseRefName": "main",
+      "baseRefOid": "e35bf42ab19b63fb1bd2c675a608b4608f30719e",
+      "headRefName": "feat/184-swiftlm-authority",
+      "headRefOid": "ed3c7fb088c90684107dad6939838dc1b84347a3",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Browser/pull/291": {
+      "baseRefName": "feat/184-swiftlm-authority",
+      "baseRefOid": "ed3c7fb088c90684107dad6939838dc1b84347a3",
+      "headRefName": "feat/183-copilot-executor",
+      "headRefOid": "16797349b18bd012815faf0b6899e63ec376b8fa",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Browser/pull/292": {
+      "baseRefName": "main",
+      "baseRefOid": "e35bf42ab19b63fb1bd2c675a608b4608f30719e",
+      "headRefName": "feat/182-navigation-outcomes",
+      "headRefOid": "6a4e6fe02312e3af2300faec7a6647ebbc485347",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Browser/pull/293": {
+      "baseRefName": "main",
+      "baseRefOid": "e35bf42ab19b63fb1bd2c675a608b4608f30719e",
+      "headRefName": "feat/201-batch-projection",
+      "headRefOid": "a899f6220a801a5684893aa57cc5c2f01ef0f0da",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Causal/pull/237": {
+      "baseRefName": "main",
+      "baseRefOid": "7fc6de00010e56813cfa8088837039da739cd440",
+      "headRefName": "work/171-pending-recovery",
+      "headRefOid": "c5606f6dc3b63035b3a50d20b207aa5b3e3ac7c0",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": {
+        "oid": "d78e0d179fce2df8dcf1a4993fa4082d241b063a"
+      },
+      "reviewDecision": null,
+      "state": "MERGED"
+    },
+    "https://github.com/advatar/Causal/pull/238": {
+      "baseRefName": "main",
+      "baseRefOid": "d78e0d179fce2df8dcf1a4993fa4082d241b063a",
+      "headRefName": "work/173-outcome-v2",
+      "headRefOid": "6ae9fe99ccb534864957b08d60f7066b2d0bd3b2",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": {
+        "oid": "1647d3eba889ab59e7670d5b497fc694c9a98687"
+      },
+      "reviewDecision": null,
+      "state": "MERGED"
+    },
+    "https://github.com/advatar/Causal/pull/239": {
+      "baseRefName": "main",
+      "baseRefOid": "1647d3eba889ab59e7670d5b497fc694c9a98687",
+      "headRefName": "feat/173-replay-coverage",
+      "headRefOid": "1d2df8db1203a031071843823728e760649de114",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Decide/pull/145": {
+      "baseRefName": "main",
+      "baseRefOid": "506b18ccc94ed3143993ffc13b95ed0adefcb474",
+      "headRefName": "feat/144-pq-verdict-output-v2",
+      "headRefOid": "fb07e663af71337a484177223db84854f8c9d67b",
+      "isDraft": true,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Decide/pull/146": {
+      "baseRefName": "feat/144-pq-verdict-output-v2",
+      "baseRefOid": "fb07e663af71337a484177223db84854f8c9d67b",
+      "headRefName": "feat/144-native-pq-authority-epoch-20261204",
+      "headRefOid": "5bd24c2882a9990692ec9618341443850514f23c",
+      "isDraft": true,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Decide/pull/151": {
+      "baseRefName": "main",
+      "baseRefOid": "af36d39573eb03cf85e93e847e4800fd10f43025",
+      "headRefName": "feat/gwec-mcp-decision",
+      "headRefOid": "62576b2167621a531145d5ec6122b8ec16e845ba",
+      "isDraft": true,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Decide/pull/155": {
+      "baseRefName": "feat/gwec-mcp-decision",
+      "baseRefOid": "62576b2167621a531145d5ec6122b8ec16e845ba",
+      "headRefName": "work/173-distinct-mcp-grants",
+      "headRefOid": "cce0b331dcb189c9659b7b45fd95e6799aa2d294",
+      "isDraft": true,
+      "lastCommitRollup": {
+        "contexts": {
+          "totalCount": 10
+        },
+        "state": "FAILURE"
+      },
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Effect/pull/64": {
+      "baseRefName": "main",
+      "baseRefOid": "6fabf2b03e17d9724f80a24f0d6a4f66fa707483",
+      "headRefName": "codex/gwec-63-mcp-lifecycle-identities",
+      "headRefOid": "1bedc5314ce20195b249dc2f6661c9fcdcec231c",
+      "isDraft": true,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Effect/pull/67": {
+      "baseRefName": "codex/gwec-63-mcp-lifecycle-identities",
+      "baseRefOid": "1bedc5314ce20195b249dc2f6661c9fcdcec231c",
+      "headRefName": "feat/66-fixture-document",
+      "headRefOid": "40372c7c98b70cdf9d829997b59eb545b10f8a5c",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/Kline/pull/441": {
+      "baseRefName": "main",
+      "baseRefOid": "5f2237c554d6471af95dcbe24d0077c49078c1bc",
+      "headRefName": "feat/440-gwec-action-channel",
+      "headRefOid": "cc1bd06ed3a423e2b2f610aba43ab448de98a952",
+      "isDraft": false,
+      "lastCommitRollup": {
+        "contexts": {
+          "totalCount": 7
+        },
+        "state": "FAILURE"
+      },
+      "mergeCommit": {
+        "oid": "6459cb774d801b6daea6cdced668370b5f06669f"
+      },
+      "reviewDecision": null,
+      "state": "MERGED"
+    },
+    "https://github.com/advatar/Kline/pull/458": {
+      "baseRefName": "main",
+      "baseRefOid": "dceb51c85d43efa742b16a94c336e712aeff5dfd",
+      "headRefName": "feat/450-outcome",
+      "headRefOid": "289a60cc2f10a3721087f120f3953bcd3d6651a2",
+      "isDraft": false,
+      "lastCommitRollup": {
+        "contexts": {
+          "totalCount": 7
+        },
+        "state": "SUCCESS"
+      },
+      "mergeCommit": {
+        "oid": "2d2788d96c3948a037b119a03c99292cbfeb343b"
+      },
+      "reviewDecision": null,
+      "state": "MERGED"
+    },
+    "https://github.com/advatar/Kline/pull/462": {
+      "baseRefName": "main",
+      "baseRefOid": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+      "headRefName": "feat/461-retry",
+      "headRefOid": "c8faceb6a0d812fd0286d9c8ea8942e235803292",
+      "isDraft": false,
+      "lastCommitRollup": {
+        "contexts": {
+          "totalCount": 7
+        },
+        "state": "SUCCESS"
+      },
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/KlineBench/pull/90": {
+      "baseRefName": "main",
+      "baseRefOid": "274d47f6d162887d465744e26c3aad1361f67da5",
+      "headRefName": "codex/gwec-77-observed-web-qualification",
+      "headRefOid": "23763d8227517c3c37c50ce9053948104a420b53",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": {
+        "oid": "1ff24c0cf648ac4d4bb1c40dcd058369296a6426"
+      },
+      "reviewDecision": null,
+      "state": "MERGED"
+    },
+    "https://github.com/advatar/KlineBench/pull/93": {
+      "baseRefName": "codex/gwec-77-observed-web-qualification",
+      "baseRefOid": "31f5b64ebd9c85873adddc38e567e28d9ec7165f",
+      "headRefName": "review/gwec-77-replay-baseline-20261214",
+      "headRefOid": "9c8c21641880f847d50bb4837928536b22e97aa0",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": {
+        "oid": "23763d8227517c3c37c50ce9053948104a420b53"
+      },
+      "reviewDecision": null,
+      "state": "MERGED"
+    },
+    "https://github.com/advatar/OpenMind/pull/463": {
+      "baseRefName": "main",
+      "baseRefOid": "b7bed4690bd4c70729c02758acfcde5290ab507d",
+      "headRefName": "codex/gwec-462-disclosure-freshness",
+      "headRefOid": "6d9914bd1497a827f40ac677b9ab93f86be0cbb3",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": {
+        "oid": "2cdd3757a91d99f079928833b6462a4cd3c7d9df"
+      },
+      "reviewDecision": null,
+      "state": "MERGED"
+    },
+    "https://github.com/advatar/OpenMind/pull/481": {
+      "baseRefName": "main",
+      "baseRefOid": "f44a279e6b44526a59d18626b1fe6b974e3c10ff",
+      "headRefName": "feat/480-poppy-scope-withdrawal",
+      "headRefOid": "d239ecdfc8f1ceffdb1c5564ad8fccf9a8dc242c",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": null,
+      "reviewDecision": null,
+      "state": "OPEN"
+    },
+    "https://github.com/advatar/ZeroK/pull/96": {
+      "baseRefName": "main",
+      "baseRefOid": "7bfaa1b5d61c5b85d8a60b8023b23a97637ab00a",
+      "headRefName": "codex/gwec-93-sandboxed-chromium",
+      "headRefOid": "c63c0276d8f003bc0e775c2eb585370534a57bec",
+      "isDraft": false,
+      "lastCommitRollup": null,
+      "mergeCommit": {
+        "oid": "ff44102fb45c038a712bf9208b080c4e3d1adcd6"
+      },
+      "reviewDecision": null,
+      "state": "MERGED"
+    }
+  },
+  "queried_at": "2026-12-21T03:49:14.573784+00:00"
+}

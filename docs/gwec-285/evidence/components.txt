@@ -1,0 +1,45 @@
+home exit 0
+Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Executed 8 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds
+Executed 14 tests, with 0 failures (0 unexpected) in 0.020 (0.021) seconds
+✔ Test run with 72 tests in 12 suites passed after 0.081 seconds.
+
+brian-swift exit 0
+Executed 37 tests, with 0 failures (0 unexpected) in 0.044 (0.048) seconds
+Executed 3 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Executed 40 tests, with 0 failures (0 unexpected) in 0.049 (0.053) seconds
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+
+brian-py exit 0
+Ran 21 tests in 12.180s
+OK
+
+openmind exit 0
+Ran 61 tests in 3.054s
+OK
+
+channel-local exit 0
+test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.70s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+bench-all exit 0
+159 passed in 1.73s
+
+zk-refusal exit 0
+# pass 1
+# fail 0
+# skipped 0
+
+effect exit 0
+Ran 79 tests in 0.496s
+OK
+Executed 19 tests, with 0 failures (0 unexpected) in 1.619 (1.621) seconds
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+PASS: Python, Swift and Rust match the pinned Browser MCP oracle (216 results)
+PASS: Python, Swift and Rust are byte-identical over 528 core and 60 agent-lifecycle vector results
+
+http exit 69
