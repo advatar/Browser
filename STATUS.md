@@ -24,6 +24,14 @@ Production identity publication, persistent identity storage, live providers, cl
 - [x] #254 and #281 Vitest, UI and coverage 5.0.5 passed all four frozen install, build, unit, UI startup and coverage checks. Six Chromium checks passed on the npm workspace.
 - [x] #252 and #283 GUI Vite 8.4.1 and 8.4.4 passed the same four install checks and six Chromium cases with #280 workspace semver 7.8.6. The GUI now uses 8.4.4. Root npm retains Vite 6.4.6 for other consumers.
 
+## Embedded wallet test isolation (#251)
+
+- [x] Mocked wallet tests use per-fixture seeds. The disposable-account Keychain integration test and all 348 macOS unit tests passed with #218 integrated, including the view-model case that explicitly enables its local overlay fixture.
+
+## Pinned principal vector (#176)
+
+- [x] Bound principal-v1 to the source and envelope SHA-256 digests at ActiveChain 2befc06b. The real 288-byte vector passed and unpinned or substituted envelopes were refused. All 12 sandbox tests passed.
+
 ## Governed web-link handoffs (#270)
 
 Tracking: [Browser #270](https://github.com/advatar/Browser/issues/270).
@@ -32,19 +40,11 @@ Tracking: [Browser #270](https://github.com/advatar/Browser/issues/270).
 - [x] Share strict HTTP(S) URL admission across native link routing and WebKit navigation; refuse custom handlers, unsupported responses, download conversion and new windows without an app-owned OS-opening fallback.
 - [x] Preserve the separately constructed HTTPS Google OAuth handoff; it is outside this browser-confinement claim.
 - [x] Add a runner compiling the exact production Foundation policy, plus five authored native component integration tests, using inert URLs only.
-- [x] Record scope, commands and host limits in [the qualification note](docs/qualification/270-governed-web-link-handoffs.md). Python runner syntax and diff hygiene pass. The local Swift run is blocked (exit 69: no Swift compiler); no native build/test pass is claimed.
+- [x] Record scope, commands and host limits in [the qualification note](docs/qualification/270-governed-web-link-handoffs.md). Python runner syntax and diff hygiene pass. The initial local Swift run was blocked (exit 69, no Swift compiler). The signed macOS follow-up is recorded below.
 - [x] Compile and execute the production Swift policy on hosted macOS: [132 assertions passed](https://github.com/advatar/Browser/actions/runs/48265437469/job/148169534431) with Apple Swift 6.3.3. This observes the Foundation policy and navigation callback only, with no native handlers exercised.
 - [x] Execute/review the macOS app build and five native component tests on a prepared host with the required sibling packages. A clean hosted checkout lacks these dependencies, including a private package inaccessible to the default repository CI token.
 - [ ] Qualify installed macOS/iOS handoffs, including HTTP(S) Universal Links and the external OAuth exception. Broader cross-application enforcement remains [Causal #157](https://github.com/advatar/Causal/issues/157).
 - [x] Reconcile navigation delegates with #292 and verify the merged source on signed arm64 macOS.
-
-## Embedded wallet test isolation (#251)
-
-- [x] Mocked wallet tests use per-fixture seeds. The disposable-account Keychain integration test and all 348 macOS unit tests passed with #218 integrated, including the view-model case that explicitly enables its local overlay fixture.
-
-## Pinned principal vector (#176)
-
-- [x] Bound principal-v1 to the source and envelope SHA-256 digests at ActiveChain 2befc06b. The real 288-byte vector passed and unpinned or substituted envelopes were refused. All 12 sandbox tests passed.
 
 ## GUI test runner upgrades (#245)
 
