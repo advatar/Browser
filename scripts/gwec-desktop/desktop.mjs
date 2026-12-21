@@ -42,6 +42,11 @@ export function session({ read, compareAndSet, clock }) {
     let proposal
     try { proposal = JSON.parse(json) } catch { return 'denied' }
     if (!exact(proposal, grant.proposal)) return 'denied'
+    // JSON.parse collapses duplicate names. A valid proposal is a flat scalar
+    // object; count structural colons outside complete JSON string tokens.
+    // Extra members (including escaped aliases) must never reach the driver.
+    const tokens = json.match(/"(?:\\.|[^"\\])*"|:/gs) ?? []
+    if (tokens.filter(token => token === ':').length !== Object.keys(grant.proposal).length) return 'denied'
     let consumed = false
     let open = true
     function consume() {
