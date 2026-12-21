@@ -1,7 +1,7 @@
 ## Governed Computer Execution — #287 / #222
 
 - [ ] Qualify bounded desktop proposals, AppKit readback and consent controls on synthetic fixtures.
-- [ ] #298 — Refuse duplicate/ambiguous flat proposal JSON before the synthetic fixture driver; rerun Node controls. Installed qualification remains separate.
+- [x] #298 — Refuse duplicate/ambiguous flat proposal JSON before the synthetic fixture driver. 8/8 direct Node tests, 83 existing checks and four benchmark controls pass. Independent review and installed qualification remain separate.
 - [ ] Validate installed DeepSeek, Kline authority and BrIAn integration independently before any production route.
 
 ## Poppy signed-out fixture — #216
