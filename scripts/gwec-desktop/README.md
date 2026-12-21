@@ -6,6 +6,7 @@ Run from this directory with Node 22 or newer.
 
 ```sh
 node test.mjs
+node --test test-ambiguous-proposal.mjs
 node bench-test.mjs
 # On a logged-in Mac with developer tools
 sh mac.sh --show
@@ -32,3 +33,7 @@ Use a locally resident model for the first command. Record provider, resolved mo
 ## Before any integration
 
 The host and synchronous driver are trusted test doubles. Single-use IDs and uncertainty exist only in memory. The driver must check state and consume authority in one synchronous commit. No atomicity guarantee for arbitrary apps. The read callback checks the postcondition separately from the command reply, using the same synthetic store. Unknown outcomes block further approvals in that session. No automated retry. Require durable Kline consumption, independent target readback, reconciliation across restart, revocable observation, authenticated actor and device binding, and reviewed Actum receipts before native effects. BrIAn must invalidate outstanding approvals on pause or dismissal and re-evaluate context at dispatch. No real personal or clinical data.
+
+## Independent portable review — #298 (2026-12-21)
+
+At parent 5cb26e653939b9e90a9c602a09d3d72fa6428dfa, exact source blob 6f13ece07e626749a6ac1051ce8e77250ba56f9b, all five duplicate-member controls incorrectly reached the in-memory fixture commit and wrote once; three unambiguous positive controls passed. Corrected source blob 9da09b0250dcab8440da5e6469aebfdee6fdab1c and new test blob dc4f1ea44624a031f6c107399b8d20935a8126ef: 8/8 passed, zero skipped; unchanged test.mjs (fa4adbf53ca255aa75f2e08f15678b2ab26f5f01) 83 checks passed, unchanged bench-test.mjs (6ffc74c0ed3f07578e19d63b48ee5df88b8745c0) four control groups passed using benchmark.mjs b22e86484ecfbdcf91a37a5a01bc12d41b68fea9. Node v22.16.0, Linux x86_64, actual separate ESM modules; node --check desktop.mjs passed. The parser first checks JSON syntax and exact scalar values, then counts structural member separators outside complete string tokens, so duplicates hidden by JSON.parse cannot reach the driver. The check is specific to this flat scalar fixture contract, not a general strict JSON parser. Reproduce on the parent by copying only the new test file into a disposable export and running node --test; expect 3 pass/5 fail, then repeat on the corrected branch. No external inference, DSH tool invocation, OS effect or installed qualification. This is a synthetic fixture boundary defect, not a demonstrated vulnerability in installed Action/Kline. Full repository and native builds unrun.
