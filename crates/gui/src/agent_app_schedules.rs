@@ -158,7 +158,11 @@ impl AgentAppScheduleRegistry {
         schedules
     }
 
-    pub fn upsert(&self, draft: AgentAppScheduleDraft, now_ms: u64) -> Result<AgentAppScheduleSummary> {
+    pub fn upsert(
+        &self,
+        draft: AgentAppScheduleDraft,
+        now_ms: u64,
+    ) -> Result<AgentAppScheduleSummary> {
         if draft.app_id.trim().is_empty() {
             return Err(anyhow::anyhow!("app_id must not be empty"));
         }
@@ -171,7 +175,8 @@ impl AgentAppScheduleRegistry {
             .write()
             .expect("agent app schedules poisoned");
 
-        let summary = if let Some(id) = draft.id.as_deref().filter(|value| !value.trim().is_empty()) {
+        let summary = if let Some(id) = draft.id.as_deref().filter(|value| !value.trim().is_empty())
+        {
             let schedule = schedules
                 .iter_mut()
                 .find(|schedule| schedule.id == id)
@@ -241,7 +246,8 @@ impl AgentAppScheduleRegistry {
                 continue;
             }
             schedule.last_run_at_ms = Some(now_ms);
-            schedule.next_run_at_ms = Some(compute_next_run_at_ms(schedule.interval_minutes, now_ms));
+            schedule.next_run_at_ms =
+                Some(compute_next_run_at_ms(schedule.interval_minutes, now_ms));
             schedule.last_run_status = Some("running".to_string());
             due.push(schedule.clone());
         }
@@ -278,8 +284,9 @@ impl AgentAppScheduleRegistry {
 
     fn write_manifest(path: &Path, schedules: &[AgentAppScheduleDefinition]) -> Result<()> {
         if let Some(parent) = path.parent() {
-            fs::create_dir_all(parent)
-                .with_context(|| format!("creating agent app schedules dir {}", parent.display()))?;
+            fs::create_dir_all(parent).with_context(|| {
+                format!("creating agent app schedules dir {}", parent.display())
+            })?;
         }
         let manifest = serde_json::json!({ "schedules": schedules });
         let raw = serde_json::to_string_pretty(&manifest)?;
@@ -355,7 +362,9 @@ mod tests {
             )
             .expect("schedule saved");
 
-        let due = registry.claim_due(summary.next_run_at_ms.unwrap()).expect("claimed");
+        let due = registry
+            .claim_due(summary.next_run_at_ms.unwrap())
+            .expect("claimed");
         assert_eq!(due.len(), 1);
         assert_eq!(due[0].id, summary.id);
 

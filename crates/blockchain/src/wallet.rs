@@ -1,10 +1,5 @@
 use anyhow::{Result, anyhow};
-use sp_core::{
-    ByteArray,
-    Pair as PairT,
-    crypto::Ss58Codec,
-    ecdsa, ed25519, sr25519,
-};
+use sp_core::{ByteArray, Pair as PairT, crypto::Ss58Codec, ecdsa, ed25519, sr25519};
 use std::{fmt, str::FromStr};
 use thiserror::Error;
 
