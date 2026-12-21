@@ -2174,3 +2174,7 @@ Final evidence:
 
 - [x] Record all three actual navigation outcomes, verify the evidence inventory and refresh the release matrix without changing earlier evidence.
 - [x] Reconcile final Linux replay, native attribution, connector scope and document identity evidence with the initial snapshot.
+
+## Retained three-engine observations (#285)
+
+- [x] Verify each measured refusal, transport and engine version, the native artifact pin and exact named test completions after a manifest refresh. Keep the original run immutable.
