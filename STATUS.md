@@ -2140,6 +2140,15 @@ Validation notes:
 - Xcode 26.6 arm64 iOS Simulator and macOS application builds passed with `CODE_SIGNING_ALLOWED=NO`.
 - `git diff --check` passed.
 
+## GWEC #285 / #222
+
+- [x] Record all three actual navigation outcomes, verify the evidence inventory and refresh the release matrix without changing earlier evidence.
+- [x] Reconcile final Linux replay, native attribution, connector scope and document identity evidence with the initial snapshot.
+
+## Retained three-engine observations (#285)
+
+- [x] Verify each measured refusal, transport and engine version, the native artifact pin and exact named test completions after a manifest refresh. Keep the original run immutable.
+
 ## All-branch Mainline Consolidation (#190)
 
 Resume checkpoint (2026-07-27):
@@ -2169,12 +2178,3 @@ Final evidence:
 - [x] #278 review (PR #279): per-case Linux assertion summaries re-derived from exported evidence, with the checker; the collector-loss 144 ms figure reproduced from retained timing. ZeroK sandbox-required probe rerun with command, image identity, exit status and redacted stderr under SHA256SUMS. Both original failures stay recorded, and the ZeroK positive gate stays blocked.
 - [x] #278 follow-up review (r4901026204): the Linux checker fails explicitly on any absent mandatory file (action-probes.json for released cases), and the required files are documented. A synthetic self-test covers 6 cases; it fails against the previous checker. Published output regenerated: the passes are unchanged at 12/12, and the two failures are now 10/12 with action-probes.json missing.
 - [x] #278 evidence-integrity recheck (comment 7668383810): every required file must also be listed in, and match, the manifest; a retained failure.json vetoes success; the exact assertion set is required; timing is reported only when manifest-bound. Four new self-test controls (10 total) fail against d83daf23. Regenerated: passes unchanged at 12/12; both failures now 9/12.
-
-## GWEC #285 / #222
-
-- [x] Record all three actual navigation outcomes, verify the evidence inventory and refresh the release matrix without changing earlier evidence.
-- [x] Reconcile final Linux replay, native attribution, connector scope and document identity evidence with the initial snapshot.
-
-## Retained three-engine observations (#285)
-
-- [x] Verify each measured refusal, transport and engine version, the native artifact pin and exact named test completions after a manifest refresh. Keep the original run immutable.
