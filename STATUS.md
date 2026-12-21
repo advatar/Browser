@@ -13,6 +13,10 @@ Production identity publication, persistent identity storage, live providers, cl
 - [x] #215 macOS arm64 build-for-testing and all five native discovery tests passed on Swift tree 99bb56d9 with the #203 package revisions.
 - [x] Add offline signed-out offer lookup and governed local OpenMind ranking (#216).
 
+## Rust formatting gate (#294)
+
+- [x] Restore formatting for the five files reported by cargo fmt, verify idempotence and check affected crates.
+
 ## Private-overlay test configuration (#247)
 
 - [x] All four routing tests passed with explicit local adapter fixtures. The disabled-default recorder also passed. Xcode reported five passes and zero skips on macOS.

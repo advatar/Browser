@@ -488,12 +488,7 @@ fn sync_active_tab_metadata(app_handle: &AppHandle<Wry>, payload: &Value) -> Res
         if !url.is_empty() {
             state
                 .browser_engine
-                .enrich_history_entry(
-                    &url,
-                    Some(payload_title(payload)),
-                    summary,
-                    keywords,
-                )
+                .enrich_history_entry(&url, Some(payload_title(payload)), summary, keywords)
                 .map_err(|err| err.to_string())?;
             emit_history_updated(app_handle, &state)?;
         }

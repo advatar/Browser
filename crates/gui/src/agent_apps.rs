@@ -146,9 +146,18 @@ mod tests {
 
         assert_eq!(summary.name, "Travel Booker");
         assert_eq!(summary.communication_surface.as_deref(), Some("a2ui-v0.9"));
-        assert!(summary.categories.iter().any(|category| category == "travel"));
-        assert!(summary.required_tools.iter().any(|tool| tool == "browser.page_snapshot"));
-        assert!(summary.required_tools.iter().any(|tool| tool == "browser.dom_query"));
+        assert!(summary
+            .categories
+            .iter()
+            .any(|category| category == "travel"));
+        assert!(summary
+            .required_tools
+            .iter()
+            .any(|tool| tool == "browser.page_snapshot"));
+        assert!(summary
+            .required_tools
+            .iter()
+            .any(|tool| tool == "browser.dom_query"));
         assert!(summary
             .approval_gates
             .iter()
@@ -160,7 +169,10 @@ mod tests {
         assert!(blockchain_access.simulate_transactions);
         assert!(blockchain_access.request_signing);
         assert!(blockchain_access.request_broadcast);
-        assert_eq!(blockchain_access.account_scope.as_deref(), Some("selectedAccount"));
+        assert_eq!(
+            blockchain_access.account_scope.as_deref(),
+            Some("selectedAccount")
+        );
         assert!(blockchain_access
             .host_tools
             .iter()
@@ -171,11 +183,36 @@ mod tests {
     fn default_manifest_includes_remaining_a2ui_demo_apps() {
         let registry = AgentAppRegistry::from_path(default_manifest_path()).expect("registry");
         let expected_apps = [
-            ("travel-disruption-rebooker", "Travel Disruption Rebooker", "recovery", "rebook"),
-            ("conference-trip-agent", "Conference Trip Agent", "events", "registration"),
-            ("form-filling-concierge", "Form-Filling Concierge", "forms", "submit"),
-            ("shopping-returns-agent", "Shopping and Returns Agent", "returns", "purchase"),
-            ("apartment-stay-finder", "Apartment and Stay Finder", "housing", "application"),
+            (
+                "travel-disruption-rebooker",
+                "Travel Disruption Rebooker",
+                "recovery",
+                "rebook",
+            ),
+            (
+                "conference-trip-agent",
+                "Conference Trip Agent",
+                "events",
+                "registration",
+            ),
+            (
+                "form-filling-concierge",
+                "Form-Filling Concierge",
+                "forms",
+                "submit",
+            ),
+            (
+                "shopping-returns-agent",
+                "Shopping and Returns Agent",
+                "returns",
+                "purchase",
+            ),
+            (
+                "apartment-stay-finder",
+                "Apartment and Stay Finder",
+                "housing",
+                "application",
+            ),
         ];
 
         for (id, name, category, approval_fragment) in expected_apps {
@@ -184,8 +221,14 @@ mod tests {
             assert_eq!(summary.name, name);
             assert_eq!(summary.communication_surface.as_deref(), Some("a2ui-v0.9"));
             assert!(summary.categories.iter().any(|item| item == category));
-            assert!(summary.required_tools.iter().any(|tool| tool == "browser.page_snapshot"));
-            assert!(summary.required_tools.iter().any(|tool| tool == "browser.dom_query"));
+            assert!(summary
+                .required_tools
+                .iter()
+                .any(|tool| tool == "browser.page_snapshot"));
+            assert!(summary
+                .required_tools
+                .iter()
+                .any(|tool| tool == "browser.dom_query"));
             assert!(summary
                 .approval_gates
                 .iter()
@@ -218,10 +261,22 @@ mod tests {
 
         assert_eq!(summary.name, "Imageboard Agent");
         assert_eq!(summary.communication_surface.as_deref(), Some("a2ui-v0.9"));
-        assert!(summary.categories.iter().any(|category| category == "imageboard"));
-        assert!(summary.categories.iter().any(|category| category == "media"));
-        assert!(summary.required_tools.iter().any(|tool| tool == "a2ui.image_input"));
-        assert!(summary.required_tools.iter().any(|tool| tool == "a2ui.thread_composer"));
+        assert!(summary
+            .categories
+            .iter()
+            .any(|category| category == "imageboard"));
+        assert!(summary
+            .categories
+            .iter()
+            .any(|category| category == "media"));
+        assert!(summary
+            .required_tools
+            .iter()
+            .any(|tool| tool == "a2ui.image_input"));
+        assert!(summary
+            .required_tools
+            .iter()
+            .any(|tool| tool == "a2ui.thread_composer"));
         assert!(summary
             .approval_gates
             .iter()
@@ -239,7 +294,9 @@ mod tests {
         assert!(blockchain_access.request_signing);
         assert!(blockchain_access.request_broadcast);
 
-        let task = app.render_task(Some("Draft a thread for sunset photos with one image slot."));
+        let task = app.render_task(Some(
+            "Draft a thread for sunset photos with one image slot.",
+        ));
         assert!(task.contains("sunset photos"));
         assert!(task.contains("A2UI v0.9"));
         assert!(task.contains("boards"));
