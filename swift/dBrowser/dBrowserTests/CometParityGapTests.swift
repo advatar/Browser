@@ -152,6 +152,47 @@ private struct UnboundedConnectorPersistenceEnvelope: Encodable {
 @Suite("Comet parity gap closure")
 @MainActor
 struct CometParityGapTests {
+    @Test func nativeWebLinksUseTheExistingTabAndPreserveSemanticURLParts() throws {
+        let model = makeViewModel()
+        model.hyperactiveWeb = nil // No network discovery in this model-only check.
+        let initialTab = try #require(model.activeTab)
+        let destination = "https://source.example/article?item=2#section"
+
+        #expect(model.openWebSourceLink(destination))
+        let tab = try #require(model.activeTab)
+        #expect(tab.id == initialTab.id)
+        #expect(tab.urlString == destination)
+        #expect(tab.loadableURL == URL(string: destination))
+        #expect(tab.modelLoadRevision == initialTab.modelLoadRevision + 1)
+    }
+
+    @Test func nativeWebLinksRefuseBeforeSearchRuntimeOrNavigationStateChanges() throws {
+        let model = makeViewModel()
+        model.hyperactiveWeb = nil
+        let initialTab = try #require(model.activeTab)
+        let initialAddress = model.addressText
+        let initialHistory = model.history
+        for destination in ["fixture-handler://owned.invalid/inert", "untrusted search words", "https:opaque"] {
+            #expect(!model.openWebSourceLink(destination))
+            #expect(model.activeTab?.urlString == initialTab.urlString)
+            #expect(model.activeTab?.modelLoadRevision == initialTab.modelLoadRevision)
+            #expect(model.addressText == initialAddress)
+            #expect(model.history == initialHistory)
+            #expect(model.searchSessionsByTabID.isEmpty)
+            #expect(model.automationRequest == nil)
+        }
+    }
+
+    @Test func refusedManualWebAddressSettlesWithoutStartingALoad() throws {
+        let model = makeViewModel()
+        model.hyperactiveWeb = nil
+        model.navigate("https://user@source.example/")
+        let tab = try #require(model.activeTab)
+        #expect(!tab.isLoading)
+        #expect(tab.mobileNotice != nil)
+        #expect(tab.loadableURL == nil)
+    }
+
     @Test func legacyConversationPayloadMigratesToPersistentArchive() throws {
         let legacyConversation = LLMConversation(
             id: UUID(),
