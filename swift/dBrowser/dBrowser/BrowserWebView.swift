@@ -59,8 +59,8 @@ struct BrowserWebView: BrowserViewRepresentable {
         configuration.defaultWebpagePreferences.allowsContentJavaScript = true
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
-        webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
+        webView.navigationDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
 #if os(macOS)
         webView.setValue(false, forKey: "drawsBackground")
@@ -369,6 +369,20 @@ struct BrowserWebView: BrowserViewRepresentable {
             }
         }
 
+        private func publish(webView: WKWebView, isLoading: Bool) {
+            let update = BrowserNavigationUpdate(
+                tabID: parent.tab.id,
+                urlString: webView.url?.absoluteString,
+                title: webView.title,
+                isLoading: isLoading,
+                canGoBack: webView.canGoBack,
+                canGoForward: webView.canGoForward
+            )
+            DispatchQueue.main.async {
+                self.parent.onNavigationUpdate(update)
+            }
+        }
+
         func webView(
             _ webView: WKWebView,
             decidePolicyFor navigationResponse: WKNavigationResponse,
@@ -401,20 +415,6 @@ struct BrowserWebView: BrowserViewRepresentable {
 
         func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
             download.cancel { _ in }
-        }
-
-        private func publish(webView: WKWebView, isLoading: Bool) {
-            let update = BrowserNavigationUpdate(
-                tabID: parent.tab.id,
-                urlString: webView.url?.absoluteString,
-                title: webView.title,
-                isLoading: isLoading,
-                canGoBack: webView.canGoBack,
-                canGoForward: webView.canGoForward
-            )
-            DispatchQueue.main.async {
-                self.parent.onNavigationUpdate(update)
-            }
         }
 
         private func publishAutomation(_ result: BrowserAutomationResult) {

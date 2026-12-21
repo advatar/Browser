@@ -2974,9 +2974,9 @@ private struct MCPServersPanelView: View {
 }
 
 private struct A2UITokenPanelView: View {
-    let onOpenWebLink: (String) -> Void
     @StateObject private var appStore = A2UIAppStore()
     @StateObject private var renderer = A2UITokenRenderer()
+    let onOpenWebLink: (String) -> Void
     @State private var tokenText = A2UIAppStoreListing.travelBooker.tokenStream
     @State private var pendingTokenText: String?
     @State private var isRendering = false
