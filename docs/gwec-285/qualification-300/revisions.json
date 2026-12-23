@@ -1,0 +1,12 @@
+{
+  "KlineBench": "c64b2c346ec068caca14a7f4e23ec02dbd014021",
+  "Kline": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+  "Effect": "40372c7c98b70cdf9d829997b59eb545b10f8a5c",
+  "Action": "3c5be2e209dc64a4dd173fee177909ec13b0e42b",
+  "Decide": "cce0b331dcb189c9659b7b45fd95e6799aa2d294",
+  "Auctor": "9e1b53c40247daeac06a3aa94e1d817b6a913a2a",
+  "Causal": "1d2df8db1203a031071843823728e760649de114",
+  "Align": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+  "Browser": "d70dd69aaf0d57cf4c09511bfc29dd89bda3d2fe",
+  "UniversalInteractionKit": "91f895e3cf680a74b611a943f19098cf6c6dc861"
+}

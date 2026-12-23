@@ -1,0 +1,25 @@
+3c5be2e209dc64a4dd173fee177909ec13b0e42b Record clean offline Ubuntu x86 qualification and final release replay (#164) [skip ci]
+4ec9310afb9165effc084c916631b8272c18e12e Retain Ubuntu refusal, boundary experiments and macOS results (#164) [skip ci]
+2bcbed92f54001f39c86b5a14beb71c0a219cac9 Keep Action dev binaries within the installed host integrity limit (#164) [skip ci]
+88dab15a5391b8d9f58e54e3761d8bdd1b866728 Apply rustfmt and simplify journal claim guards for strict Clippy
+f0c95494a77d7fce2c460f57bed585a8692f5fa8 Retain MCP checkpoints and claim each target event atomically in the execution journal (#159)
+f64836ed2e1319c1a3e5af3064281f7b9f20f149 Retain redacted evidence for the five governed MCP lifecycle commands (#159) [skip ci]
+ac0ae9c87082508f40e9aa393fc11e8dc90de3c3 Keep the issued session secret outside the control installation (#159) [skip ci]
+a6080dabd8f7c2543f1ff6c5a2654ef08327f007 Run the four MCP lifecycle steps as governed cases on the open session (#159) [skip ci]
+2b6ad93fcfde08093c1716e5a2cf6f88fb8546c2 Refresh Phase C evidence with the lost-reply case and a retained load failure (#159) [skip ci]
+3635d980fbdfabe38903c0ad1a647b2ba4fef3eb Assert the lost-reply release as an UNKNOWN delivery without a reply (#159) [skip ci]
+b032f111a981ab649221d125292d6f5985517e76 Add the MCP lost-reply case reconciled by the independent observer (#159) [skip ci]
+247e5d366fd47fdefc6b70df1ca13ecc4549d388 Retain redacted evidence for independent Causal reconciliation of MCP initialize (#159) [skip ci]
+e0d7a29c02c2a7c25a8208798e18ca1069fdcf97 Reconcile remote attempts against signed independent outcome observations (#159) [skip ci]
+fd027ecc1cedd25143999ccbff45f427e91e4bdc Retain redacted evidence for the composed MCP initialize release (#159) [skip ci]
+7011bcfc2f8b4e27ca40caf64c1c3b4f555b9683 Release one MCP initialize through the live feed host with Decide v2 (#159) [skip ci]
+55d0bdeacbecbe9b7380afdaf574d68b87b42f1b Refuse MCP replies whose read returns after the absolute deadline (#159) [skip ci]
+09c130030cfa02f6db907039461de5bb128fae04 Fence live-context STOP through TLS and bound MCP replies by an absolute deadline (#159)
+971309bad110f395289fa9d28c20162751126201 Record component evidence and installed blockers for #159 [skip ci]
+8ee8c887450d8488cf8f9c82310797440de50beb Bind each fixture MCP command to one signed GEM release and hybrid TLS request (#159) [skip ci]
+bea7ca14b2334327d326a17449d02910d302f2d2 Compose unchanged #153 journal with #157 base for review only [skip ci]
+a9238a6c4928b419fd6b891041d4ec84298ee67a Track protected MCP provider #159 [skip ci]
+7750f128b9afb4da1291b513963f5852b7337fca Merge pull request #157 from advatar/feat/871-accept-decide-decision
+226274fef2b5cb83558df41b7019cca90e3c20ea Accept Decide authorize-effect v2 typed decision; release only a signed ALLOW (#156)
+876fa131b940a66e67bfda4691aa4a3bc3adde94 Retain durable uncertainty for protected Poppy HTTP attempts [skip ci]
+c23f111fddf0db4d974c42d30bf2f5d125336493 Add protected Poppy HTTP provider under native GEM release (#148)

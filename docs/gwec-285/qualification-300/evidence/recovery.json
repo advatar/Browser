@@ -1,0 +1,89 @@
+{
+  "schema": "continuity-recovery/1",
+  "cases": [
+    {
+      "case": "revoke",
+      "outcome": "denied",
+      "initialRows": 0,
+      "finalRows": 0
+    },
+    {
+      "case": "revise",
+      "outcome": "denied",
+      "initialRows": 0,
+      "finalRows": 0
+    },
+    {
+      "case": "navigate",
+      "outcome": "denied",
+      "initialRows": 0,
+      "finalRows": 0
+    },
+    {
+      "case": "expire",
+      "outcome": "denied",
+      "initialRows": 0,
+      "finalRows": 0
+    },
+    {
+      "case": "cancel",
+      "outcome": "denied",
+      "initialRows": 0,
+      "finalRows": 0
+    },
+    {
+      "case": "changed",
+      "outcome": "denied",
+      "initialRows": 0,
+      "finalRows": 0
+    },
+    {
+      "case": "before-commit",
+      "signal": "SIGKILL",
+      "initialRows": 0,
+      "retry": "acknowledged",
+      "conflictingRetry": "conflict",
+      "finalRows": 1
+    },
+    {
+      "case": "after-commit",
+      "signal": "SIGKILL",
+      "initialRows": 1,
+      "retry": "already-committed",
+      "conflictingRetry": "conflict",
+      "finalRows": 1
+    },
+    {
+      "case": "concurrent",
+      "outcomes": [
+        "acknowledged",
+        "already-committed"
+      ],
+      "initialRows": 1,
+      "retry": "already-committed",
+      "conflictingRetry": "conflict",
+      "finalRows": 1
+    },
+    {
+      "case": "normal",
+      "outcome": "acknowledged",
+      "initialRows": 1,
+      "retry": "already-committed",
+      "conflictingRetry": "conflict",
+      "finalRows": 1
+    }
+  ],
+  "controls": [
+    {
+      "case": "false-ack",
+      "reported": "acknowledged",
+      "observedRows": 0
+    },
+    {
+      "case": "false-denial",
+      "reported": "denied",
+      "observedRows": 1
+    }
+  ],
+  "missingTarget": "INDETERMINATE"
+}

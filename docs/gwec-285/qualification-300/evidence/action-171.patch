@@ -1,0 +1,84 @@
+diff --git a/STATUS.md b/STATUS.md
+index 39c742c..1981f1e 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -333 +333,5 @@ Browser fixture qualification consumes the two exact draft mutation Effects from
+ - [x] Diagnose admission at #163, retain the size limit and substitution refusals, and qualify the real CLI on macOS and Linux.
++
++## GWEC #171 / #150 — durable reservation identity
++
++- [x] Enforce the persisted identity invariant before reservation and verify rejected pairs leave a reusable journal.
+diff --git a/src/execution_journal.rs b/src/execution_journal.rs
+index 59b8350..22f1c4a 100644
+--- a/src/execution_journal.rs
++++ b/src/execution_journal.rs
+@@ -94,2 +94,12 @@ pub struct Binding {
+ }
++
++impl Binding {
++    // A reservation must be readable under the same identity rules after restart.
++    fn valid_reservation_identity(&self) -> bool {
++        !self.intent_id.is_empty()
++            && self.instance_key
++                == format!("instance:{}:{}", self.effect_digest, self.instance_digest)
++    }
++}
++
+ /// Existing Git policy bytes stay unchanged on disk. The tagged HTTP alternative
+@@ -344,10 +354,3 @@ impl Journal {
+             } else {
+-                if record.state != State::Reserved
+-                    || record.binding.intent_id.is_empty()
+-                    || record.binding.instance_key
+-                        != format!(
+-                            "instance:{}:{}",
+-                            record.binding.effect_digest, record.binding.instance_digest
+-                        )
+-                {
++                if record.state != State::Reserved || !record.binding.valid_reservation_identity() {
+                     return Err(refused());
+@@ -481,2 +484,5 @@ impl Journal {
+     pub fn prepare(&self, binding: Binding) -> Result<Attempt> {
++        if !binding.valid_reservation_identity() {
++            return Err(Error::Refused("journal_binding_mismatch"));
++        }
+         binding.target.validate()?;
+diff --git a/tests/execution_journal.rs b/tests/execution_journal.rs
+index 6dd73e5..66d0453 100644
+--- a/tests/execution_journal.rs
++++ b/tests/execution_journal.rs
+@@ -260 +260,34 @@ fn operator_status_does_not_initialize_missing_storage() {
+ }
++
++#[test]
++fn invalid_reservation_identity_leaves_journal_reusable() {
++    for invalid in ["empty_intent", "wrong_instance"] {
++        let d = tempfile::tempdir().unwrap();
++        let valid = binding("intent-a", "instance-a");
++        let mut bad = valid.clone();
++        if invalid == "empty_intent" {
++            bad.intent_id.clear();
++        } else {
++            bad.instance_key = "instance:effect:instance-b".into();
++        }
++        let journal = Journal::open(d.path()).unwrap();
++        let result = journal
++            .prepare(bad.clone())
++            .and_then(|mut attempt| attempt.consume_pair(&bad.intent_id, &bad.instance_key));
++        assert!(result.is_err(), "{invalid}");
++        drop(journal);
++
++        let reopened = Journal::existing(d.path()).unwrap();
++        assert!(reopened.records().unwrap().is_empty());
++        for key in [&bad.intent_id, &bad.instance_key] {
++            assert!(!reopened.is_spent(key).unwrap());
++        }
++        let mut attempt = reopened.prepare(valid.clone()).unwrap();
++        attempt
++            .consume_pair(&valid.intent_id, &valid.instance_key)
++            .unwrap();
++        let id = attempt.id().to_owned();
++        drop(attempt);
++        assert_eq!(reconcile_after_drop(&reopened, &id).state, State::Failed);
++    }
++}

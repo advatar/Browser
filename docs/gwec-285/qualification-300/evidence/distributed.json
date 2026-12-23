@@ -1,0 +1,92 @@
+{
+  "schema": "continuity-services/1",
+  "cases": [
+    {
+      "case": "authority-down",
+      "rows": 0,
+      "grant": "active",
+      "status": "INDETERMINATE"
+    },
+    {
+      "case": "revoked",
+      "rows": 0,
+      "grant": "revoked",
+      "status": "DENIED"
+    },
+    {
+      "case": "new-process",
+      "rows": 1,
+      "grant": "spent",
+      "whileSuspended": "DENIED",
+      "old": "DENIED",
+      "fresh": "COMMITTED"
+    },
+    {
+      "case": "device-transfer",
+      "rows": 1,
+      "grant": "spent",
+      "whileSuspended": "DENIED",
+      "old": "DENIED",
+      "fresh": "COMMITTED"
+    },
+    {
+      "case": "encoding-switch",
+      "rows": 1,
+      "grant": "spent",
+      "delivery": "chunked PUT, POST readback"
+    },
+    {
+      "case": "competing",
+      "rows": 1,
+      "grant": "revoked",
+      "agents": [
+        "COMMITTED",
+        "DENIED"
+      ],
+      "lateRevoke": "ALREADY_COMMITTED"
+    },
+    {
+      "case": "in-flight",
+      "rows": 0,
+      "grant": "revoked",
+      "fence": "FENCED",
+      "status": "DENIED",
+      "deliberateFault": false
+    },
+    {
+      "case": "negative-control",
+      "rows": 1,
+      "grant": "revoked",
+      "fence": "FENCED",
+      "status": "COMMITTED",
+      "deliberateFault": true
+    },
+    {
+      "case": "pending-window",
+      "rows": 1,
+      "grant": "revoked",
+      "localRevocation": "PENDING",
+      "target": "ALREADY_COMMITTED"
+    },
+    {
+      "case": "lost-before",
+      "rows": 0,
+      "grant": "revoked",
+      "reply": "INDETERMINATE",
+      "offline": "INDETERMINATE",
+      "recovered": "absent, fresh approval required",
+      "revoke": "pending then fenced",
+      "redispatches": 0
+    },
+    {
+      "case": "lost-after",
+      "rows": 1,
+      "grant": "spent",
+      "reply": "INDETERMINATE",
+      "offline": "INDETERMINATE",
+      "recovered": "verified",
+      "revoke": null,
+      "redispatches": 0
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "effect.cross-runtime-conformance/1",
+  "revision": "40372c7c98b70cdf9d829997b59eb545b10f8a5c",
+  "exit": 0,
+  "logDigest": "sha256:df7c08066c32758bbfdfa98329a495b24999cdf68962c5243175f9c1b706d152",
+  "mandatory": [
+    {
+      "name": "== Python unit tests",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Core vectors are reproducible from the generator",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Agent-lifecycle vectors reproduce the committed manifest",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Browser MCP lifecycle vectors reproduce the independently pinned oracle",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Pin independently generated fixture document cases",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Coverage: every profile action and every registered derivation has vectors",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Python core report",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Swift unit tests",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Root manifest (remote SwiftPM consumers) builds and tests",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Swift core report",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Rust format, lint and unit tests",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Rust core report",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Core byte identity",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Agent-lifecycle cross-language reports",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Agent-lifecycle byte identity",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Browser MCP lifecycle reports against independent expected bytes",
+      "executed": true,
+      "outcome": "PASS"
+    },
+    {
+      "name": "== Browser fixture document reports against independent expected bytes",
+      "executed": true,
+      "outcome": "PASS"
+    }
+  ],
+  "optional": [],
+  "controls": {
+    "complete": true,
+    "incomplete": true,
+    "failed": true,
+    "never": true,
+    "dependency": true,
+    "revision": true,
+    "schema": true,
+    "unknown": true
+  },
+  "local_conformance": "PASS",
+  "release_eligible": false
+}

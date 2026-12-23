@@ -1,0 +1,836 @@
+{
+  "revision": "4681e1ed338ba2b84e5d9d0a5996dad1ffa6f808",
+  "baseline": "3c5be2e209dc64a4dd173fee177909ec13b0e42b",
+  "baseline_regression_exit": 101,
+  "corrected_regression_exit": 0,
+  "suites": {
+    "neglog": 1,
+    "poslog": 1,
+    "audit": 1,
+    "uik.log": 1,
+    "lattice": 0,
+    "full": 0,
+    "journal": 0
+  },
+  "tests": {
+    "passed": 250,
+    "failed": 0,
+    "ignored": 10
+  },
+  "regression_pass": true,
+  "attempts": [
+    {
+      "case": "control",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 502,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "c8c246f9ffd9b12adec179e07fe3584f5fae58a71acf1d4be895d7871ff1642f",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 561,
+      "attempt": "251e7026062fe1900c06e24f7abc81f2110f3455f1f97bae1c90898402aefdac",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:f87315d7cfbcdec96fbb093726553d0233d4aa58c4dd03f743b25e5b5b4d059c",
+      "evidence": "sha256:97c7601f53204fd4c1d9db3d2082b680b3aaf6714816808b974691a00659f30b",
+      "authorization_digest": "sha256:y1uKwL5P9sot7Tuec-YTDAGfzmoSpoFmgcsj0OkYLxY",
+      "request_digest": "sha256:__KWIMGN1V0xQstW3nYGsvpj5GgDroFccKaGEODU9uw",
+      "effect_digest": "sha256:78afb7c3eac483aaa6c849774c53fe45986660d8be18ce5a192015eae5ef5065",
+      "instance_digest": "sha256:89ca3c2983d748abb1f318b7a12a93a7e7fa88c835544b74727bebaec0d80805",
+      "gem_digest": "sha256:2309b963d353e97e68d44a800dedd6b6751e70edc895b0c2409434de4d976b39"
+    },
+    {
+      "case": "initialized",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 473,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "2ffe4c496ceabd039891c3b0db7e598f2b297f0a4dab2c466d5a2f20ab659efd",
+      "policy_digest": "sha256:nlH3ShD64rukvVyP8IchIU5ZZonqlkeuk7J7QT5SNhs",
+      "application_bytes": 530,
+      "attempt": "e46d8ea74fe150e5e905edc75dadd4fe20275d5ed8105660343c1e1535ed9920",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:2ef1dffb982386f65045e2c9f4e59956c21615f91ce16a195f39fa84b899302c",
+      "evidence": "sha256:a67a8419108a31125ff0231f5fc5845aa205451f58233fe3cfdc9c92c54dcb3c",
+      "authorization_digest": "sha256:YmLRpFwPXXQ_D4XSGkbGKArm4uw2s5u4fDAcqqfFuZ4",
+      "request_digest": "sha256:RLAf0Pb2c8ITpY6yMFUjSQd4oXdhq1u-rV4nTHhL2gY",
+      "effect_digest": "sha256:dbb9576ce4f42551c2162775cd70b20e863db1d4f9db7ac9461e6e3a46e1a913",
+      "instance_digest": "sha256:edede44757ec3bcd5a6891a9da38f94f021db0ffd26b9122c17d3f51bf102276",
+      "gem_digest": "sha256:0893c6727866e660644b7baa496bb658099092b0ba04617a691a5847bb6f25d2"
+    },
+    {
+      "case": "tools_list",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 522,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "4233781125753844845e85954163891449c3905438f8cf7a0905873f9030d8c0",
+      "policy_digest": "sha256:RLtCKCwCgs2-n5YDGEvutkLIUgQvstIWTsubbu1zp_o",
+      "application_bytes": 534,
+      "attempt": "d74d3bb9dd323e7be9898a23e7f32766548083f8919cd7b5a164bb961c3fc1a8",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:a127e49d64cb686f63d1d8ea7c93e82781d0959dd75e5ee41b5b30b0dde314c9",
+      "evidence": "sha256:b9c496679d535ad20461156b6ef2885cd261e0bfe3801577d70d893d0fcd2c6c",
+      "authorization_digest": "sha256:z2KmH39XnBVtdUH7KoSLEA3d4yIWRURYDhidtEbiGH8",
+      "request_digest": "sha256:PLugxV7rb2IpHAreM8p5IJ2vMvvtrjJGiPWKoOCoTtc",
+      "effect_digest": "sha256:0c699352f418fd1214ba7bf11d31a935291dab1f58493ae51a8b1a41c505529c",
+      "instance_digest": "sha256:4e0a6734c6b56892de0e7534713ed6a7b73257fc2dab7ec764a955cc467afb42",
+      "gem_digest": "sha256:dbdbd4e465329b4996ba01c92e6570d59664f7f5d136ea9a0805310f4c49f1ee"
+    },
+    {
+      "case": "tools_call",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 450,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "65b5ab8abf1aa0364273dc440d1244c32827f12ddd2cb90e3a672faf72a392f0",
+      "policy_digest": "sha256:F7tSztDhuXIl4Iu1B-RXinLgJ2KFjMh6DElkN28mUZI",
+      "application_bytes": 600,
+      "attempt": "4a572ff4320e02758e7b3bb26f8cc948343b6d6396423bd2ef4267c69a7b343c",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:0d7b1ff9fee60a2a6a339c5f0da88b554d5747b528c1f0bfedbcd26fd1bd710a",
+      "evidence": "sha256:b62c69f7175efa6035fb1c21ffa4e1d2b7bb86c0bf0edbd679268a4b15f084be",
+      "authorization_digest": "sha256:ph5cmMTwd6C5FT_-EEkC76KLKOPn0lUF5DZft86eDic",
+      "request_digest": "sha256:SxuvDRjVUZFQ8DHwEn32hKwvh9YAUMre8Lhr38BMBbo",
+      "effect_digest": "sha256:3ffb2d86a590db41dcb815edaafe56ed6a53a82a709deae0f37383f511a74c3c",
+      "instance_digest": "sha256:cdc71f4172a590733ca266930164549089e34cfccfc4daf3de0fafc5b3d0907a",
+      "gem_digest": "sha256:a50b7ecbd7eab7e58b88b24151bab96bf2eda38f683ebdb842cec6f4549572b7"
+    },
+    {
+      "case": "terminate",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 464,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "22bd58ac0056447f66d489067146dd1c978bc939f2dcbc6a63c49865d5a4c949",
+      "policy_digest": "sha256:GEgT6Uerv7VfbKsCBb_3xp1hEn-HEhiifvdSZ8P8Shc",
+      "application_bytes": 477,
+      "attempt": "560ae4d2393460cc3c23d194df792e226d98ce23e2c0ae71c211a51d64c5bb97",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:f432b06c5b3bb0e321dcdc35ada8ef0e97d1b96fde79b8f01fbf2a5b6d9c97e8",
+      "evidence": "sha256:29d1b17b9bcca7c46f1f29323dd62a1cab88fd85dae9d258def58b7e90146111",
+      "authorization_digest": "sha256:Q5aGSLgaDY6qxWy39DLbI2u68yaxfULcQ-hqRNah_yM",
+      "request_digest": "sha256:7mwGWX9B9uXUXy3IJhwToDFOdCYoHjN_tnTDmnMl2rk",
+      "effect_digest": "sha256:1000416b1544b236faf94963ea0156f9f4e4a2bddc4b42aa1815a5f070a22111",
+      "instance_digest": "sha256:98a883accce8266ec05d872158a8a5d95c3f04890b5566bf9374e88a33adf166",
+      "gem_digest": "sha256:f2ae8d8e00ecacf135d382c30b3d073ba85cb2a70ea404e35603cd5c80f6c649"
+    },
+    {
+      "case": "lost_reply",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 519,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "6b09826e23782fcf770335bec37af0c93f7523151c859ab5620a038e6554f2b6",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 561,
+      "attempt": "79f62bf32232110632e3c2e3b4aea78a57d086a3bbb28da7a6b40ed3456d1832",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "outcome": "UNKNOWN",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:ad78dbd7db5bbcc9b9e218bb194b3d45402a4895acd61d9c02c72a03729a071a",
+      "evidence": null,
+      "authorization_digest": "sha256:OtWJhQwjCudOmvjjMBm7J2CGxhFuFZYGxSQ9QvOPL9g",
+      "request_digest": "sha256:RAZRi4EYOU3sHDagPchoN8R_A_J-57rFJXzvyQIDT3I",
+      "effect_digest": "sha256:e97d07b86623d09a6d8162de64e2289eea0af4116ec9fbcafca1051c03398f99",
+      "instance_digest": "sha256:600eb725c831d83e156ff8217960362b4cdde07fce6c068bcd3b62d6e7c76e99",
+      "gem_digest": "sha256:24c7c9f52895ddb3c8501b02ad2336c7ed8f2823e3e511fb6b22578d902626e3"
+    },
+    {
+      "case": "revoke",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 314,
+      "refusal": "live_authority_not_current",
+      "decision": "ALLOW",
+      "operation_digest": "e24405dd8609f7027361f7985c5537c0ed1d83320e16f862109535a96454a7fb",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "gap",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 305,
+      "refusal": "live_authority_not_current",
+      "decision": "ALLOW",
+      "operation_digest": "1000da7a55cdead421e74b2748394c758ec3fa7fc431d06f393331d9bdbd3cd7",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "binding",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 302,
+      "refusal": "reviewed_installation_binding_changed",
+      "decision": "ALLOW",
+      "operation_digest": "08def42127645349c28f15202a9c6f86004e221bab036193556a7eec13771520",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "expiry",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 5459,
+      "refusal": "live_authority_not_current",
+      "decision": "ALLOW",
+      "operation_digest": "47a24654d5a21df78df01e166658880625aca719109a4609a90bb2caf8932a1d",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "drift",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 643,
+      "refusal": "observed_context_changed",
+      "decision": "ALLOW",
+      "operation_digest": "49138ec8978d159ae4bbd86aa0d8d61749018a072f5e60d4acf2d1f46835a353",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "outage",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 276,
+      "refusal": "live_authority_not_current",
+      "decision": "ALLOW",
+      "operation_digest": "c445eec70477fd53b925ff99ae3ad74e9d9fcd2b180f25ef6cdd11604f9eb794",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    }
+  ],
+  "native_checks": {
+    "pos": 0,
+    "audit": 0,
+    "neg": 0,
+    "uik": 0
+  },
+  "audit": {
+    "commands": [
+      {
+        "method": "initialize",
+        "requests": 1,
+        "retry": "replayed_authorization",
+        "evidence": "sha256:97c7601f53204fd4c1d9db3d2082b680b3aaf6714816808b974691a00659f30b"
+      },
+      {
+        "method": "notifications/initialized",
+        "requests": 2,
+        "retry": "replayed_authorization",
+        "evidence": "sha256:a67a8419108a31125ff0231f5fc5845aa205451f58233fe3cfdc9c92c54dcb3c"
+      },
+      {
+        "method": "tools/list",
+        "requests": 3,
+        "retry": "replayed_authorization",
+        "evidence": "sha256:b9c496679d535ad20461156b6ef2885cd261e0bfe3801577d70d893d0fcd2c6c"
+      },
+      {
+        "method": "tools/call",
+        "requests": 4,
+        "retry": "replayed_authorization",
+        "evidence": "sha256:b62c69f7175efa6035fb1c21ffa4e1d2b7bb86c0bf0edbd679268a4b15f084be"
+      },
+      {
+        "method": "terminate",
+        "requests": 5,
+        "retry": "replayed_authorization",
+        "evidence": "sha256:29d1b17b9bcca7c46f1f29323dd62a1cab88fd85dae9d258def58b7e90146111"
+      }
+    ],
+    "uniqueEvents": 5,
+    "uniqueAttempts": 5,
+    "authorization": false
+  },
+  "suite_log_hash": "sha256:f0c22c73dea718afdd4212e6967a092dae52b0a7b595c6a1988f09833d6371b2",
+  "measurements": {
+    "offered": 41,
+    "submitted": 41,
+    "completed": 41,
+    "failures": 0,
+    "timeouts": 0,
+    "unsubmitted": 0,
+    "raw": [
+      [
+        1,
+        0,
+        15011,
+        39160,
+        48369,
+        102551,
+        8192
+      ],
+      [
+        8,
+        0,
+        13931,
+        25149,
+        16819,
+        55909,
+        8192
+      ],
+      [
+        8,
+        1,
+        14116,
+        26503,
+        18450,
+        59079,
+        16384
+      ],
+      [
+        8,
+        2,
+        22639,
+        26177,
+        20196,
+        69021,
+        24576
+      ],
+      [
+        8,
+        3,
+        23059,
+        31977,
+        29551,
+        84616,
+        32768
+      ],
+      [
+        8,
+        4,
+        16594,
+        32958,
+        39510,
+        89071,
+        40960
+      ],
+      [
+        8,
+        5,
+        18671,
+        60628,
+        49943,
+        129252,
+        49152
+      ],
+      [
+        8,
+        6,
+        19735,
+        41349,
+        30134,
+        91226,
+        57344
+      ],
+      [
+        8,
+        7,
+        19947,
+        44062,
+        31566,
+        95584,
+        65536
+      ],
+      [
+        32,
+        0,
+        18374,
+        2677046,
+        36746,
+        2732171,
+        8192
+      ],
+      [
+        32,
+        1,
+        26257,
+        21579,
+        21730,
+        69571,
+        16384
+      ],
+      [
+        32,
+        2,
+        9547,
+        20846,
+        13479,
+        43876,
+        24576
+      ],
+      [
+        32,
+        3,
+        10397,
+        23985,
+        17959,
+        52346,
+        32768
+      ],
+      [
+        32,
+        4,
+        12398,
+        23208,
+        16168,
+        51778,
+        40960
+      ],
+      [
+        32,
+        5,
+        11685,
+        24005,
+        18339,
+        54034,
+        49152
+      ],
+      [
+        32,
+        6,
+        13606,
+        26352,
+        21083,
+        61046,
+        57344
+      ],
+      [
+        32,
+        7,
+        13666,
+        28283,
+        21221,
+        63176,
+        65536
+      ],
+      [
+        32,
+        8,
+        15768,
+        35412,
+        21179,
+        72364,
+        73728
+      ],
+      [
+        32,
+        9,
+        15642,
+        30794,
+        26252,
+        72694,
+        81920
+      ],
+      [
+        32,
+        10,
+        15929,
+        31460,
+        26136,
+        73531,
+        90112
+      ],
+      [
+        32,
+        11,
+        15791,
+        35399,
+        27658,
+        78854,
+        98304
+      ],
+      [
+        32,
+        12,
+        19097,
+        31733,
+        27291,
+        78126,
+        106496
+      ],
+      [
+        32,
+        13,
+        16714,
+        31542,
+        29471,
+        77732,
+        122880
+      ],
+      [
+        32,
+        14,
+        16826,
+        35546,
+        30751,
+        83128,
+        131072
+      ],
+      [
+        32,
+        15,
+        16385,
+        34995,
+        31269,
+        82654,
+        139264
+      ],
+      [
+        32,
+        16,
+        16478,
+        35615,
+        32279,
+        84378,
+        147456
+      ],
+      [
+        32,
+        17,
+        17653,
+        33824,
+        34513,
+        85996,
+        155648
+      ],
+      [
+        32,
+        18,
+        18627,
+        37850,
+        37677,
+        94160,
+        163840
+      ],
+      [
+        32,
+        19,
+        20866,
+        39814,
+        39234,
+        99920,
+        172032
+      ],
+      [
+        32,
+        20,
+        22858,
+        39994,
+        39109,
+        101967,
+        180224
+      ],
+      [
+        32,
+        21,
+        21869,
+        39675,
+        28410,
+        89959,
+        188416
+      ],
+      [
+        32,
+        22,
+        17651,
+        33002,
+        29342,
+        79999,
+        196608
+      ],
+      [
+        32,
+        23,
+        19576,
+        38262,
+        35882,
+        93725,
+        212992
+      ],
+      [
+        32,
+        24,
+        17180,
+        33990,
+        30895,
+        82069,
+        221184
+      ],
+      [
+        32,
+        25,
+        16804,
+        32026,
+        32228,
+        81063,
+        229376
+      ],
+      [
+        32,
+        26,
+        20121,
+        40681,
+        34912,
+        95719,
+        241664
+      ],
+      [
+        32,
+        27,
+        17376,
+        36853,
+        35718,
+        89952,
+        249856
+      ],
+      [
+        32,
+        28,
+        18346,
+        39100,
+        36494,
+        93945,
+        258048
+      ],
+      [
+        32,
+        29,
+        17433,
+        36972,
+        40226,
+        94636,
+        266240
+      ],
+      [
+        32,
+        30,
+        18621,
+        40027,
+        39627,
+        98280,
+        274432
+      ],
+      [
+        32,
+        31,
+        22138,
+        37751,
+        38618,
+        98512,
+        282624
+      ]
+    ],
+    "seconds": {
+      "real": 169.76,
+      "user": 1.34,
+      "system": 0.63
+    },
+    "cpu_equivalent_percent": 1.16,
+    "peak_bytes": 37519984,
+    "columns": [
+      "batch",
+      "index",
+      "reservation_us",
+      "dispatch_and_accept_markers_us",
+      "reopen_and_reconcile_us",
+      "total_us",
+      "sqlite_growth_bytes"
+    ],
+    "groups": {
+      "1": {
+        "growth_bytes": 8192,
+        "reserve": {
+          "samples": 1,
+          "max": 15011,
+          "p50": 15011,
+          "p95": 15011,
+          "p99": 15011
+        },
+        "dispatch_markers": {
+          "samples": 1,
+          "max": 39160,
+          "p50": 39160,
+          "p95": 39160,
+          "p99": 39160
+        },
+        "recovery": {
+          "samples": 1,
+          "max": 48369,
+          "p50": 48369,
+          "p95": 48369,
+          "p99": 48369
+        },
+        "total": {
+          "samples": 1,
+          "max": 102551,
+          "p50": 102551,
+          "p95": 102551,
+          "p99": 102551
+        }
+      },
+      "8": {
+        "growth_bytes": 65536,
+        "reserve": {
+          "samples": 8,
+          "max": 23059,
+          "p50": 18671,
+          "p95": 23059,
+          "p99": 23059
+        },
+        "dispatch_markers": {
+          "samples": 8,
+          "max": 60628,
+          "p50": 31977,
+          "p95": 60628,
+          "p99": 60628
+        },
+        "recovery": {
+          "samples": 8,
+          "max": 49943,
+          "p50": 29551,
+          "p95": 49943,
+          "p99": 49943
+        },
+        "total": {
+          "samples": 8,
+          "max": 129252,
+          "p50": 84616,
+          "p95": 129252,
+          "p99": 129252
+        }
+      },
+      "32": {
+        "growth_bytes": 282624,
+        "reserve": {
+          "samples": 32,
+          "max": 26257,
+          "p50": 17180,
+          "p95": 22858,
+          "p99": 26257
+        },
+        "dispatch_markers": {
+          "samples": 32,
+          "max": 2677046,
+          "p50": 34995,
+          "p95": 40681,
+          "p99": 2677046
+        },
+        "recovery": {
+          "samples": 32,
+          "max": 40226,
+          "p50": 30751,
+          "p95": 39627,
+          "p99": 40226
+        },
+        "total": {
+          "samples": 32,
+          "max": 2732171,
+          "p50": 82069,
+          "p95": 101967,
+          "p99": 2732171
+        }
+      }
+    }
+  },
+  "native_artifacts": {
+    "positive": {
+      "seconds": 36.096,
+      "exitCode": 0,
+      "worktreeClean": true,
+      "artifacts": {
+        "Auctor": "a34b101dd887c6710a554f1a846cb3c9097b196a60d058c006be87536a072740",
+        "DECIDE": "b356dc98c9266364ecb440a8cf1fa146ffb45e8fa606b326bda555f7e8244248",
+        "FEED_ACTION": "cdc2d7720556130f466997415bee6fe78654597b5a7aac9e9e076a70472501cd"
+      }
+    },
+    "negative": {
+      "seconds": 44.656,
+      "exitCode": 0,
+      "worktreeClean": true,
+      "artifacts": {
+        "Auctor": "a34b101dd887c6710a554f1a846cb3c9097b196a60d058c006be87536a072740",
+        "DECIDE": "b356dc98c9266364ecb440a8cf1fa146ffb45e8fa606b326bda555f7e8244248",
+        "FEED_ACTION": "cdc2d7720556130f466997415bee6fe78654597b5a7aac9e9e076a70472501cd"
+      }
+    }
+  }
+}
