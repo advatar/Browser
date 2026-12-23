@@ -1,0 +1,56 @@
+{
+  "enrollment": {
+    "revisions": {
+      "Auctor": "755bd033a999c82b24a7b8b60fbeab05c31d4368",
+      "Decide": "6ec10c01d04d735d5c7911853f7d8048a76b1959",
+      "Action": "e743d949a44ca187ce4a610fbe670449d6c162cf"
+    },
+    "artifacts": {
+      "Auctor": "ad0f562b695d2cb0dd30064d2ccae49fc5c6a49e6d2cebcdaff7ea7bc49b7a2b",
+      "DECIDE": "0bcc9de850455861aa746d45c59137f390e6252ad1e29a0d7ce286fdc99b05af",
+      "ACTION": "36b5391fdb01c877dbf654d707301290c52f4c729c7dd1a7bc19e9ae1daac3c9"
+    },
+    "exit": 0,
+    "checks": {
+      "barriers": true,
+      "signed_enrollment": true,
+      "gap_restart": true,
+      "target_readback": true,
+      "owner": true
+    },
+    "targets": {
+      "control": {
+        "mutations": 1,
+        "target_sha": "sha256:546e1d7ef33a88f0bbdd8fda607810efb14ce80ac6a63af2778b4f75d017857f",
+        "held": true,
+        "continued": true,
+        "denied": false,
+        "receipt": true
+      },
+      "revoke": {
+        "mutations": 0,
+        "target_sha": "sha256:6074374ea0757ffcf1e7a32a5f4e2358dd77496a792038111ea53a9c364ba4f3",
+        "held": true,
+        "continued": true,
+        "denied": true,
+        "receipt": false
+      }
+    },
+    "verdict": "PASS"
+  },
+  "restart": {
+    "Auctor": "9e1b53c40247daeac06a3aa94e1d817b6a913a2a",
+    "checks": {
+      "process": true,
+      "gap": true,
+      "tombstone": true
+    },
+    "verdict": "PASS"
+  },
+  "logs": {
+    "restart": "sha256:a498f5f4d22d3f4f423156282a8388212f22ffffd644bae2be31f13aab5ccb57",
+    "barriers": "sha256:84a4751d4cdec53afc5a237584cc848e089aedee282ffe29a4efdd8d837416d8",
+    "enrollment": "sha256:ac56a2d6aa47fb96d6f6da93dfe18f341a76987acff2b2e86ea0b1ce48da5ab1"
+  },
+  "release_eligible": false
+}

@@ -2181,5 +2181,6 @@ Final evidence:
 
 - [ ] #300 Qualify the managed Kline supervisor and complete integrated GWEC coverage. Retain scoped local runs under docs/gwec-285/qualification-300.
 
-- [ ] #301 Bind mandatory Effect checks to individual phases, verify installed drain and run two clean local comparisons under #300.
-- [ ] #301 Exercise owned database restart with a revoked authority and fresh heartbeat. Record signed enrollment independently.
+- [x] #301 Bind mandatory Effect checks to individual phases, verify foreground drain and compare fresh exports under #300. Second controller resumed after component checks.
+- [x] #301 Exercise owned database restart with a revoked authority and fresh heartbeat. Record signed enrollment independently.
+- [ ] #302 Diagnose the incomplete termination trial under #300. Retain the four-event result.

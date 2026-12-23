@@ -1,0 +1,19 @@
+{
+  "binary": "sha256:9eaa9c6fffbb6e157454f56b6af96a47d94e01060030f69cae21e7f272f912c0",
+  "runs": [
+    {
+      "instance": "sha256:88790102bbbc6104ba02de82eea8c2be128c26c96ac19a33a204f4a8a04d2a22",
+      "exit": 0,
+      "requests": 0,
+      "observed": 1,
+      "pending": 0
+    },
+    {
+      "instance": "sha256:daadb9c054c618ed9f3461591e04eb992147f880dc69ad2b44e1ea8af49f2e06",
+      "exit": 0,
+      "requests": 0,
+      "observed": 1,
+      "pending": 0
+    }
+  ]
+}

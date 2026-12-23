@@ -1,0 +1,4 @@
+'Claim.unique_claim' does not depend on any axioms
+'Claim.delayed' does not depend on any axioms
+'Claim.restart_stable' does not depend on any axioms
+'Claim.no_promotion' depends on axioms: [propext]

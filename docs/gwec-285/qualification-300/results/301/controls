@@ -1,0 +1,19 @@
+test_claim (__main__.Controls.test_claim) ... ok
+test_claim_integrity (__main__.Controls.test_claim_integrity) ... ok
+test_cleanup_refuses_unsafe_or_live (__main__.Controls.test_cleanup_refuses_unsafe_or_live) ... ok
+test_comparison_keeps_differences (__main__.Controls.test_comparison_keeps_differences) ... ok
+test_duplicate (__main__.Controls.test_duplicate) ... ok
+test_evidence (__main__.Controls.test_evidence) ... ok
+test_expiry_is_not_spend_proof (__main__.Controls.test_expiry_is_not_spend_proof) ... ok
+test_listener_coalesced_output (__main__.Controls.test_listener_coalesced_output) ... ok
+test_missing_and_ambiguous_binary (__main__.Controls.test_missing_and_ambiguous_binary) ... ok
+test_missing_profile (__main__.Controls.test_missing_profile) ... ok
+test_out_of_order (__main__.Controls.test_out_of_order) ... ok
+test_partial_readback (__main__.Controls.test_partial_readback) ... ok
+test_unavailable (__main__.Controls.test_unavailable) ... ok
+test_unknown (__main__.Controls.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.057s
+
+OK

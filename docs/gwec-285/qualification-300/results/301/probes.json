@@ -1,0 +1,50 @@
+{
+  "hosttests": {
+    "sha256": "53676be73bc4905a9e44b78be2265a5f2a466661cee514eeb7e409975845dab1",
+    "lines": [
+      "Executed 71 tests, with 0 failures (0 unexpected) in 0.096 (0.107) seconds",
+      "Executed 71 tests, with 0 failures (0 unexpected) in 0.096 (0.109) seconds",
+      "\u2714 Test run with 1 test in 1 suite passed after 0.009 seconds."
+    ]
+  },
+  "deploytests": {
+    "sha256": "be119389e9e0a17c9bc4e091b36d2bb9f169bbb3b8aa6a3a6d2bf9f71acae116",
+    "lines": [
+      "Ran 56 tests in 1.430s",
+      "FAILED (failures=30)"
+    ]
+  },
+  "deploy2": {
+    "sha256": "d2102fe8015672a009f53d4a1f000179fb7e5b94144427881823945902b8e965",
+    "lines": [
+      "Ran 56 tests in 4.334s",
+      "FAILED (failures=14, errors=4)"
+    ]
+  },
+  "deploy3": {
+    "sha256": "7e82e134518b8ae6b8fc2f9e5c90b599d528f363097f22228f70341c54c05f62",
+    "lines": [
+      "Ran 56 tests in 9.444s",
+      "OK"
+    ]
+  },
+  "consentbuild": {
+    "sha256": "eb5982d415b56a95b689f25dadcffa47c7d29a0e0c26050935e36326b38deb25",
+    "lines": []
+  },
+  "revoked": {
+    "sha256": "a498f5f4d22d3f4f423156282a8388212f22ffffd644bae2be31f13aab5ccb57",
+    "lines": [
+      "Test Case '-[AuctorOperationalTests.RevocationFeedTests testGapSurvivesOwnedDatabaseProcessRestart]' passed (2.018 seconds).",
+      "Test Case '-[AuctorOperationalTests.RevocationFeedTests testGWECRevokedAfterDatabaseRestart]' passed (2.096 seconds)."
+    ]
+  },
+  "enrollment-R": {
+    "sha256": "ade29f6caeb630bc9f84bdff81a389fcc0e2623573906feb8539fc0007d97bfd",
+    "error": "invalid Principal facts signature"
+  },
+  "enrollment-S": {
+    "sha256": "0f79314aa8a58c160c94a98ba01155bd0796d486d4ace5d839a3a0ce2af22c08",
+    "error": "invalid Principal facts signature"
+  }
+}

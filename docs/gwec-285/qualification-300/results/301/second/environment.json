@@ -1,0 +1,24 @@
+{
+  "hardware": "Mac17,6",
+  "cpu": "Apple M5 Max",
+  "memory_bytes": 137438953472,
+  "arch": "arm64",
+  "macOS": "27.3",
+  "build": "26C62",
+  "xcode": "Xcode 27.3\nBuild version 27C47",
+  "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx27.3.0",
+  "python": "Python 3.12.13",
+  "node": "v26.14.0",
+  "rust": [
+    "1.99.1",
+    "1.100.1"
+  ],
+  "lean": [
+    "4.35.0",
+    "4.37.0"
+  ],
+  "surreal": "3.1.4",
+  "cryptography": "51.0.1",
+  "clt": "version: 27.3.0.0.1796019205",
+  "available_bytes": 761211043840
+}

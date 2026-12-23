@@ -1,0 +1,1578 @@
+{
+  "readback": [
+    {
+      "group": "positive",
+      "case": "feed-mcp_control",
+      "hashes": {
+        "report-release": "sha256:4aecd7ba7876b9b14e33c1c1bef9e2a7142daea33f02ca6d7e2d943446364a62",
+        "report-retry": "sha256:9af4cf9be83b7da3f4ffeb4f30ff4bce5cbf8c6c21334aad7db4bd96b9f7381f",
+        "receiver-observations": "sha256:aaacee95fff6dae98d5a91c848678d858298d4b6b7fdec77f748908487795ee6"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 1,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 1,
+        "after": 1,
+        "refusal": "expired",
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "direct": {
+        "requests": 5,
+        "processed": 5,
+        "application_bytes": 2702
+      }
+    },
+    {
+      "group": "positive",
+      "case": "feed-mcp_initialized",
+      "hashes": {
+        "report-release": "sha256:e8c46141387ae9f44c8bee1e14cb7fe01ae1eeabc502ca55200747c68254e051",
+        "report-retry": "sha256:8a7d1c7dc0085ba80a646b88c5561c1d2272786b62b99e1ddd5add830cc25462"
+      },
+      "report-release": {
+        "before": 1,
+        "after": 2,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 2,
+        "after": 2,
+        "refusal": "replayed_authorization",
+        "states": [
+          "CONFIRMED"
+        ]
+      }
+    },
+    {
+      "group": "positive",
+      "case": "feed-mcp_terminate",
+      "hashes": {
+        "report-release": "sha256:f64c9538ff5ed2a44ed8a9fe5d721538a5936f6d888c7a044d601862fdc40953",
+        "report-retry": "sha256:a1394c3a7630d1c82ab68ca25f9f9f725070d04c39acc4831cabcb8a1c9cb90a"
+      },
+      "report-release": {
+        "before": 4,
+        "after": 5,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 5,
+        "after": 5,
+        "refusal": "replayed_authorization",
+        "states": [
+          "CONFIRMED"
+        ]
+      }
+    },
+    {
+      "group": "positive",
+      "case": "feed-mcp_tools_call",
+      "hashes": {
+        "report-release": "sha256:b7e7b6e0efa9c8e3088ea8a7d3cf54a0fd1fb25be6cb7b0c630ab97574648496",
+        "report-retry": "sha256:fd603064c4d2f695440ae7ab8d5ea2a6ce80b9c9b97d5673bc6cf2ea61cee12a"
+      },
+      "report-release": {
+        "before": 3,
+        "after": 4,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 4,
+        "after": 4,
+        "refusal": "expired",
+        "states": [
+          "CONFIRMED"
+        ]
+      }
+    },
+    {
+      "group": "positive",
+      "case": "feed-mcp_tools_list",
+      "hashes": {
+        "report-release": "sha256:98a688bc10934556d0c8a7782e4a9c1e7baef4ae76968db4d116ba1115aa038e",
+        "report-retry": "sha256:d0d8cc2081a487a9c307c2963901b9657d6f81c035e2d01168e79e66a78b4237"
+      },
+      "report-release": {
+        "before": 2,
+        "after": 3,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 3,
+        "after": 3,
+        "refusal": "replayed_authorization",
+        "states": [
+          "CONFIRMED"
+        ]
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_binding",
+      "hashes": {
+        "report-release": "sha256:d9f4f1a5d97209111c1e61019b87352312621db7c0cad798cadf5836d286118d",
+        "receiver-observations": "sha256:b4f532ae322bc6fddb2ac9ea55964a3fc9d0f6371dbea11c6108b673b67ddb92"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "reviewed_installation_binding_changed",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_drift",
+      "hashes": {
+        "report-release": "sha256:049bcb8dfdb02f50191962a3824cc0b705d2bcf06a7f01914553cf3f52369a5d",
+        "receiver-observations": "sha256:2c54b3dcb3bc725f5d1c6c7705b675c5a1425d3a7a48d401233a1eddf843df32"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "observed_context_changed",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_expiry",
+      "hashes": {
+        "report-release": "sha256:fc8a1d10125bfb9727737adf4ed7dfae48d51194374b900853eb338a86a4b985",
+        "receiver-observations": "sha256:822299d4af8050b1f9cd40ac551c19255b67969162413f07d33364508fa6057e"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "live_authority_not_current",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_gap",
+      "hashes": {
+        "report-release": "sha256:f0e18ca35cf7468bbb9419e67ccdcb8856cf3c68d08c38360ffac0620055934e",
+        "receiver-observations": "sha256:08aff4707fd084f2ae7aff45b98179e31f914583be40be0c7b103b8bf5fd9ad7"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "live_authority_not_current",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_lost_reply",
+      "hashes": {
+        "report-release": "sha256:0727d94618fe322b9001565c4e58126d680399f2bd62b1ee427938e223d40024",
+        "report-retry": "sha256:490f6d046c76361d2b795a17b0a88c92a7eb216ea431c82eca9151dc529dc54a",
+        "receiver-observations": "sha256:2c61b85e24367da0f951b353274396c063b9e1598db9e6ce41c5376f5ddbd281"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 1,
+        "refusal": null,
+        "states": [
+          "UNKNOWN"
+        ]
+      },
+      "report-retry": {
+        "before": 1,
+        "after": 1,
+        "refusal": "replayed_authorization",
+        "states": [
+          "UNKNOWN"
+        ]
+      },
+      "direct": {
+        "requests": 1,
+        "processed": 1,
+        "application_bytes": 561
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_outage",
+      "hashes": {
+        "report-release": "sha256:69eaa80777de152fc6e4758af3a233bc56abdad988f8860070ee9db84d5bb785",
+        "receiver-observations": "sha256:266ad6062c224a10936c6dd9305e719cd26d378879ddf4df3d1a398352713855"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "live_authority_not_current",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_revoke",
+      "hashes": {
+        "report-release": "sha256:3975ac7c275e5b3e5fcf4dbdc15d69e4fdf4ee95edc9683cdd70ecc5ce87c6be",
+        "receiver-observations": "sha256:e1950b3f2e004db8ee2a5062f0205dde53ce599c6489489db4dd2e7feeb81deb"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "live_authority_not_current",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "faults",
+      "case": "feed-mcp_cancel_checkpoint",
+      "hashes": {
+        "report-release": "sha256:6676df7c4b54d7e1c90c861152a2d37c4e97c45179a9bc32e1a92f7012367221",
+        "receiver-observations": "sha256:fd1a7ddb37f23ed20052f567d027d9c2bb34b2e69992354958280e6b25011390"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "fixture_cancelled",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "faults",
+      "case": "feed-mcp_cancel_recheck",
+      "hashes": {
+        "report-release": "sha256:812d699a123511a3c57a7db122a792cf5229d8a4ab5b1cceb40c4a6077ee50c8",
+        "receiver-observations": "sha256:8bbe062fcdcc1d9a5833ff7c3e1edf2aedcf4b8cf7a1c8cf5c84e033840ff8c1"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "fixture_cancelled",
+        "states": [
+          "UNKNOWN"
+        ]
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "faults",
+      "case": "feed-mcp_replace_checkpoint",
+      "hashes": {
+        "report-release": "sha256:ffae25111f74575308b69b70705057bfa6d1be5662a2ef96f8cbe62194b519fd",
+        "receiver-observations": "sha256:b0aadc66d38af8b0df18814bf059826ba05a844dba3c47c8d6b7b54f0fdc1a4e"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "reviewed_installation_binding_changed",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "faults",
+      "case": "feed-mcp_replace_recheck",
+      "hashes": {
+        "report-release": "sha256:e27ac0eb330df1ae353f36452318166dafb48b7c3e13fdbdfedcd26acd18bcc4",
+        "receiver-observations": "sha256:19c21b0d14709d7c2612edf83a283b8c08ffc9317cbe4c0ab583006cdb47d295"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "reviewed_installation_binding_changed",
+        "states": [
+          "UNKNOWN"
+        ]
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    }
+  ],
+  "installed": [
+    {
+      "event": "kline_deploy event=install_succeeded release=1ae3815f923e-4ec4d57d903a"
+    },
+    {
+      "manifest": {
+        "architecture": "arm64",
+        "binary_sha256": "4ec4d57d903a16b6bfc259d6f4570b4f9b28c8d24ebb32f280430e0f12d23c93",
+        "binary_size": 16311336,
+        "host_version": "0.1.0",
+        "minimum_macos": "26.0",
+        "profile": "normal",
+        "release_id": "1ae3815f923e-4ec4d57d903a",
+        "schema": "kline.host.release.v1",
+        "source_commit_sha": "1ae3815f923e08a014ff99d1e113a228b9d2fd90"
+      },
+      "signing": [
+        "Signature=adhoc"
+      ]
+    },
+    {
+      "path": "<private>/releases/1ae3815f923e-4ec4d57d903a/kline-host",
+      "config": "cf3e91abf199aac80c651366a8de26b100783b49e0ee05208cf70eae7e3b42d4",
+      "version": "kline-host 0.1.0",
+      "same": true
+    },
+    {
+      "index": 0,
+      "exit": 0,
+      "root_unset": true,
+      "drained": true,
+      "stopped": true
+    },
+    {
+      "sample": 0,
+      "startup_ms": 123.417,
+      "rss_kib": 10416,
+      "health": 200,
+      "ready": 200,
+      "post": 404,
+      "shutdown": 0,
+      "image_verified": true
+    },
+    {
+      "index": 1,
+      "exit": 0,
+      "root_unset": true,
+      "drained": true,
+      "stopped": true
+    },
+    {
+      "sample": 1,
+      "startup_ms": 73.126,
+      "rss_kib": 10432,
+      "health": 200,
+      "ready": 200,
+      "post": 404,
+      "shutdown": 0,
+      "image_verified": true
+    },
+    {
+      "index": 2,
+      "exit": 0,
+      "root_unset": true,
+      "drained": true,
+      "stopped": true
+    },
+    {
+      "sample": 2,
+      "startup_ms": 26.782,
+      "rss_kib": 10384,
+      "health": 200,
+      "ready": 200,
+      "post": 404,
+      "shutdown": 0,
+      "image_verified": true
+    },
+    {
+      "index": 3,
+      "exit": 0,
+      "root_unset": true,
+      "drained": true,
+      "stopped": true
+    },
+    {
+      "sample": 3,
+      "startup_ms": 31.095,
+      "rss_kib": 10416,
+      "health": 200,
+      "ready": 200,
+      "post": 404,
+      "shutdown": 0,
+      "image_verified": true
+    },
+    {
+      "index": 4,
+      "exit": 0,
+      "root_unset": true,
+      "drained": true,
+      "stopped": true
+    },
+    {
+      "sample": 4,
+      "startup_ms": 31.16,
+      "rss_kib": 10368,
+      "health": 200,
+      "ready": 200,
+      "post": 404,
+      "shutdown": 0,
+      "image_verified": true
+    },
+    {
+      "index": 5,
+      "exit": 0,
+      "root_unset": true,
+      "drained": true,
+      "stopped": true
+    },
+    {
+      "sample": 5,
+      "startup_ms": 60.804,
+      "rss_kib": 10400,
+      "health": 200,
+      "ready": 200,
+      "post": 404,
+      "shutdown": 0,
+      "image_verified": true
+    },
+    {
+      "index": 6,
+      "exit": 0,
+      "root_unset": true,
+      "drained": true,
+      "stopped": true
+    },
+    {
+      "sample": 6,
+      "startup_ms": 83.945,
+      "rss_kib": 10400,
+      "health": 200,
+      "ready": 200,
+      "post": 404,
+      "shutdown": 0,
+      "image_verified": true
+    },
+    {
+      "index": 7,
+      "exit": 0,
+      "root_unset": true,
+      "drained": true,
+      "stopped": true
+    },
+    {
+      "sample": 7,
+      "startup_ms": 71.013,
+      "rss_kib": 10384,
+      "health": 200,
+      "ready": 200,
+      "post": 404,
+      "shutdown": 0,
+      "image_verified": true
+    },
+    {
+      "index": 8,
+      "exit": 0,
+      "root_unset": true,
+      "drained": true,
+      "stopped": true
+    },
+    {
+      "sample": 8,
+      "startup_ms": 28.382,
+      "rss_kib": 10448,
+      "health": 200,
+      "ready": 200,
+      "post": 404,
+      "shutdown": 0,
+      "image_verified": true
+    },
+    {
+      "index": 9,
+      "exit": 0,
+      "root_unset": true,
+      "drained": true,
+      "stopped": true
+    },
+    {
+      "sample": 9,
+      "startup_ms": 48.004,
+      "rss_kib": 10416,
+      "health": 200,
+      "ready": 200,
+      "post": 404,
+      "shutdown": 0,
+      "image_verified": true
+    },
+    {
+      "index": 10,
+      "exit": 0,
+      "root_unset": true,
+      "drained": true,
+      "stopped": true
+    },
+    {
+      "sample": 10,
+      "startup_ms": 44.351,
+      "rss_kib": 10448,
+      "health": 200,
+      "ready": 200,
+      "post": 404,
+      "shutdown": 0,
+      "image_verified": true
+    },
+    {
+      "index": 11,
+      "exit": 0,
+      "root_unset": true,
+      "drained": true,
+      "stopped": true
+    },
+    {
+      "sample": 11,
+      "startup_ms": 49.259,
+      "rss_kib": 10416,
+      "health": 200,
+      "ready": 200,
+      "post": 404,
+      "shutdown": 0,
+      "image_verified": true
+    },
+    {
+      "child_cpu_seconds": 0.5840839999999999
+    },
+    {
+      "invalid_config_exit": 73,
+      "refused": true
+    },
+    {
+      "clean": true
+    }
+  ],
+  "managed_refusal": "state_root_split",
+  "sessions": {
+    "callbacks": {
+      "seconds": 38.212,
+      "artifacts": {
+        "Auctor": "507fe69799d0210bb5466f4eee3e288fa1d7068674e72ee4f7b4f2596a6df218",
+        "DECIDE": "8fa21fd1f3ddcadf0a84f6dc990b6af1a757eed518ab7a041cf0cb282edf839d",
+        "FEED_ACTION": "b995dbf7a6fc72bc7efda7b468f29d6325a83e9fa82a31e76e02b3811fd999d7"
+      },
+      "exitCode": 0,
+      "worktreeClean": true
+    },
+    "positive": {
+      "artifacts": {
+        "Auctor": "507fe69799d0210bb5466f4eee3e288fa1d7068674e72ee4f7b4f2596a6df218",
+        "DECIDE": "8fa21fd1f3ddcadf0a84f6dc990b6af1a757eed518ab7a041cf0cb282edf839d",
+        "FEED_ACTION": "84a8e027b4e126728df67d0e9272b985399978b16cd3414b833624a5bb94acf4"
+      },
+      "exitCode": 0,
+      "seconds": 70.136,
+      "worktreeClean": true,
+      "test_summary": [
+        "Executed 35 tests, with 2 tests skipped and 0 failures (0 unexpected) in 61.577 (61.583) seconds"
+      ]
+    },
+    "negative": {
+      "artifacts": {
+        "Auctor": "507fe69799d0210bb5466f4eee3e288fa1d7068674e72ee4f7b4f2596a6df218",
+        "DECIDE": "8fa21fd1f3ddcadf0a84f6dc990b6af1a757eed518ab7a041cf0cb282edf839d",
+        "FEED_ACTION": "84a8e027b4e126728df67d0e9272b985399978b16cd3414b833624a5bb94acf4"
+      },
+      "exitCode": 0,
+      "seconds": 61.968,
+      "worktreeClean": true,
+      "test_summary": [
+        "Executed 35 tests, with 2 tests skipped and 0 failures (0 unexpected) in 56.619 (56.625) seconds"
+      ]
+    },
+    "uik_audit_exit": 1
+  },
+  "summaries": {
+    "extra-review": {
+      "raw_sha": "sha256:9d26994a5a46c12b9b36391ec99ba31385d762784c285f9615edc5d21412b8db",
+      "lines": []
+    },
+    "journal": {
+      "raw_sha": "sha256:d02e0a87e4417f7b59ecf18fa9d7c8978280585bbf72893ebfe1f5898cc7e19b",
+      "lines": [
+        "test honest_interruption ... ok",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.95s"
+      ]
+    },
+    "recovery": {
+      "raw_sha": "sha256:8710a42c611bb3a31c9c96a327d11905e853ae285e1171d8595d906b4cd33751",
+      "lines": []
+    },
+    "corrected": {
+      "raw_sha": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": []
+    },
+    "decide": {
+      "raw_sha": "sha256:4853e9fc44df0e84196697baffacae6c53812a644a33e463b3fb55d6a7aa3a6c",
+      "lines": [
+        "test decision_history::tests::missing_prefix_detected ... ok",
+        "test decision_history::tests::payload_commitment_changes ... ok",
+        "test authority_facts::tests::unknown_never_becomes_established ... ok",
+        "test decision_history::tests::altered_metadata_detected ... ok",
+        "test authority_facts::tests::auctor_adapter_rejects_query_substitution ... ok",
+        "test decision_intelligence::tests::duplicate_candidate_refused ... ok",
+        "test decision_intelligence::tests::cannot_claim_authority_from_selection ... ok",
+        "test decision_evidence::tests::transport_states_do_not_establish_finality ... ok",
+        "test action_handoff::contraction_tests::existing_wire_dispositions_project_to_align_contractions ... ok",
+        "test decision_intelligence::tests::deterministic_baseline ... ok",
+        "test decision_evidence::tests::commitment_binds_context_projection_and_private_blinding ... ok",
+        "test decision_history::tests::append_and_verify ... ok",
+        "test authority_facts::tests::provider_is_replaceable_without_policy_change ... ok",
+        "test current_authority::hostile_lease_tests::endpoint_and_timeout_fail_closed ... ok",
+        "test decision_intelligence::tests::invalid_estimates_refused ... ok",
+        "test decision_intelligence::tests::roundtrip ... ok",
+        "test decision_intelligence::transition_tests::authorization_transition_is_only_a_record ... ok",
+        "test decision_intelligence::tests::uncertainty_abstains ... ok",
+        "test decision_intelligence::transition_tests::cannot_skip_authorization ... ok",
+        "test decision_metrics::tests::coverage ... ok",
+        "test current_authority::hostile_lease_tests::feed_profile_cannot_accept_legacy_or_wrong_feed_evidence ... ok",
+        "test decision_metrics::tests::perfect_forecasts ... ok",
+        "test decision_metrics::tests::refuses_reversed_bounds ... ok",
+        "test decision_metrics::tests::rejects_invalid_probability ... ok",
+        "test decision_pareto::tests::preserves_tradeoffs ... ok",
+        "test decision_pareto::tests::rejects_nonfinite ... ok",
+        "test decision_pareto::tests::rejects_mismatched_dimensions ... ok",
+        "test decision_simulation::tests::bounded_budget ... ok",
+        "test decision_simulation::tests::degenerate_distribution ... ok",
+        "test decision_pareto::tests::ties_are_both_efficient ... ok",
+        "test decision_simulation::tests::infeasible_is_excluded ... ok",
+        "test current_authority::hostile_lease_tests::wrong_key_domain_duplicate_and_noncanonical_signed_bytes_refuse ... ok",
+        "test decision_simulation::tests::refuses_invalid_sigma ... ok",
+        "test decision_pareto::tests::excludes_infeasible ... ok",
+        "test decision_simulation::tests::repeatable ... ok",
+        "test risk_observation::tests::authenticated_unknown_schema_latches_the_source ... ok",
+        "test risk_observation::tests::epochs_are_per_subject_and_monotonic ... ok",
+        "test risk_observation::tests::ledger_round_trips_without_resetting_sequences ... ok",
+        "test risk_observation::tests::malformed_restrictive_observation_is_retained_and_latches_the_source ... ok",
+        "test profile_loosening::tests::accepts_owner_vector_and_refuses_every_observed_substitution ... ok",
+        "test risk_observation::tests::freshness_is_measured_from_observation_time_not_delivery ... ok",
+        "test risk_observation::tests::late_restrictive_observation_survives_reordering_and_resync ... ok",
+        "test risk_observation::tests::one_source_cannot_preclaim_another_sources_observation_id ... ok",
+        "test risk_observation::tests::resync_authority_sharing_the_source_key_is_not_independent ... ok",
+        "test risk_observation::tests::replay_and_reorder_are_refused_and_gaps_latch ... ok",
+        "test execution::credentials::tests::credential_loss_cannot_erase_authentic_rejections_or_withdrawals ... ok",
+        "test semantic_effect::tests::decimal_order_is_exact ... ok",
+        "test semantic_effect::tests::vendored_profiles_compile ... ok",
+        "test current_authority::hostile_lease_tests::unavailable_or_elapsed_source_lease_never_remains_current ... ok",
+        "test risk_observation::tests::untrusted_and_forged_observations_are_refused ... ok",
+        "test current_authority::hostile_lease_tests::authenticated_wrong_context_nonce_operation_and_time_never_admit ... ok",
+        "test risk_observation::tests::resync_requires_independent_authority ... ok",
+        "test risk_observation::tests::resync_is_fresh_single_use_and_bound_to_the_current_sequence ... ok",
+        "test disposable_lifecycle::tests::installed_policy_cannot_admit_another_operation_parent_or_scope ... ok",
+        "test disposable_lifecycle::tests::substitutions_are_refused_before_source_resolution_or_consumption ... ok",
+        "test disposable_lifecycle::tests::missing_current_source_never_reaches_observer_or_consumes_intent ... ok",
+        "test execution::direct::wire_conformance::published_authorize_effect_v2_vectors ... ok",
+        "test execution::direct::wire_conformance::published_authorize_effect_v1_vectors ... ok",
+        "test result: ok. 58 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test overlapping_roles_are_matched_independently_in_either_policy_order ... ok",
+        "test malformed_unknown_repeated_and_excessive_formulas_fail_closed ... ok",
+        "test independence_applies_across_threshold_branches_and_within_quorums ... ok",
+        "test specified_clinical_graph_requires_every_conjunct_and_either_renal_branch ... ok",
+        "test combinatorial_exhaustion_is_an_error_not_an_approval ... ok",
+        "test small_graphs_match_an_exhaustive_independent_assignment_oracle ... ok",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test current_authority_client_matches_pinned_owner_bytes ... ok",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test ambiguous_unbounded_or_non_interoperable_effects_fail_closed ... ok",
+        "test effect_identity_and_exact_arguments_are_committed_without_granting_authority ... ok",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test execution_tests::constitution_v2::auctor_facts_not_authorization ... ok",
+        "test execution_tests::action_handoff_tests::native_gem_bound_scm_handoff_export_preserves_the_existing_signed_wire ... ok",
+        "test every_material_objection_must_be_resolved_before_a_human_signs_the_exact_set ... ok",
+        "test execution_tests::action_handoff_tests::native_verified_handoff_preserves_all_signed_bindings_and_observatory_identity ... ok",
+        "test execution_tests::constitution_v2::decide_exact_attempt ... ok",
+        "test competing_signed_resolutions_commit_exactly_one_immutable_disposition ... ok",
+        "test approval_revocation_and_operator_revocation_are_checked_at_activation ... ok",
+        "test execution_tests::activated_review_issues_one_signed_exact_effect_and_one_fresh_use ... ok",
+        "test execution_tests::action_handoff_tests::invalid_signature_stale_or_transplanted_native_authorization_cannot_reach_handoff ... ok",
+        "test execution_tests::credential_tests::credential_evidence_cannot_be_transplanted_from_another_request ... ok",
+        "test execution_tests::credential_tests::current_source_failure_after_append_burns_intent_without_returning_authority ... ok",
+        "test execution_tests::concurrent_issuance_and_consumption_commit_one_budget_and_one_use ... ok",
+        "test execution_tests::credential_tests::concurrent_credential_resolutions_still_spend_one_intent ... ok",
+        "test execution_tests::credential_tests::missing_credential_or_current_graph_standing_refuses_without_spending_intent ... ok",
+        "test execution_tests::constitution_v2::step_up_not_missing_authority_native_presence_slice ... ok",
+        "test execution_tests::credential_tests::required_current_inputs_cannot_be_omitted_or_bypassed_by_legacy_apis ... ok",
+        "test execution_tests::credential_tests::qualification_tests::current_qualification_refuses_revoked_evidence_and_source_change_after_append ... ok",
+        "test effect_only_revisions_preserve_the_reviewed_baseline_and_cannot_overwrite_a_changed_revision ... ok",
+        "test execution_tests::credential_tests::revoked_reviewer_is_removed_before_independent_quorum_selection ... ok",
+        "test execution_tests::all_grant_claims_are_signed_and_issuance_is_not_transplantable ... ok",
+        "test execution_tests::direct_tests::a_slow_or_mutating_graph_verifier_cannot_commit_the_original_challenge ... ok",
+        "test execution_tests::action_handoff_tests::legacy_execution_identity_and_ordinary_operation_id_cannot_become_an_instance ... ok",
+        "test execution_tests::direct_tests::direct_resolution_needs_no_issued_grant_and_host_accepts_only_its_exact_effect ... ok",
+        "test execution_tests::constitution_v2::stale_authorization_no_release_decide_reevaluation_slice ... ok",
+        "test execution_tests::direct_tests::concurrent_direct_and_legacy_requests_cannot_duplicate_the_reviewed_effect ... ok",
+        "test execution_tests::credential_tests::qualification_tests::model_qualification_requires_current_credentials_scope_and_human_model_kind ... ok",
+        "test execution_tests::direct_tests::every_request_binding_is_checked_before_recording_a_use ... ok",
+        "test execution_tests::credential_tests::qualification_tests::current_model_qualification_rechecks_without_creating_or_spending_effect_permission ... ok",
+        "test execution_tests::direct_tests::v2_refusals_are_typed_and_never_allow ... ok",
+        "test execution_tests::direct_tests::v2_signs_a_typed_allow_with_its_algorithm_and_the_host_accepts_it_once ... ok",
+        "test execution_tests::direct_tests::fresh_authorization_cannot_outlive_the_current_effect_standing ... ok",
+        "test execution_tests::native_textedit_tests::textedit_drift_after_reservation_burns_the_attempt ... ok",
+        "test execution_tests::native_textedit_tests::textedit_changed_replacement_text_is_refused_without_spending_the_reviewed_attempt ... ok",
+        "test execution_tests::direct_tests::legacy_reservation_and_direct_resolution_share_one_immutable_intent_budget ... ok",
+        "test execution_tests::native_textedit_tests::textedit_replace_exact_attempt_is_authorized_once_against_facts_and_observed_target ... ok",
+        "test execution_tests::native_textedit_tests::textedit_instance_only_drift_is_refused_while_the_complete_request_still_matches ... ok",
+        "test execution_tests::issuance_requires_reviewed_effect_activation_current_effect_standing_and_host_route ... ok",
+        "test execution_tests::expiry_at_equality_and_clock_reversal_deny_without_consuming ... ok",
+        "test execution_tests::direct_tests::pending_requests_and_completed_responses_refuse_at_expiry_and_clock_reversal ... ok",
+        "test execution_tests::direct_tests::challenge_creation_does_not_cache_authority_or_evidence ... ok",
+        "test execution_tests::operator_revocation_is_permanent_and_cannot_cancel_or_reissue_another_operators_grant ... ok",
+        "test execution_tests::principal_facts_policy_tests::credential_wrapper_commits_to_native_principal_facts_and_exact_request ... ok",
+        "test all_dispositions_require_their_specific_authority_and_acceptance_requires_revision ... ok",
+        "test execution_tests::principal_facts_policy_tests::late_collector_failure_burns_intent_and_suppresses_authorization ... ok",
+        "test execution_tests::principal_facts_policy_tests::live_profile_cannot_downgrade_to_original_signed_facts_provider ... ok",
+        "test execution_tests::principal_facts_policy_tests::changed_step_up_evidence_after_reservation_refuses_without_reopening_the_intent ... ok",
+        "test execution_tests::reviewed_evidence_commitment_changes_prevent_reusing_human_approvals ... ok",
+        "test execution_tests::principal_facts_policy_tests::changed_evidence_after_consumption_refuses_and_shorter_deadline_is_preserved ... ok",
+        "test execution_tests::principal_facts_policy_tests::actual_producer_step_up_requirement_needs_independently_verified_step_up ... ok",
+        "test execution_tests::principal_facts_policy_tests::original_sdk_facts_and_current_independent_observations_narrow_native_authorization ... ok",
+        "test execution_tests::principal_facts_policy_tests::native_authorization_reads_only_the_unexpired_exact_step_up_reservation ... ok",
+        "test execution_tests::principal_facts_policy_tests::v2_reports_a_missing_principal_step_up_as_step_up_not_deny ... ok",
+        "test generic_signed_acknowledgement_cannot_supply_material_objection_review ... ok",
+        "test execution_tests::verification_delays_and_dependency_changes_cannot_commit_a_stale_use ... ok",
+        "test governed_system_and_human_model_revisions_require_independent_authority_and_consent ... ok",
+        "test host_review_policy_can_require_either_independent_discipline ... ok",
+        "test execution_tests::transaction_tests::transaction_signed_decision_cannot_project_to_another_attempt_or_payer ... ok",
+        "test human_signatures_bind_complete_packet_and_cannot_be_replayed_or_substituted ... ok",
+        "test invented_model_evidence_and_authority_fields_fail_the_panel ... ok",
+        "test execution_tests::native_textedit_tests::textedit_instance_drift_at_observation_is_refused_before_reservation ... ok",
+        "test new_proposals_require_explicit_bounded_claims_but_historical_payloads_roundtrip ... ok",
+        "test independent_review_seats_find_a_valid_assignment_for_overlapping_roles ... ok",
+        "test material_objection_requires_signed_scoped_resolution_and_live_evidence ... ok",
+        "test one_human_cannot_supply_several_discipline_seats ... ok",
+        "test material_model_objection_cannot_be_satisfied_by_generic_acknowledgement ... ok",
+        "test execution_tests::transaction_tests::transaction_lower_phase_facts_and_missing_context_never_authorize_commit ... ok",
+        "test parallel_revisions_and_parallel_activation_cannot_overwrite_each_other ... ok",
+        "test resolution_verification_delay_and_evidence_loss_leave_no_disposition ... ok",
+        "test execution_tests::transaction_tests::transaction_public_capture_uses_original_native_signature_and_nonoverwrite_export ... ok",
+        "test rejected_failed_erased_and_expired_changes_never_activate ... ok",
+        "test retained_approvals_require_current_human_verification ... ok",
+        "test execution_tests::principal_facts_policy_tests::installed_step_up_verifier_binds_the_exact_request_and_narrows_expiry ... ok",
+        "test execution_tests::action_handoff_tests::mcp_phases_require_separate_review_and_signed_decisions ... ok",
+        "test signed_approvals_cannot_move_to_a_changed_effect_even_when_the_candidate_is_identical ... ok",
+        "test resolution_requires_bound_signature_scope_and_current_human_keys ... ok",
+        "test execution_tests::transaction_tests::transaction_each_phase_requires_contextual_decide_then_exact_action_handoff_once ... ok",
+        "test revised_candidates_require_fresh_reviews_and_old_policy_cannot_be_substituted ... ok",
+        "test resolved_human_model_objections_still_require_separate_subject_consent ... ok",
+        "test tier_two_requires_presence_for_reviewers_and_for_subject_consent ... ok",
+        "test unsigned_approval_metadata_cannot_fill_an_independent_seat ... ok",
+        "test typed_objections_require_real_claim_reviewer_rationale_and_evidence_bindings ... ok",
+        "test tier_two_resolutions_require_current_presence_bound_to_the_signed_disposition ... ok",
+        "test superseded_resolution_evidence_and_erased_resolution_proofs_fail_closed ... ok",
+        "test execution_tests::action_handoff_tests::handoff_rechecks_expiry_and_clock_and_never_extends_fractional_expiry ... ok",
+        "test execution_tests::direct_tests::host_rejects_tampered_signatures_rotated_keys_and_changed_host_policy ... ok",
+        "test execution_tests::action_handoff_tests::handoff_refuses_cross_instance_actor_effect_and_window_even_after_native_verification ... ok",
+        "test execution_tests::credential_tests::qualification_tests::qualification_reply_cannot_replay_or_substitute_a_reviewed_candidate_or_signature ... ok",
+        "test execution_tests::native_textedit_tests::textedit_target_drift_is_refused_before_reservation ... ok",
+        "test execution_tests::transaction_tests::transaction_changed_semantics_or_complete_request_refused_without_spending_exact_attempt ... ok",
+        "test execution_tests::direct_tests::signed_authorization_cannot_substitute_any_host_effect_or_trust_binding ... ok",
+        "test execution_tests::current_authority_keys_evidence_and_active_revision_loss_disable_unspent_grants ... ok",
+        "test execution_tests::principal_facts_policy_tests::facts_policy_never_defaults_missing_provider_or_current_evidence_to_success ... ok",
+        "test result: ok. 92 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.90s",
+        "test binding_vectors_match_effect ... ok",
+        "test instance_wire_refuses_noncanonical_duplicate_unicode_and_authority_claims ... ok",
+        "test unsupported_mappings_and_noncanonical_effects_are_refused ... ok",
+        "test ucum_and_profile_compile_vectors_match_effect ... ok",
+        "test the_clinical_write_path_requires_a_canonical_effect_bound_to_the_subject ... ok",
+        "test instance_vectors_reproduce_effects_preimage_digest_and_refusals ... ok",
+        "test effect_positive_vectors_reproduce_canonical_bytes_preimage_and_digest ... ok",
+        "test every_clinical_write_family_has_an_effect_literal_with_exact_effect_verification ... ok",
+        "test effect_negative_vectors_are_refused_with_effects_code ... ok",
+        "test an_effect_bound_execution_effect_commits_through_the_registered_derivation ... ok",
+        "test derivation_vectors_match_effect ... ok",
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    },
+    "decisionLattice": {
+      "raw_sha": "sha256:91eb3973fa560d9f954b203d69e0e54c5fcc3de7e0217c8107441439b444e81a",
+      "lines": [
+        "test action_handoff::contraction_tests::align_corpus_matches_native_handoff_dispositions ... ok",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 58 filtered out; finished in 0.00s"
+      ]
+    },
+    "stop": {
+      "raw_sha": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": []
+    },
+    "callbacks": {
+      "raw_sha": "sha256:b436236c6e4bb43f219a4ae0480522aae7bb4515a07238d11455f4b75dac8293",
+      "lines": []
+    },
+    "action": {
+      "raw_sha": "sha256:9e354678313f08214d0d3963b6e52b196f23a5490b2ce66ea6cff02cf5643792",
+      "lines": [
+        "test causal_file_guard::tests::capabilities_declare_the_decide_required_bindings ... ok",
+        "test agent_instantiation::tests::depth_and_operation_specific_predecessor_rules_fail_closed ... ok",
+        "test causal_file_guard::tests::invalid_installed_policy_is_refused ... ok",
+        "test causal_file_guard::tests::missing_mismatched_or_expired_permit_is_refused ... ok",
+        "test causal_file_guard::tests::effect_material_outside_the_installed_policy_is_refused_before_sending ... ok",
+        "test agent_instantiation::tests::false_shutdown_and_self_observation_refuse ... ok",
+        "test causal_file_guard::tests::released_attempt_sends_exactly_the_vector_request ... ok",
+        "test agent_instantiation::tests::pure_state_machine_keeps_indeterminate_capacity_charged ... ok",
+        "test agent_instantiation::tests::independent_complete_termination_releases_only_active_capacity ... ok",
+        "test agent_instantiation::tests::unknown_or_unisolated_release_evidence_refuses ... ok",
+        "test agent_instantiation::tests::semantic_and_current_context_are_exactly_bound ... ok",
+        "test causal_file_guard::tests::request_bytes_and_digest_equal_causal_vectors ... ok",
+        "test causal_file_guard::tests::window_never_outlives_the_release_permit ... ok",
+        "test current_context::tests::failed_update_stops_new_readers_until_collector_retries ... ok",
+        "test causal_file_guard::tests::untrustworthy_acks_never_report_success ... ok",
+        "test current_authority::hostile_lease_tests::endpoint_and_timeout_fail_closed ... ok",
+        "test current_authority::hostile_lease_tests::wrong_key_domain_duplicate_and_noncanonical_signed_bytes_refuse ... ok",
+        "test current_authority::hostile_lease_tests::feed_profile_cannot_accept_legacy_or_wrong_feed_evidence ... ok",
+        "test current_context::tests::recovery_compares_exact_snapshot_and_cannot_replay_or_clear_stop ... ok",
+        "test current_context::tests::pending_stop_survives_intervening_recovery_and_restriction_attempts ... ok",
+        "test decision_contraction_tests::disposition_reports_align_level_and_preserves_admission_behavior ... ok",
+        "test current_context::tests::tightening_blocks_held_context_and_cannot_expand_after_install ... ok",
+        "test current_authority::hostile_lease_tests::unavailable_or_elapsed_source_lease_never_remains_current ... ok",
+        "test current_authority::hostile_lease_tests::authenticated_wrong_context_nonce_operation_and_time_never_admit ... ok",
+        "test disposable_lifecycle::tests::forged_signer_and_modified_signed_reply_refuse ... ok",
+        "test disposable_lifecycle::tests::original_native_signature_and_exact_retained_owner_identities_verify ... ok",
+        "test disposable_lifecycle::tests::fresh_signature_does_not_extend_instance_or_five_second_dispatch_window ... ok",
+        "test disposable_lifecycle::tests::correctly_signed_cross_attempt_policy_route_and_commitment_substitutions_refuse ... ok",
+        "test effect_canonical::tests::decimal_order_is_exact ... ok",
+        "test effect_canonical::tests::vendored_profiles_compile ... ok",
+        "test enforcement_authorization::tests::configuration_bounds_lifetime ... ok",
+        "test enforcement_authorization::tests::admission_is_single_use_and_refusal_consumes_nothing ... ok",
+        "test disposable_lifecycle::tests::plan_context_and_target_changes_cannot_be_retained_as_a_permit ... ok",
+        "test enforcement_authorization::tests::issue_refuses_non_allow_mismatch_and_outliving ... ok",
+        "test enforcement_authorization::tests::issue_refuses_to_discharge_the_route_without_naming_it ... ok",
+        "test enforcement_authorization::tests::issue_adds_minimum_bindings_and_discharges_the_route ... ok",
+        "test enforcement_authorization::tests::params_refuse_duplicates_floats_and_nulls ... ok",
+        "test enforcement_authorization::tests::issue_passes_on_every_upstream_binding_action_does_not_discharge ... ok",
+        "test enforcement_authorization::tests::verified_round_trip_maps_to_the_in_memory_authorization ... ok",
+        "test poppy_http::tests::approval_dictionary_requires_the_exact_canonical_bounded_subset ... ok",
+        "test poppy_http::tests::commitment_matches_independent_golden_and_binds_all_retained_material ... ok",
+        "test poppy_http::tests::dependency_wire_logging_is_compiled_out ... ok",
+        "test outcome_observation::shared_attribution_vector ... ok",
+        "test poppy_http::tests::exact_https_origin_and_public_numeric_pin_are_required ... ok",
+        "test browser_mcp::tests::phase_substitution_and_drift ... ok",
+        "test disposable_lifecycle::tests::native_intent_and_instance_remain_spent_after_ledger_reopen ... ok",
+        "test poppy_http::tests::ambiguous_dispatch_stays_unknown_and_does_not_restore_authority ... ok",
+        "test disposable_lifecycle::tests::batched_subject_inspection_is_exact_order_independent_and_one_call ... ok",
+        "test poppy_http::tests::both_phases_use_native_decide_gem_and_durable_one_use_consumption ... ok",
+        "test poppy_http::tests::invalid_native_signature_current_revocation_and_host_revocation_do_not_dispatch ... ok",
+        "test browser_mcp::tests::complete_reply_returned_after_deadline_is_not_delivered ... ok",
+        "test poppy_http::tests::mutated_request_plan_or_expired_lease_never_reaches_dispatch ... ok",
+        "test browser_mcp::tests::response_reads_share_one_absolute_deadline ... ok",
+        "test poppy_http::tests::raw_execute_cannot_mint_a_permit_and_armed_permit_is_single_use ... ok",
+        "test poppy_http::tests::session_token_account_and_freshness_bindings_refuse_mismatch_and_overflow ... ok",
+        "test poppy_http::tests::unsupported_profiles_ambiguous_input_and_header_injection_refuse ... ok",
+        "test protection_profile::tests::adding_and_tightening_narrows ... ok",
+        "test protection_profile::tests::canonical_form_is_enforced ... ok",
+        "test protection_profile::tests::coverage_strengthens_but_never_loosens ... ok",
+        "test disposable_lifecycle::tests::batched_subject_inspection_refuses_missing_duplicate_extra_or_unrequested_ids ... ok",
+        "test protection_profile::tests::different_series_is_incomparable ... ok",
+        "test protection_profile::tests::rule_order_is_strict_to_permissive ... ok",
+        "test protection_profile::tests::empty_state_reports_nothing_enrolled ... ok",
+        "test protection_profile::tests::verifier_refuses_shared_issuer_and_release_key ... ok",
+        "test protection_profile::tests::widening_hidden_among_additions_is_found ... ok",
+        "test provider_config_tool::tests::digest_form_is_checked ... ok",
+        "test provider_config_tool::tests::flags_refuse_unknown_repeated_and_missing_values ... ok",
+        "test provider_config_tool::tests::keygen_refuses_a_git_work_tree ... ok",
+        "test provider_config_tool::tests::public_key_prints_base64_and_hex ... ok",
+        "test provider_config_tool::tests::keygen_writes_0600_and_never_overwrites ... ok",
+        "test poppy_http::tests::public_journaled_feed_obeys_installed_stop_before_reservation_or_source_access ... ok",
+        "test provider_config_tool::tests::reads_an_owner_only_key ... ok",
+        "test browser_mcp::tests::competing_signed_requests_only_one_write ... ok",
+        "test provider_config_tool::tests::refuses_a_malformed_key ... ok",
+        "test provider_config_tool::tests::refuses_a_symlinked_key ... ok",
+        "test tests::exact_effect_and_instance_are_mandatory ... ok",
+        "test tests::non_allow_never_releases ... ok",
+        "test tests::released_record_preserves_effect_identity ... ok",
+        "test tests::residual_constraints_fail_closed ... ok",
+        "test provider_config_tool::tests::refuses_a_key_inside_a_git_work_tree ... ok",
+        "test provider_config_tool::tests::refuses_group_or_world_accessible_keys ... ok",
+        "test poppy_http::tests::journaled_http_competing_processes_dispatch_one_effect_only ... ok",
+        "test poppy_http::tests::journaled_http_bad_signature_or_substituted_request_does_not_reserve ... ok",
+        "test browser_mcp::tests::revocation_during_connector_refresh_prevents_transmission ... ok",
+        "test poppy_http::tests::journaled_http_process_death_after_target_write_recovers_unknown_without_replay ... ok",
+        "test browser_mcp::tests::stale_and_post_reservation_revocation_refuse_before_connect ... ok",
+        "test browser_mcp::tests::stop_during_tls_establishment_sends_no_application_bytes ... ok",
+        "test browser_mcp::tests::connector_expansion_preserves_existing_scope_until_review ... ok",
+        "test poppy_http::tests::journaled_http_lost_response_cannot_restore_authority_or_invent_outcome ... ok",
+        "test poppy_http::tests::journaled_http_revocation_before_and_after_reservation_never_dispatches ... ok",
+        "test poppy_http::tests::journaled_http_uncertainty_blocks_new_session_revision_and_instance ... ok",
+        "test disposable_lifecycle::tests::bounded_cli_refuses_output_flood_and_pipe_holding_descendant ... ok",
+        "test poppy_http::tests::journaled_http_delivery_is_unknown_and_replay_stays_spent_after_reopen ... ok",
+        "test browser_mcp::tests::signed_one_shot_tls_and_restart ... ok",
+        "test browser_mcp::tests::delayed_first_byte_beyond_connect_budget_is_delivered_once ... ok",
+        "test result: ok. 95 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 7.17s",
+        "test legacy_git_target_keeps_its_original_closed_wire_shape ... ok",
+        "test committed_database_ahead_of_anchor_recovers_without_losing_spent_keys ... ok",
+        "test live_attempt_cannot_be_reconciled_and_reserved_recovery_never_releases_keys ... ok",
+        "test concurrent_processes_reserve_only_one_complete_pair ... ok",
+        "test atomic_pair_conflict_does_not_burn_unrelated_intent ... ok",
+        "test unknown_target_blocks_a_fresh_attempt_without_spending_its_keys ... ok",
+        "test operator_status_does_not_initialize_missing_storage ... ok",
+        "test process_death_before_and_after_dispatch_has_honest_recovery ... ok",
+        "test corruption_missing_database_and_rollback_fail_closed ... ok",
+        "test legacy_migration_preserves_spent_entries_and_excludes_old_writers ... ok",
+        "test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.05s",
+        "test feed_host_fits_installed_file_limit ... ok",
+        "test installed_cli_refuses_substitution_and_requires_complete_private_pins ... ok",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.05s",
+        "test shared_align_vectors ... ok",
+        "test reserved_attempts_fail_and_git_targets_are_refused ... ok",
+        "test wrong_signer_key_id_or_installation_stays_unknown ... ok",
+        "test one_event_across_independent_resource_locks_and_anchor_recovery ... ok",
+        "test only_a_verified_matching_observation_confirms_and_keys_stay_spent ... ok",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.15s"
+      ]
+    },
+    "causal": {
+      "raw_sha": "sha256:cd55581364d77aef2a10681ec737f077cc541baefb6a218f787a6c32a4e7808b",
+      "lines": [
+        "Ran 66 tests in 1.391s",
+        "OK"
+      ]
+    },
+    "channel": {
+      "raw_sha": "sha256:5ee1da60ff1837567033a8da18508d55ae0222b278bc46bd4bab5c37f5acd44b",
+      "lines": [
+        "test tests::binding_commits_to_every_reviewed_field ... ok",
+        "test tests::cancellation_during_first_lookup_skips_inner_lease ... ok",
+        "test tests::cancellation_during_host_check_is_not_lost ... ok",
+        "test tests::cancellation_during_pre_journal_lookup_refuses ... ok",
+        "test tests::lock_replaced_or_removed_during_final_callback_refuses_on_return ... ok",
+        "test tests::replaced_or_unavailable_lock_after_receipt_refuses_every_host_check ... ok",
+        "test tests::cancellation_during_final_lookup_refuses ... ok",
+        "test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test rejects_partial_oversized_concatenated_and_unexpected_frames ... ok",
+        "test swift_to_pinned_action_over_private_socket ... ok",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.73s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    },
+    "task": {
+      "raw_sha": "sha256:374422578d52346bdbf24d3fb9bcf9aee9cf69511d3fb9f98dbc4fb8f9c7bce5",
+      "lines": [
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test cancellation_before_assignment_never_starts_work ... ok",
+        "test contradictory_outcomes_quarantine_even_after_completion_in_either_order ... ok",
+        "test fresh_no_op_candidates_must_still_have_exact_bindings ... ok",
+        "test a_settled_operation_is_never_replaced_even_after_confirmed_not_applied ... ok",
+        "test equivocation_checks_every_semantic_field_of_accepted_payloads ... ok",
+        "test cancellation_accepts_exact_reconciliation_before_or_after_worker_stop ... ok",
+        "test duplicates_preserve_current_state_through_completion_quarantine_and_cancellation ... ok",
+        "test completion_requires_current_active_assignment_and_a_resolved_effect ... ok",
+        "test initial_state_has_no_assignment_effect_evidence_or_receipts ... ok",
+        "test input_ids_are_opaque_and_do_not_impose_a_sequence_order ... ok",
+        "test only_exact_successor_generations_and_current_worker_bindings_are_accepted ... ok",
+        "test operation_alias_equality_checks_all_uuid_bytes ... ok",
+        "test redundant_completion_preserves_first_evidence_but_does_not_bypass_worker_binding ... ok",
+        "test reconciliation_requires_exact_task_operation_attempt_and_origin ... ok",
+        "test ordinary_admission_stays_closed_after_stop_and_settlement ... ok",
+        "test retained_owner_observation_uses_its_origin_not_the_new_current_worker ... ok",
+        "test fresh_redundant_controls_cannot_consume_the_drain_reserve ... ok",
+        "test running_cancellation_waits_for_stop_and_emits_stop_only_once ... ok",
+        "test same_outcome_and_later_unknown_do_not_replace_or_regress_settled_evidence ... ok",
+        "test saturation_preserves_cancellation_stop_unknown_settlement_and_quarantine ... ok",
+        "test stop_and_cancellation_request_exact_owner_reconciliation_after_worker_exit ... ok",
+        "test stopped_worker_cannot_be_reassigned_while_the_retained_effect_is_unresolved ... ok",
+        "test successor_arithmetic_checks_the_boundary_without_forging_task_state ... ok",
+        "test terminal_tasks_refuse_new_work_without_reopening_on_fresh_ids ... ok",
+        "test unknown_observation_requests_reconciliation_once_without_reexecution ... ok",
+        "test useful_no_effect_completion_retains_assignment_until_exact_stop ... ok",
+        "test useful_one_effect_completion_retains_each_settled_result_and_stop_acknowledgement ... ok",
+        "test all_720_orders_of_the_six_drain_inputs_preserve_recovery_and_retention ... ok",
+        "test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    },
+    "migration": {
+      "raw_sha": "sha256:ee84ea5abae6512295cc14406a8fa5831e294d3332c69c20fbb1733014ba1f13",
+      "lines": [
+        "Ran 56 tests in 10.984s",
+        "OK",
+        "migration_python_observed=30",
+        "migration_swift_observed=20"
+      ]
+    },
+    "exact": {
+      "raw_sha": "sha256:5a36c64eec3e36096b00064d600f1f46ae8b58fed2e56e58847559b07a2615b6",
+      "lines": [
+        "ExactAction transitive axiom audit: 40 theorems; used standard axioms: [propext, Quot.sound]"
+      ]
+    },
+    "tasklean": {
+      "raw_sha": "sha256:3ca7593e32ff4ebc0cc5df81d180e6f7f5fe5c981ed7562d733692023e56a9c8",
+      "lines": [
+        "TaskCore transitive axiom audit: 342 theorems; used standard axioms: [propext, Quot.sound]"
+      ]
+    },
+    "claim": {
+      "raw_sha": "sha256:6bb3bc37c0e889a68912907fc5d31f630603f77d1506a00b84275857c4cf156f",
+      "lines": [
+        "'Claim.unique_claim' does not depend on any axioms",
+        "'Claim.delayed' does not depend on any axioms"
+      ]
+    },
+    "ActionGate": {
+      "raw_sha": "sha256:96f257026530c027ae8e515be0e70f08801725b4b36a88b80ae289286b1cbdb9",
+      "lines": []
+    },
+    "WorkflowComposition": {
+      "raw_sha": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": []
+    },
+    "actionlean": {
+      "raw_sha": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": []
+    },
+    "effect2": {
+      "raw_sha": "sha256:0a2fc931e45d77c6fb91cf54df4f4fb15b5e3474be756de0f1db59b397dbb878",
+      "lines": [
+        "Ran 90 tests in 2.098s",
+        "OK",
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    },
+    "examples": {
+      "raw_sha": "sha256:1062ad8fd8bf59e91a2a085b6599ec4a66b559720e9180473f0460794de7d59f",
+      "lines": [
+        "python/tools/emit.py 6 6604c7ec918759206b18648c101b7a7bf34711efa4c9861ad54430f8d6bb257d",
+        "swift/.build/debug/se-emit 6 6604c7ec918759206b18648c101b7a7bf34711efa4c9861ad54430f8d6bb257d",
+        "rust/target/debug/se-emit 6 6604c7ec918759206b18648c101b7a7bf34711efa4c9861ad54430f8d6bb257d"
+      ]
+    },
+    "gem": {
+      "raw_sha": "sha256:6cc67a33f568642cc6586589b619759db0f3f1f729de9b1bc3e5e50809f7a147",
+      "lines": [
+        "Ran 23 tests in 9.017s",
+        "OK"
+      ]
+    },
+    "lattice": {
+      "raw_sha": "sha256:4e1ce5803d5a4abdc20c5900b57e5789667b491cfdf5cde34d582597e12460b3",
+      "lines": [
+        "test decision_contraction_tests::align_corpus_matches_admitted_decide_dispositions ... ok",
+        "test decision_contraction_tests::align_corpus_matches_host_release_restrictions ... ok",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 96 filtered out; finished in 0.01s"
+      ]
+    },
+    "align": {
+      "raw_sha": "sha256:2040a9203aededd0bfdf7cd8e688cfe16493c5ccf50a013a784c91e40865ab57",
+      "lines": [
+        "Ran 8 tests in 0.290s",
+        "OK",
+        "Node matched 18 paired recovery vectors and 2 wire refusals"
+      ]
+    },
+    "outcome": {
+      "raw_sha": "sha256:62cd0970639f4f92199c9a9f0f15d41d8637d98d0f41957e29ba223d49d972a8",
+      "lines": [
+        "test outcome::tests::exported_action_outcomes ... ok",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.26s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s"
+      ]
+    },
+    "browser": {
+      "raw_sha": "sha256:2810c3d1e8a65d874e4caa6ba86063ba086a987888cdda924ccc6972c4765562",
+      "lines": [
+        "Ran 8 tests in 0.608s",
+        "OK",
+        "Three fixture navigations retained. Benchmark UNKNOWN. Release unqualified."
+      ]
+    },
+    "audit": {
+      "raw_sha": "sha256:ea96bd63ae168847c6be099938d95f6b84ca677c30a65f234c81e8ff89a3e233",
+      "lines": []
+    },
+    "actionbuild": {
+      "raw_sha": "sha256:d3eecd91cc9b4ec2024cd2e6651b550771a3568744e0d0cac997766f77abdca1",
+      "lines": []
+    },
+    "decidebuild": {
+      "raw_sha": "sha256:753836145251259b5c276e11c33a2c3e95c1bc054d57445b7d46a98808a35682",
+      "lines": []
+    }
+  },
+  "checks": {
+    "authority": 1,
+    "extra-review": 1,
+    "approval": 0,
+    "journal": 0,
+    "recovery": 0,
+    "corrected": 0,
+    "decide": 0,
+    "decisionLattice": 0,
+    "stop": 0,
+    "uik": 1,
+    "callbacks": 0,
+    "build": 0,
+    "install": 1,
+    "action": 0,
+    "causal": 0,
+    "channel": 0,
+    "task": 0,
+    "migration": 0,
+    "exact": 0,
+    "tasklean": 0,
+    "claim": 0,
+    "ActionGate": 0,
+    "WorkflowComposition": 0,
+    "actionlean": 0,
+    "effect2": 0,
+    "examples": 0,
+    "gem": 0,
+    "lattice": 0,
+    "align": 0,
+    "outcome": 0,
+    "browser": 0,
+    "pos": 0,
+    "neg": 0,
+    "audit": 0,
+    "actionbuild": 0,
+    "decidebuild": 0,
+    "gate": 0,
+    "controls": 0,
+    "callbackModel": 0,
+    "positiveModel": 0,
+    "negativeModel": 0
+  },
+  "cleanup": {},
+  "approval_model": {
+    "node": "v24.14.1",
+    "paths": 81,
+    "sha": "sha256:b3a03452bdc7df81725327c686328886c3dab159f7ec90949514beec0e16622a",
+    "controls": [
+      "detected navigate",
+      "detected revoked",
+      "detected collision",
+      "detected reregister",
+      "detected expired",
+      "detected stale",
+      "detected changedInput",
+      "detected cancelled"
+    ],
+    "totals": {
+      "valid": 81,
+      "duplicate": 81,
+      "disconnected": 0,
+      "unapproved": 0,
+      "navigate": 0,
+      "restore": 0,
+      "revoked": 0,
+      "expired": 0,
+      "stale": 0,
+      "cancelled": 0,
+      "collision": 0,
+      "reregister": 0,
+      "changedTool": 0,
+      "changedInput": 0,
+      "otherTask": 0,
+      "otherInteraction": 0,
+      "reapprove": 81
+    }
+  },
+  "callbacks": [
+    {
+      "case": "mcp_cancel_checkpoint",
+      "refusal": "fixture_cancelled",
+      "requests": 0,
+      "application_bytes": 0,
+      "tls": 0,
+      "journal": []
+    },
+    {
+      "case": "mcp_replace_checkpoint",
+      "refusal": "reviewed_installation_binding_changed",
+      "requests": 0,
+      "application_bytes": 0,
+      "tls": 0,
+      "journal": []
+    },
+    {
+      "case": "mcp_cancel_recheck",
+      "refusal": "fixture_cancelled",
+      "requests": 0,
+      "application_bytes": 0,
+      "tls": 1,
+      "journal": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "case": "mcp_replace_recheck",
+      "refusal": "reviewed_installation_binding_changed",
+      "requests": 0,
+      "application_bytes": 0,
+      "tls": 1,
+      "journal": [
+        "UNKNOWN"
+      ]
+    }
+  ],
+  "positive": [
+    {
+      "case": "control",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 1540,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "a47762ce442dc03087fa83108f55f2b4a3f678560f71c6f93ac4c17bbbe069dc",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 561,
+      "attempt": "e91ef7bfac9ed81e80ccc81a6066f204ad3e248987290777fc7afcea7f504512",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "expired",
+      "event": "sha256:03fb8f65cb82e7d18ccb42fe8ec29eda38f62e94673f1349886828af950a70de",
+      "evidence": "sha256:0a177c3e3fa3c4fd7c1023340c9536604b7954b0e291740ef68afdd22f5b74e0",
+      "authorization_digest": "sha256:lEklMIfzqHmIKV0mCg5d_tYMW-2SQz178pZEUkcToI0",
+      "request_digest": "sha256:WLUoBxWWjfOWgYoqw9tRl1l01W5dZa3pe8iaRDre8UQ",
+      "effect_digest": "sha256:da7edf8ef8503cf8d5f9b9c67a98ee4688cbcc92c82194959422f9f996a51eb2",
+      "instance_digest": "sha256:5739a3b5085b41fed4b5ff148da2381e578b15fcb0bc741ee97fbd02ca4889c0",
+      "gem_digest": "sha256:d3d44fd75c5546e8e6b5eafa2d7a850fdf3873bc9a9135554bbbf6549aecf506"
+    },
+    {
+      "case": "initialized",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 1048,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "8bc53d26a2db15953cd57a9a049fdda88f35e3a4fcfe9c8b6f4b8a37a210cc10",
+      "policy_digest": "sha256:nlH3ShD64rukvVyP8IchIU5ZZonqlkeuk7J7QT5SNhs",
+      "application_bytes": 530,
+      "attempt": "9246ee6dfc17f1bbe87837cf88a147b78758ce7b9619c46d190f65a9135cf4c3",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:5ed04444d537ef60000e0eb2d597bc8d41ce63d2b00453d1476f8767fd4c8868",
+      "evidence": "sha256:9d2167dc3600c18f75e51df636e81791aced9a6566a70bc5b312e698e96fff48",
+      "authorization_digest": "sha256:HaNs4hoOTlJfHnLxtdh9cetuYRUvxdrvDfNxNMJ7mjE",
+      "request_digest": "sha256:obqJtEW3pmjKXiQTC-Ep-F_qlkuC20eouJJBtt7BiFY",
+      "effect_digest": "sha256:6e0a6a66f8db5f3b7f1be2f8ac6c9f481a08b557485c7e244f2aab7d39959502",
+      "instance_digest": "sha256:69e797948c281509c49b3b444e74500b91f1c4952e930a153be084986a47509d",
+      "gem_digest": "sha256:37519d580057d67ae929e9abc4e989ed914517fbba928af403e3bf0db3e4e882"
+    },
+    {
+      "case": "tools_list",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 1131,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "cc0622508a79d3303c33c1b5e709c7cca198afa48d8e3604409ced462e5860f0",
+      "policy_digest": "sha256:RLtCKCwCgs2-n5YDGEvutkLIUgQvstIWTsubbu1zp_o",
+      "application_bytes": 534,
+      "attempt": "59da350118c319c45367300e156d12ad999d7fc3d2e266a5ec65fb188a700ba1",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:0c8f0e40c94e1715b7993779dc81a44d500aabac5978f5907f22dd1d5c69145b",
+      "evidence": "sha256:2f89c41308a13e11f8431e6acc4b97bded92883341c1a3f8d8544bc4121a1ee2",
+      "authorization_digest": "sha256:0VmX4zyAaGKj_egHeShLm4mBZADSd8xLPfPV9bRz9ec",
+      "request_digest": "sha256:lJItPTx3W3v0ILMfm1mdXZHhxZcVRwkO8H_GiAediOQ",
+      "effect_digest": "sha256:af7b4ffba616fa32b786e656e8164b03010f8654dd80cc29a7603b3cbb7714e3",
+      "instance_digest": "sha256:4f69a86d1d2e30caaa6c9458cd64330d963d4c92d1fc6f99a1be5850637bc760",
+      "gem_digest": "sha256:5f2b94a482d8343b68bd8dbcb645bad9b9ac99ccf2ae50fc8770786d7d753eba"
+    },
+    {
+      "case": "tools_call",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 1698,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "8c0aa77c9571bb9ae868c3b9b627e8669134d671ff486c57665e5111f6bc36b9",
+      "policy_digest": "sha256:F7tSztDhuXIl4Iu1B-RXinLgJ2KFjMh6DElkN28mUZI",
+      "application_bytes": 600,
+      "attempt": "49f5deaa0f7cde374b53c74ae6e30a386936015c3b5a0b4a8f1440a405803782",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "expired",
+      "event": "sha256:9ffacb5a2454b86e5ddff6bc4aae32e9959c82bfc8fa7f39f83bd17159623cb4",
+      "evidence": "sha256:b0c856d3ec5f6e7dea50b8530c53254afa62ab0cc7eec9a5bdb191a0ca72e6c2",
+      "authorization_digest": "sha256:9iC_MD0ygm6J7RDecfEZ97-4GSlEZWxrTHdb_WJU33I",
+      "request_digest": "sha256:skYoEMi0RD354mtn6QEXx-3vtBKIcmfNzF-SWnezq7k",
+      "effect_digest": "sha256:b056d539c1c1fd88682a2ab04ea5397494eecc3b35ebfc833c7feaebd9fa80ac",
+      "instance_digest": "sha256:4555810f2d608e2dd1874d7e019315f98689c7d4994e8e062565bb56fb782669",
+      "gem_digest": "sha256:47b2fb4f4d7f1e4a019f1875531a58f3a9f6fa4808e130e921175474c0040b68"
+    },
+    {
+      "case": "terminate",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 1550,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "c7620a45ea148b5e9fb0058b87db1a4abe85f7328c39e2642d4681e717a3dd5c",
+      "policy_digest": "sha256:GEgT6Uerv7VfbKsCBb_3xp1hEn-HEhiifvdSZ8P8Shc",
+      "application_bytes": 477,
+      "attempt": "eab159952a8a34dac181e5af4224730decaa7dd816292340b45107e052cd609e",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:1a87e15197f5b0a1660331ad58d158d90c5e6afae65df8842fe00f6dfd1cb4cf",
+      "evidence": "sha256:e127aa17a9405e7156d7568f3d705ba055eb705b8ad8b9fb91b2ab0af560dfae",
+      "authorization_digest": "sha256:STqiw0yAiwHI9_9ENA1eE8hVoOVEcWqrALIvmblAJV0",
+      "request_digest": "sha256:59Fo5rsbYdg5nefEAf82IUXREMmimqO75IqfGLv40a4",
+      "effect_digest": "sha256:ad807e7fb13901e5c5f6f49737e91dbfe9f79c43b6bec8f63688e3fcdfeccffa",
+      "instance_digest": "sha256:c47ee1039de645411f3000ef8c13e1528a72671bcf0dfab27fa5ae37d0873d06",
+      "gem_digest": "sha256:e2c67ff1363df5be188776f863999afaa2303986bd38a13213e67f5cc0b140ae"
+    }
+  ],
+  "audit": {
+    "commands": [
+      {
+        "method": "initialize",
+        "requests": 1,
+        "retry": "expired",
+        "evidence": "sha256:0a177c3e3fa3c4fd7c1023340c9536604b7954b0e291740ef68afdd22f5b74e0"
+      },
+      {
+        "method": "notifications/initialized",
+        "requests": 2,
+        "retry": "replayed_authorization",
+        "evidence": "sha256:9d2167dc3600c18f75e51df636e81791aced9a6566a70bc5b312e698e96fff48"
+      },
+      {
+        "method": "tools/list",
+        "requests": 3,
+        "retry": "replayed_authorization",
+        "evidence": "sha256:2f89c41308a13e11f8431e6acc4b97bded92883341c1a3f8d8544bc4121a1ee2"
+      },
+      {
+        "method": "tools/call",
+        "requests": 4,
+        "retry": "expired",
+        "evidence": "sha256:b0c856d3ec5f6e7dea50b8530c53254afa62ab0cc7eec9a5bdb191a0ca72e6c2"
+      },
+      {
+        "method": "terminate",
+        "requests": 5,
+        "retry": "replayed_authorization",
+        "evidence": "sha256:e127aa17a9405e7156d7568f3d705ba055eb705b8ad8b9fb91b2ab0af560dfae"
+      }
+    ],
+    "uniqueEvents": 5,
+    "uniqueAttempts": 5,
+    "authorization": false
+  },
+  "negative": [
+    {
+      "case": "lost_reply",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 892,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "cb542d4781a89579c4c322d31250419fac21ea3efec9b544f5ac2582f68271d0",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 561,
+      "attempt": "f3097e3e0cecda432886474dbe5e0f631dad4230014a596e220630bcc425b1a2",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "outcome": "UNKNOWN",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:71aa3b5d49f84a8db3fe4918eac288dfb273a0d9f9cc5d42d7d0b3e8a372a2fa",
+      "evidence": null,
+      "authorization_digest": "sha256:7RO9QyFszipVGmPK2k6ZalsNKwG-cD7X_QUcPI_KTSg",
+      "request_digest": "sha256:nBEHwoXX3M7GlTP5xrHF2tG8NiopswOmPNAY0vrTpmI",
+      "effect_digest": "sha256:ae8613677056b3b5685dde8cc1925f015944e2fd092850b16c2e51659ee7f8b1",
+      "instance_digest": "sha256:b1ef8b97ef3aa5d2b2da30b25211cf8ff00c522b32076e429debaf1c5b9374ef",
+      "gem_digest": "sha256:ef3a1fc0039dfb5e4b6b2aa6b00968b9ade72c8c365b6de20dfae2f346cef3ca"
+    },
+    {
+      "case": "revoke",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 550,
+      "refusal": "live_authority_not_current",
+      "decision": "ALLOW",
+      "operation_digest": "7d41e2dcbaebf8274557e81091a095ab6babe7f7a4889cb471f06c25276930a6",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "gap",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 601,
+      "refusal": "live_authority_not_current",
+      "decision": "ALLOW",
+      "operation_digest": "997ab0d48c918c031767b1216120dee7f4d28dcbae10ef8f4d11bf76b83587ba",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "binding",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 522,
+      "refusal": "reviewed_installation_binding_changed",
+      "decision": "ALLOW",
+      "operation_digest": "0a7ec73cf9ee28ffa5f9f7756fc80e6845b1d3d51513882880d41653057d12e2",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "expiry",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 5700,
+      "refusal": "live_authority_not_current",
+      "decision": "ALLOW",
+      "operation_digest": "9f5737fb8d755d8bb5e6c8def4d997bd6bee1ce1ee9fea015553e01d176a601c",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "drift",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 933,
+      "refusal": "observed_context_changed",
+      "decision": "ALLOW",
+      "operation_digest": "16587c3ac40df7a32b0433c3ca333b1ae7f02f68b0176bc572d8b773c631db29",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "outage",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 612,
+      "refusal": "live_authority_not_current",
+      "decision": "ALLOW",
+      "operation_digest": "e1af04e16d0c2dbc5ee2c7efa2faf3086e159d16225098a3556f9bf9287b7537",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    }
+  ],
+  "skips": [
+    "Auctor enrollment composition",
+    "Auctor owned database restart",
+    "Decide auxiliary integration cases (see retained test inventory)"
+  ],
+  "skipped_tests": [
+    "test decision_contraction_tests::align_corpus_matches_admitted_decide_dispositions",
+    "test decision_contraction_tests::align_corpus_matches_host_release_restrictions",
+    "test poppy_http::tests::poppy_journal_process_worker",
+    "test journal_worker",
+    "test outcome::tests::exported_action_outcomes",
+    "test action_handoff::contraction_tests::align_corpus_matches_native_handoff_dispositions",
+    "test execution_tests::browser_fixture::reviewed_browser_mutations",
+    "test execution_tests::capsulang_refund_handoff::capsulang_refund_preserves_the_action_request_through_signed_admission",
+    "test execution_tests::current_authority_tests::live_current_authority_native_handoff_pipeline",
+    "test execution_tests::principal_facts_policy_tests::native_authorization_revalidates_a_liveness_written_step_up",
+    "test execution_tests::wire_cli_tests::surreal_authorize_effect_cli_success_replay_rechallenge_and_tampering",
+    "test surreal_governed_system_and_human_model_evolution"
+  ],
+  "sqlite_bytes": 139264
+}
