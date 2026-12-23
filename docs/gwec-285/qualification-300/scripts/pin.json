@@ -16,7 +16,8 @@
     "== Agent-lifecycle cross-language reports",
     "== Agent-lifecycle byte identity",
     "== Browser MCP lifecycle reports against independent expected bytes",
-    "== Browser fixture document reports against independent expected bytes"
+    "== Browser fixture document reports against independent expected bytes",
+    "== Independent initialize and missing dimension examples"
   ],
   "sourceRevision": "40372c7c98b70cdf9d829997b59eb545b10f8a5c",
   "corpora": {

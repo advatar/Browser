@@ -100,3 +100,12 @@ def callbacks(root):
                 assert len(live['connections'])==1 and live['connections'][0]['tls_established']
             rows.append(dict(case=case,refusal=release['refusal'],requests=0,application_bytes=0,tls=len(live['connections']),journal=[r['state'] for r in release['journal']]))
     return rows
+
+def evidence_by_requirement(obs):
+    observed={r['case']:r['outcome'] for r in obs.get('negative',[])}
+    if 'positive' in obs:
+        observed['positive']='five distinct confirmations and zero retry traffic'
+        observed['retry_reasons']=', '.join(r['retry'] for r in obs['positive'])
+        if len(obs['positive'])==5 and all(r['retry']=='replayed_authorization' for r in obs['positive']):
+            observed['replay']='five spent authorizations refused without receiver traffic'
+    return observed

@@ -4,7 +4,8 @@ from gate import load,sha,verify,pin
 if not __debug__:raise SystemExit(2)
 p=Path(sys.argv[1])
 m=load(p/'qualification.json')
-assert m['programme']=='GWEC' and m['qualification_version']=='local-300/1'
+assert m['programme']=='GWEC' and m['qualification_version']=='local-301/1'
+assert m['evaluator_digests']=={f.name:sha(f) for f in Path(__file__).parent.iterdir() if f.is_file() and f.suffix in ('.py','.rs','.json','.lean','.sh')}
 assert m['overall_verdict']=='NOT QUALIFIED' and m['release_eligible'] is False
 assert datetime.datetime.fromisoformat(m['started_at'])<=datetime.datetime.fromisoformat(m['completed_at'])
 assert m['repositories']==load(Path(__file__).resolve().parents[1]/'revisions.json')
@@ -14,7 +15,8 @@ assert m['requirements']==load(p/'requirements.json')
 assert len(m['requirements'])==len({r['id'] for r in m['requirements']})==65
 assert [r['id'] for r in m['scenarios']]==[f'{g}{i:02}' for g,n in [('K',24),('G',18)] for i in range(1,n+1)]
 assert m['blockers'] and m['limitations'] and m['mandatory_checks']
-assert all(sha(p/k)==v for k,v in m['evidence'].items())
+from assurance import check
+check(p,m)
 for r in m['requirements']+m['mandatory_checks']+m['scenarios']:
     assert r['verdict'] in {'PASS','FAIL','NOT QUALIFIED','INDETERMINATE','BLOCKED'}
     if r['verdict']=='PASS':assert (r['exit']==0 if 'exit' in r else r['observed'] and (p/r['evidence']).is_file())

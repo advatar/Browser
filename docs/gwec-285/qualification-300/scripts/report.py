@@ -1,6 +1,6 @@
-import os,json,sys,datetime,re,math,shutil,subprocess
+import json,sys,datetime,re,math,shutil,subprocess
 from pathlib import Path as P
-import gate,model,coverage
+import gate,model,coverage,partial
 if not __debug__:raise SystemExit(2)
 q=P(__file__).resolve().parents[1]
 d,out=map(P,sys.argv[1:])
@@ -24,20 +24,29 @@ put('environment.json',env)
 put('revisions.json',revs)
 (out/'evidence').mkdir(exist_ok=True)
 (out/'results').mkdir(exist_ok=True)
-checks={k:code(k) for k in 'decide decisionLattice stop uik callbacks build install action causal channel task migration exact tasklean claim ActionGate WorkflowComposition actionlean effect2 examples gem lattice align outcome browser pos neg audit actionbuild decidebuild'.split()}
-log=read(d/'effect2')
+checks={k:code(k) for k in 'authority extra-review approval journal recovery corrected decide decisionLattice stop uik callbacks build install action causal channel task migration exact tasklean claim ActionGate WorkflowComposition actionlean effect2 examples gem lattice align outcome browser pos neg audit actionbuild decidebuild'.split()}
+rawlog=d/'combined.log'
+log=read(d/'effect2')+'\n'+gate.pin['steps'][-1]+'\n'+read(d/'examples') if checks['examples'] is not None else read(d/'effect2')
+rawlog.write_text(log)
+gate_exit=checks['examples'] if checks['effect2']==0 else checks['effect2']
 if (d/'eff2').exists() and out!=q:shutil.copytree(d/'eff2',out/'evidence/effect',dirs_exist_ok=True)
-filtered='\n'.join(l for l in log.splitlines() if re.search(r'^== |^PASS:|^Ran |^OK$|Executed 19 tests|^test result:',l))+'\n'
+filtered='\n'.join(l for l in log.splitlines() if re.search(r'^(?:swift|python|rust)/.* 6 [0-9a-f]{64}$|^== |^PASS:|^Ran |^OK$|Executed 19 tests|^test result:',l))+'\n'
 (out/'evidence/effect.log').write_text(filtered)
-raw=gate.evaluate(d/'eff2',d/'effect2',checks['effect2'],d/'rawgate')
-checks['gate']=gate.evaluate(out/'evidence/effect',out/'evidence/effect.log',checks['effect2'],out/'EFFECT-RELEASE-GATE') or raw
+raw=gate.evaluate(d/'eff2',rawlog,gate_exit,d/'rawgate')
+checks['gate']=gate.evaluate(out/'evidence/effect',out/'evidence/effect.log',gate_exit,out/'EFFECT-RELEASE-GATE') or raw
 checks['controls']=subprocess.run([sys.executable,q/'scripts/test_controls.py','-v'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT).returncode
 il=read(d/'install3')
 install=[json.loads(line) for line in il.splitlines() if line.startswith('{')]
 split='reason=state_root_split' in il
 s=[x for x in install if 'sample' in x]
 proofs=['exact','tasklean','claim','ActionGate','WorkflowComposition','actionlean']
-obs={'installed':install,'managed_refusal':'state_root_split' if split else None,'sessions':{},'summaries':{},'checks':checks}
+obs={'readback':partial.readback(d),'installed':install,'managed_refusal':'state_root_split' if split else None,'sessions':{},'summaries':{},'checks':checks}
+obs['cleanup']={f.stem:gate.load(f) for f in d.glob('*.cleanup') if f.stat().st_size}
+if checks['approval']==0:
+    data=gate.load(d/'approval.json')
+    obs['approval_model']=dict(node=data['node'],paths=len(data['results']),sha=gate.sha(d/'approval.json'),
+        controls=[l for l in read(d/'approval.log').splitlines() if l.startswith('detected ')],
+        totals={k:sum(r['counts'][k] for r in data['results']) for k in data['results'][0]['counts']})
 for k in checks:
     p=d/k
     if not p.is_file():continue
@@ -73,8 +82,7 @@ obs['skipped_tests']=[l.split(' ...')[0] for k in ('action','channel','decide') 
 obs['sessions']['uik_audit_exit']=checks['uik']
 if (d/'positive/feed-mcp_control/ledger/execution.sqlite3').exists():obs['sqlite_bytes']=(d/'positive/feed-mcp_control/ledger/execution.sqlite3').stat().st_size
 put('results/observations.json',obs)
-observed={x['case']:x['outcome'] for x in obs.get('negative',[])}
-if 'positive' in obs:observed['positive']='five distinct confirmations and zero retry traffic'
+observed=model.evidence_by_requirement(obs)
 rs=coverage.rows(revs,checks,observed,install)
 put('requirements.json',rs)
 coverage_summary=dict(identified=len(rs),exercised=sum(x['observed']!=None for x in rs),independently_verified=sum(x['independent'] for x in rs),installed=sum(x['scope']=='installed' for x in rs),integrated=0,partial_composition=sum(x['scope']=='composition' for x in rs),formal=sum(x['scope']=='formal' for x in rs),blocked=sum(x['verdict']=='BLOCKED' for x in rs),insufficient=sum(x['verdict']!='PASS' for x in rs))
@@ -86,7 +94,9 @@ for r in rs[:42]:
 for scenario in scenarios:
     scenario['expected_decision_execution_and_effect']=scenario['expected']
     scenario['evidence_status']='observed' if scenario['observed'] else 'unexecuted'
-manifest=dict(programme='GWEC',qualification_version='local-300/1',run_id=d.name,started_at=read(d/'start').strip(),completed_at=stamp(datetime.datetime.now().timestamp()),environment=env,repositories=revs,installed_artifacts=install[1:3],contracts=['Align Constitution v2','GEM/1','advatar.effect/0','receiver-attribution/2 draft'],requirements=rs,coverage=coverage_summary,scenarios=scenarios,mandatory_checks=[dict(check=k,exit=v,verdict=('BLOCKED' if k=='install' and split else 'FAIL' if k=='uik' and v==1 and 'AssertionError' in read(d/'uik.log') else status(k))) for k,v in checks.items()],optional_checks=[],independent_observations=obs.get('positive',[])+obs.get('negative',[]),formal_proofs={k:status(k) for k in proofs},performance=perf,evidence={str(p.relative_to(out)):gate.sha(p) for p in [out/'results/observations.json',out/'requirements.json',out/'EFFECT-RELEASE-GATE.json',out/'evidence/effect.log',out/'evidence/effect/manifest.json'] if p.exists()},limitations=['same-host controlled receiver','no hardware custody or downstream mediation','component proofs only','unexecuted requirements retained'],blockers=['Kline #463 reserved behind #461','no installed supervisor','external reproduction missing']+(['split state'] if split else []),component_verdicts=verdicts,release_eligible=False,overall_verdict='NOT QUALIFIED')
+manifest=dict(programme='GWEC',qualification_version='local-300/1',run_id=d.name,started_at=read(d/'start').strip(),completed_at=stamp(datetime.datetime.now().timestamp()),environment=env,repositories=revs,installed_artifacts=install[1:3],contracts=['Align Constitution v2','GEM/1','advatar.effect/0','receiver-attribution/2 draft'],requirements=rs,coverage=coverage_summary,scenarios=scenarios,mandatory_checks=[dict(check=k,exit=v,verdict=('BLOCKED' if k=='install' and split else 'FAIL' if (k=='uik' and v==1 and 'AssertionError' in read(d/'uik.log')) or (k=='authority' and v!=0 and 'testSignedEnrollmentComposesThroughNativeDecideAndFinalAction]\' failed' in read(d/'authority/tests.log')) else status(k))) for k,v in checks.items()],optional_checks=[],independent_observations=obs.get('positive',[])+obs.get('negative',[]),formal_proofs={k:status(k) for k in proofs},performance=perf,evidence={str(p.relative_to(out)):gate.sha(p) for p in [out/'results/observations.json',out/'requirements.json',out/'EFFECT-RELEASE-GATE.json',out/'evidence/effect.log',out/'evidence/effect/manifest.json'] if p.exists()},limitations=['same-host controlled receiver','no hardware custody or downstream mediation','component proofs only','unexecuted requirements retained'],blockers=['Kline #463 reserved behind #461','no installed supervisor','external reproduction missing']+(['split state'] if split else []),component_verdicts=verdicts,release_eligible=False,overall_verdict='NOT QUALIFIED')
+manifest['qualification_version']='local-301/1'
+manifest['evaluator_digests']={p.name:gate.sha(p) for p in sorted((q/'scripts').iterdir()) if p.is_file() and p.suffix in ('.py','.rs','.json','.lean','.sh')}
 put('qualification.json',manifest)
 (out/'RELEASE-READINESS.md').write_text('# NOT QUALIFIED\n\n'+str(coverage_summary)+'\n\n'+'\n'.join('- '+k+' — '+v for k,v in verdicts.items())+'\n\n'+'\n'.join('- '+x for x in manifest['blockers'])+'\n')
 (out/'REQUIREMENTS-MATRIX.md').write_text('# Scoped coverage\n\nID | Obligation | Expected | Observed | Verdict\n---|---|---|---|---\n'+'\n'.join(' | '.join([r['id'],r['requirement'],r['expected'],r['observed'] or 'unexecuted',r['verdict']]) for r in rs)+'\n')

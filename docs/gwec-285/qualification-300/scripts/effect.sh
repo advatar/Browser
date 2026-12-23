@@ -7,7 +7,8 @@ src=$1
 output=$2
 mkdir "$output"
 output=$(cd "$output" && pwd)
-pin=$(python3.12 -c 'import json,sys; print(json.load(open(sys.argv[1]))["sourceRevision"])' "$here/pin.json")
+reporter=$(command -v python3.12 || command -v python3)
+pin=$("$reporter" -c 'import json,sys; print(json.load(open(sys.argv[1]))["sourceRevision"])' "$here/pin.json")
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export PATH="$HOME/.rustup/toolchains/1.99.1-aarch64-apple-darwin/bin:$PATH"
@@ -23,9 +24,11 @@ set +e
   test "$(git rev-parse HEAD)" = "$pin"
   test "$(rustc -V|cut -d' ' -f2)" = 1.99.1
   PYTHON=python3.12 EFFECT_GATE_EVIDENCE_DIR="$bundle" bash scripts/release-gate.sh
+  echo
+  echo "== Independent initialize and missing dimension examples"
   python3.12 "$here/examples.py"
   git diff --exit-code --quiet
 ) >"$log" 2>&1
 rc=$?
 set -e
-python3.12 "$here/gate.py" "$bundle" "$log" "$rc" "$output/EFFECT-RELEASE-GATE"
+"$reporter" "$here/gate.py" "$bundle" "$log" "$rc" "$output/EFFECT-RELEASE-GATE"

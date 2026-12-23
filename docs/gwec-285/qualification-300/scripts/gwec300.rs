@@ -99,3 +99,48 @@ fn bounded_journal() {
         assert_eq!(j.records().unwrap().len(), count);
     }
 }
+
+#[test]
+fn competing_reservations_cannot_resurrect_a_spent_pair() {
+    let dir = tempfile::tempdir().unwrap();
+    let j = Journal::open(dir.path()).unwrap();
+    let start = std::sync::Barrier::new(8);
+    let winners = std::thread::scope(|s| {
+        let threads: Vec<_> = (0..8)
+            .map(|_| {
+                s.spawn(|| {
+                    let b = proposed(77);
+                    let mut a = j.prepare(b.clone()).unwrap();
+                    start.wait();
+                    a.consume_pair(&b.intent_id, &b.instance_key).ok()?;
+                    assert!(a.provider_accepted().is_err());
+                    a.dispatching().unwrap();
+                    assert!(a.dispatching().is_err());
+                    a.provider_accepted().unwrap();
+                    let receipt = json!({"status":"ACCEPTED"});
+                    let r = a.finish(Some(receipt.clone())).unwrap();
+                    assert_eq!(r.receipt, Some(receipt));
+                    assert_eq!(r.state, State::Unknown);
+                    assert!(r.observation.is_none());
+                    Some(a.id().to_owned())
+                })
+            })
+            .collect();
+        threads
+            .into_iter()
+            .filter_map(|t| t.join().unwrap())
+            .collect::<Vec<_>>()
+    });
+    assert_eq!(winners.len(), 1);
+    drop(j);
+    let reopened = Journal::existing(dir.path()).unwrap();
+    assert_eq!(reopened.records().unwrap().len(), 1);
+    for _ in 0..3 {
+        let r = reopened.reconcile(&winners[0]).unwrap();
+        assert_eq!(r.state, State::Unknown);
+        assert!(r.observation.is_none());
+        let b = proposed(77);
+        let mut a = reopened.prepare(b.clone()).unwrap();
+        assert!(a.consume_pair(&b.intent_id, &b.instance_key).is_err());
+    }
+}

@@ -19,6 +19,8 @@ cd Action-new
 run full cargo test --offline --locked --release
 run lattice cargo test --offline --locked --release --lib align_corpus -- --ignored
 cd ..
+host=$("$PY" -B "$Q/scripts/select_host.py" "$PWD/Action-new/target/release" feed_host)
+run abandoned "$PY" -B "$Q/scripts/receiver_test.py" "$host"
 run journal bash "$Q/scripts/journal.sh"
 scratch=$(mktemp -d /private/tmp/gq.XXXXXX)
 parent=$D
@@ -29,6 +31,8 @@ run poslog bash "$Q/scripts/session.sh" positive 1
 run audit "$PY" Align/conformance/v2/governed_execution/audit_receiver_session.py "$D/positive"
 run neglog bash "$Q/scripts/session.sh" negative 0
 run uik.log bash "$Q/scripts/uik.sh"
+for receipt in "$D"/*.cleanup;do if [[ -f "$receipt" ]];then cp "$receipt" "$parent/";fi;done
 for result in "$D"/*.exit;do cp "$result" "$parent/";done
+"$PY" "$Q/scripts/partial.py" "$D" >"$parent/partial.json"
 "$PY" "$Q/scripts/model.py" "$D" >"$parent/model"
-for result in "$D"/*.exit;do test "$(cat "$result")" = 0;done
+for result in "$parent"/*.exit;do test "$(cat "$result")" = 0;done

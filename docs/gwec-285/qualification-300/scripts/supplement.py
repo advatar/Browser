@@ -2,6 +2,7 @@ import json,re,sys
 from pathlib import Path
 from metrics import measure
 from gate import sha
+from extra_evidence import summarize
 d,out=map(Path,sys.argv[1:3])
 fixed=d/'fixed'
 run=Path(sys.argv[3]) if len(sys.argv)>3 else fixed
@@ -24,13 +25,17 @@ r=dict(revision='4681e1ed338ba2b84e5d9d0a5996dad1ffa6f808',baseline='3c5be2e209d
        attempts=traces(run),native_checks=results(run))
 if (run/'audit').exists() and (run/'audit').read_text().strip() and exitcode(run,'audit')==0:
     r['audit']=json.loads((run/'audit').read_bytes())
+if exitcode(fixed,'abandoned')==0:r['abandoned']=json.loads((fixed/'abandoned').read_bytes())
+r['cleanup']={f.stem:json.loads(f.read_bytes()) for f in fixed.glob('*.cleanup') if f.stat().st_size}
+if (fixed/'partial.json').exists():r['readback']=json.loads((fixed/'partial.json').read_bytes())
 if (fixed/'full').exists():r['suite_log_hash']=sha(fixed/'full')
 if exitcode(fixed,'journal')==0:r['measurements']=measure(fixed)
 save('correction.json',r)
 if exitcode(d,'journal')==0:save('metrics.json',measure(d))
 p=out/'qualification.json'
 m=json.loads(p.read_bytes())
-for n in ('correction.json','metrics.json'):
+save('owner-supplement.json',summarize(d))
+for n in ('correction.json','metrics.json','owner-supplement.json'):
     f=out/'results'/n
     if f.exists():m['evidence']['results/'+n]=sha(f)
 m['corrected_action']=r['revision']

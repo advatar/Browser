@@ -2180,3 +2180,6 @@ Final evidence:
 - [x] #278 evidence-integrity recheck (comment 7668383810): every required file must also be listed in, and match, the manifest; a retained failure.json vetoes success; the exact assertion set is required; timing is reported only when manifest-bound. Four new self-test controls (10 total) fail against d83daf23. Regenerated: passes unchanged at 12/12; both failures now 9/12.
 
 - [ ] #300 Qualify the managed Kline supervisor and complete integrated GWEC coverage. Retain scoped local runs under docs/gwec-285/qualification-300.
+
+- [ ] #301 Bind mandatory Effect checks to individual phases, verify installed drain and run two clean local comparisons under #300.
+- [ ] #301 Exercise owned database restart with a revoked authority and fresh heartbeat. Record signed enrollment independently.

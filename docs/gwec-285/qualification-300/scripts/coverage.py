@@ -47,7 +47,7 @@ temporal|Action|unusable after expiry|expiry
 revocation|Auctor + Action|deny withdrawn grant|revoke
 cancellation|Kline|stop before sampled boundary|channel
 lifecycle|Action|reserve before dispatch|positive
-idempotency|Action|no redispatch|positive
+idempotency|Action|five replayed_authorization refusals with no additional traffic|replay
 atomicity|Action|one event owner across locks|action
 ordering|Action|reject invalid history|causal
 receipt|Action|delivery alone remains unknown|positive
@@ -72,6 +72,11 @@ def rows(revs,checks,observed,install):
     for i,s in enumerate(A,1):
         title,owner,expected,test=s.split('|')
         actual=observed.get(test)
+        if test=='replay' and not actual and observed.get('retry_reasons'):
+            add('A08',title,expected,owner,'UIK Conformance/continuity/audit_local.py','UniversalInteractionKit',test,
+                observed['retry_reasons'],'receiver counts and exact retry reasons','FAIL',
+                'no additional traffic but not all refusals demonstrate spent authorization','composition')
+            continue
         ran=actual is not None or checks.get(test)==0
         add('A%02d'%i,title,expected,owner,'Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2','Align',test,actual if actual is not None else ('suite exit 0' if ran else None),'receiver and journal' if actual else 'component suite' if ran else 'review','PASS' if actual else 'NOT QUALIFIED' if ran else 'BLOCKED','same-host fixture only' if actual else 'component evidence cannot close the operational requirement','composition' if actual else 'source' if ran else 'none',bool(actual))
     for id,title,owner,test,source,scope in [

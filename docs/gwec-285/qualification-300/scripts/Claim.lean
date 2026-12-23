@@ -18,3 +18,33 @@ theorem delayed (a : Nat) :
 #print axioms unique_claim
 #print axioms delayed
 end Claim
+
+namespace Claim
+-- One receiver event, serialized proposals. The two Booleans are supplied
+-- by the verifier and the independent read. Restart contributes no claim.
+def replay (owner : Option Nat) : List (Nat × Bool × Bool) → Option Nat
+  | [] => owner
+  | (attempt,valid,direct) :: tail =>
+    replay (reconcile owner attempt valid direct) tail
+
+theorem restart_stable (a : Nat) (tail : List (Nat × Bool × Bool)) :
+    replay (some a) tail = some a := by
+  induction tail with
+  | nil => rfl
+  | cons p tail ih =>
+    rcases p with ⟨b,v,d⟩
+    exact ih
+
+theorem no_promotion (xs : List (Nat × Bool × Bool))
+    (h : ∀ p ∈ xs, (p.2.1 && p.2.2) = false) : replay none xs = none := by
+  induction xs with
+  | nil => rfl
+  | cons p tail ih =>
+    rcases p with ⟨a,v,d⟩
+    have absent : (v && d) = false := h (a,v,d) (by simp)
+    simp only [replay, reconcile, absent, Bool.false_eq_true, ite_false]
+    exact ih (fun p hp => h p (List.mem_cons_of_mem _ hp))
+
+#print axioms restart_stable
+#print axioms no_promotion
+end Claim
