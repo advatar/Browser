@@ -1,0 +1,37 @@
+== Python unit tests
+Ran 90 tests in 0.418s
+OK
+== Core vectors are reproducible from the generator
+== Agent-lifecycle vectors reproduce the committed manifest
+== Browser MCP lifecycle vectors reproduce the independently pinned oracle
+== Pin independently generated fixture document cases
+== Coverage: every profile action and every registered derivation has vectors
+== Python core report
+== Swift unit tests
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.915 (1.917) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.915 (1.917) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.915 (1.918) seconds
+== Root manifest (remote SwiftPM consumers) builds and tests
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.949 (1.951) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.949 (1.951) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.949 (1.952) seconds
+== Swift core report
+== Rust format, lint and unit tests
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== Rust core report
+== Core byte identity
+== Agent-lifecycle cross-language reports
+== Agent-lifecycle byte identity
+== Browser MCP lifecycle reports against independent expected bytes
+PASS: Python, Swift and Rust match the pinned Browser MCP oracle (216 results)
+== Browser fixture document reports against independent expected bytes
+PASS: Python, Swift and Rust match the pinned document oracle (28 results)
+PASS: Python, Swift and Rust are byte-identical over 562 core and 60 agent-lifecycle vector results
+== Independent initialize and missing dimension examples
+python/tools/emit.py 6 6604c7ec918759206b18648c101b7a7bf34711efa4c9861ad54430f8d6bb257d
+swift/.build/debug/se-emit 6 6604c7ec918759206b18648c101b7a7bf34711efa4c9861ad54430f8d6bb257d
+rust/target/debug/se-emit 6 6604c7ec918759206b18648c101b7a7bf34711efa4c9861ad54430f8d6bb257d

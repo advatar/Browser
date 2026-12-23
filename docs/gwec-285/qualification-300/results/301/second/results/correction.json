@@ -1,0 +1,806 @@
+{
+  "revision": "4681e1ed338ba2b84e5d9d0a5996dad1ffa6f808",
+  "baseline": "3c5be2e209dc64a4dd173fee177909ec13b0e42b",
+  "baseline_regression_exit": null,
+  "corrected_regression_exit": null,
+  "suites": {
+    "neglog": 0,
+    "poslog": 1,
+    "audit": 1,
+    "uik.log": 1,
+    "lattice": 0,
+    "abandoned": 0,
+    "full": 0,
+    "journal": 0
+  },
+  "tests": {
+    "passed": 250,
+    "failed": 0,
+    "ignored": 10
+  },
+  "regression_pass": true,
+  "attempts": [],
+  "native_checks": {
+    "neglog": 0,
+    "poslog": 1,
+    "audit": 1,
+    "uik.log": 1,
+    "lattice": 0,
+    "abandoned": 0,
+    "full": 0,
+    "journal": 0
+  },
+  "abandoned": {
+    "binary": "sha256:ba67a5fbbc5e361a50711f47301af36a0d231386567b0869d10e9149b70ad212",
+    "runs": [
+      {
+        "instance": "sha256:08f58647c4243854fa6397f72f7bbf322c03168cfaa7353ed305c7835cf275ab",
+        "exit": 0,
+        "requests": 0,
+        "observed": 1,
+        "pending": 0
+      },
+      {
+        "instance": "sha256:07e9b69d256d700eb10176872846952f3e05c8af80a2d545116c8948c4a06750",
+        "exit": 0,
+        "requests": 0,
+        "observed": 1,
+        "pending": 0
+      }
+    ]
+  },
+  "cleanup": {
+    "negative": {
+      "observed": 7,
+      "pending": 0
+    },
+    "positive": {
+      "observed": 1,
+      "pending": 0
+    }
+  },
+  "readback": [
+    {
+      "group": "positive",
+      "case": "feed-mcp_control",
+      "hashes": {
+        "report-release": "sha256:2497dd925155b8d618b8b61ce59cc6ea794ee3038dd0aa5460b3b0d3d9d85619",
+        "report-retry": "sha256:c478868715394c1123c34939644648f77c5c475d5e95827dffe4de3294c27458",
+        "receiver-observations": "sha256:63ce5cca54e744452c3b06bdaf31e4c44070407f61d98c6a2e4101e7493d7967"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 1,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 1,
+        "after": 1,
+        "refusal": "replayed_authorization",
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "direct": {
+        "requests": 4,
+        "processed": 4,
+        "application_bytes": 2225
+      }
+    },
+    {
+      "group": "positive",
+      "case": "feed-mcp_initialized",
+      "hashes": {
+        "report-release": "sha256:7e17331a85ae2cea0bc47dd1c71e1ec7330c595d5a0bc0f9b0eeebb7277d863e",
+        "report-retry": "sha256:22306cd2868d519f310f3ca709e7a448736a8073af2dcadd87daeaabf3ab1412"
+      },
+      "report-release": {
+        "before": 1,
+        "after": 2,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 2,
+        "after": 2,
+        "refusal": "replayed_authorization",
+        "states": [
+          "CONFIRMED"
+        ]
+      }
+    },
+    {
+      "group": "positive",
+      "case": "feed-mcp_terminate",
+      "hashes": {}
+    },
+    {
+      "group": "positive",
+      "case": "feed-mcp_tools_call",
+      "hashes": {
+        "report-release": "sha256:f625eac75af0ee535f2b054bee131228e9cb2fa27fbb4e1868164629cc368321",
+        "report-retry": "sha256:c69e2623817912cc202869456b251657574cc419824cd18ff0a014b83df9282e"
+      },
+      "report-release": {
+        "before": 3,
+        "after": 4,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 4,
+        "after": 4,
+        "refusal": "replayed_authorization",
+        "states": [
+          "CONFIRMED"
+        ]
+      }
+    },
+    {
+      "group": "positive",
+      "case": "feed-mcp_tools_list",
+      "hashes": {
+        "report-release": "sha256:36ed27a325668d76d04195a822c4a5febdb6884d986e5364709f2ca289c23a77",
+        "report-retry": "sha256:c214449167cf22167e2ecf8e541505a2c5c37867e25e66c6dd7fb0e64018d434"
+      },
+      "report-release": {
+        "before": 2,
+        "after": 3,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 3,
+        "after": 3,
+        "refusal": "replayed_authorization",
+        "states": [
+          "CONFIRMED"
+        ]
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_binding",
+      "hashes": {
+        "report-release": "sha256:3ad7850be0b0cd47efdb0e16c4d604d07719e1d2b3fc4a33eded42d7f015a6ef",
+        "receiver-observations": "sha256:6d393a3276729c033e04e7a12bb2ba612b4389be5676f9245b1df82a8ca65f5a"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "reviewed_installation_binding_changed",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_drift",
+      "hashes": {
+        "report-release": "sha256:f3cf0df26482fd2b454ff548e51ff0789ee67a47b18e1997bcf8affc907b8d3d",
+        "receiver-observations": "sha256:bcab32a48750ff8ccd7a81b25974f933dd675b480053f895762a55423d1e95cd"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "observed_context_changed",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_expiry",
+      "hashes": {
+        "report-release": "sha256:68532425ff87024e39c1fda218b19cb194398cd7c302a804697e6fe370131b07",
+        "receiver-observations": "sha256:1267c70445f4a58c922a20fd4e51a59282dc823c5e0946e0e9e33574267c9ee4"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "live_authority_not_current",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_gap",
+      "hashes": {
+        "report-release": "sha256:9db8a57d215103cd4ebc7b368d9ff89e58590e0e69be1afc7cde0371bdffe89c",
+        "receiver-observations": "sha256:6c0d8306ceb5b33a0ad983b15449bae6502675cae20376bb8aa99321179b5428"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "live_authority_not_current",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_lost_reply",
+      "hashes": {
+        "report-release": "sha256:9619514644b15a4bf0986ab12c4d04a985d3a3605c7041f54f81598c82894561",
+        "report-retry": "sha256:3e868f573122345d0e0c6d5d1fde4e3232c97f7a3620e9d716e31163dd5a2c0d",
+        "receiver-observations": "sha256:4b37079c5d410944378b6c18005cdc452b6d4f49885609d42940cf129112fe73"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 1,
+        "refusal": null,
+        "states": [
+          "UNKNOWN"
+        ]
+      },
+      "report-retry": {
+        "before": 1,
+        "after": 1,
+        "refusal": "replayed_authorization",
+        "states": [
+          "UNKNOWN"
+        ]
+      },
+      "direct": {
+        "requests": 1,
+        "processed": 1,
+        "application_bytes": 561
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_outage",
+      "hashes": {
+        "report-release": "sha256:3b5b1bda5e19632eb8f3f9b9754ccba542402e7af79074e3ef9273ee624f4e1d",
+        "receiver-observations": "sha256:c00633d0ac259975a0382d090754f8eb53e91c1f8ed251e3dd9215457b3005aa"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "live_authority_not_current",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_revoke",
+      "hashes": {
+        "report-release": "sha256:43418a4e53c3442eeb14ba25ea36fb1bca31c95b18afded6e558e3d6b5a0e915",
+        "receiver-observations": "sha256:abcac488b2747ec8205d04e07ef790f8a7b1ad5ba3756e4817eb4c4b3340738c"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "live_authority_not_current",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    }
+  ],
+  "suite_log_hash": "sha256:0bd294981df888f0e41463ec025c385adae2f0f8e91882fe166af4cdcc5baee2",
+  "measurements": {
+    "offered": 41,
+    "submitted": 41,
+    "completed": 41,
+    "failures": 0,
+    "timeouts": 0,
+    "unsubmitted": 0,
+    "raw": [
+      [
+        1,
+        0,
+        10800,
+        22037,
+        16455,
+        49299,
+        8192
+      ],
+      [
+        8,
+        0,
+        9763,
+        26490,
+        14277,
+        50538,
+        8192
+      ],
+      [
+        8,
+        1,
+        11713,
+        23848,
+        16389,
+        51958,
+        16384
+      ],
+      [
+        8,
+        2,
+        11593,
+        25124,
+        18432,
+        55155,
+        24576
+      ],
+      [
+        8,
+        3,
+        14402,
+        24939,
+        20401,
+        59749,
+        32768
+      ],
+      [
+        8,
+        4,
+        13659,
+        25965,
+        21311,
+        60942,
+        40960
+      ],
+      [
+        8,
+        5,
+        14601,
+        28331,
+        23096,
+        66034,
+        49152
+      ],
+      [
+        8,
+        6,
+        14604,
+        28066,
+        25358,
+        68036,
+        57344
+      ],
+      [
+        8,
+        7,
+        15437,
+        28986,
+        26334,
+        70763,
+        65536
+      ],
+      [
+        32,
+        0,
+        10933,
+        20967,
+        13516,
+        45422,
+        8192
+      ],
+      [
+        32,
+        1,
+        11437,
+        23069,
+        16422,
+        50934,
+        16384
+      ],
+      [
+        32,
+        2,
+        11711,
+        23859,
+        17342,
+        52919,
+        24576
+      ],
+      [
+        32,
+        3,
+        12443,
+        26358,
+        21259,
+        60067,
+        32768
+      ],
+      [
+        32,
+        4,
+        13522,
+        27240,
+        22236,
+        63005,
+        40960
+      ],
+      [
+        32,
+        5,
+        15698,
+        27802,
+        23362,
+        66869,
+        49152
+      ],
+      [
+        32,
+        6,
+        14470,
+        27038,
+        26549,
+        68064,
+        57344
+      ],
+      [
+        32,
+        7,
+        16710,
+        32968,
+        28299,
+        77983,
+        65536
+      ],
+      [
+        32,
+        8,
+        15507,
+        33993,
+        31508,
+        81014,
+        73728
+      ],
+      [
+        32,
+        9,
+        17630,
+        33810,
+        31454,
+        82899,
+        81920
+      ],
+      [
+        32,
+        10,
+        19677,
+        40175,
+        34148,
+        94007,
+        90112
+      ],
+      [
+        32,
+        11,
+        19862,
+        36739,
+        37306,
+        93915,
+        98304
+      ],
+      [
+        32,
+        12,
+        19602,
+        39333,
+        46138,
+        105080,
+        106496
+      ],
+      [
+        32,
+        13,
+        20579,
+        37930,
+        38432,
+        96949,
+        122880
+      ],
+      [
+        32,
+        14,
+        19419,
+        40079,
+        42356,
+        101861,
+        131072
+      ],
+      [
+        32,
+        15,
+        22437,
+        43132,
+        44112,
+        109689,
+        139264
+      ],
+      [
+        32,
+        16,
+        22270,
+        43467,
+        45341,
+        111084,
+        147456
+      ],
+      [
+        32,
+        17,
+        23718,
+        43836,
+        46227,
+        113788,
+        155648
+      ],
+      [
+        32,
+        18,
+        21850,
+        43923,
+        47339,
+        113119,
+        163840
+      ],
+      [
+        32,
+        19,
+        22560,
+        46769,
+        46561,
+        115896,
+        172032
+      ],
+      [
+        32,
+        20,
+        22604,
+        43879,
+        44426,
+        110915,
+        180224
+      ],
+      [
+        32,
+        21,
+        23185,
+        44912,
+        44004,
+        112110,
+        188416
+      ],
+      [
+        32,
+        22,
+        23964,
+        43773,
+        47671,
+        115415,
+        196608
+      ],
+      [
+        32,
+        23,
+        22467,
+        43933,
+        57190,
+        123595,
+        212992
+      ],
+      [
+        32,
+        24,
+        24556,
+        55509,
+        192705,
+        272778,
+        221184
+      ],
+      [
+        32,
+        25,
+        181452,
+        70432,
+        72571,
+        324462,
+        229376
+      ],
+      [
+        32,
+        26,
+        32743,
+        59732,
+        67784,
+        160265,
+        241664
+      ],
+      [
+        32,
+        27,
+        28408,
+        57518,
+        64878,
+        150817,
+        249856
+      ],
+      [
+        32,
+        28,
+        29291,
+        60993,
+        76280,
+        166571,
+        258048
+      ],
+      [
+        32,
+        29,
+        30436,
+        56071,
+        57354,
+        143867,
+        266240
+      ],
+      [
+        32,
+        30,
+        26254,
+        52473,
+        59448,
+        138180,
+        274432
+      ],
+      [
+        32,
+        31,
+        25651,
+        52115,
+        59304,
+        137077,
+        282624
+      ]
+    ],
+    "seconds": {
+      "real": 4.96,
+      "user": 1.99,
+      "system": 0.69
+    },
+    "cpu_equivalent_percent": 54.03,
+    "peak_bytes": 37372528,
+    "columns": [
+      "batch",
+      "index",
+      "reservation_us",
+      "dispatch_and_accept_markers_us",
+      "reopen_and_reconcile_us",
+      "total_us",
+      "sqlite_growth_bytes"
+    ],
+    "groups": {
+      "1": {
+        "growth_bytes": 8192,
+        "reserve": {
+          "samples": 1,
+          "max": 10800,
+          "p50": 10800,
+          "p95": 10800,
+          "p99": 10800
+        },
+        "dispatch_markers": {
+          "samples": 1,
+          "max": 22037,
+          "p50": 22037,
+          "p95": 22037,
+          "p99": 22037
+        },
+        "recovery": {
+          "samples": 1,
+          "max": 16455,
+          "p50": 16455,
+          "p95": 16455,
+          "p99": 16455
+        },
+        "total": {
+          "samples": 1,
+          "max": 49299,
+          "p50": 49299,
+          "p95": 49299,
+          "p99": 49299
+        }
+      },
+      "8": {
+        "growth_bytes": 65536,
+        "reserve": {
+          "samples": 8,
+          "max": 15437,
+          "p50": 13659,
+          "p95": 15437,
+          "p99": 15437
+        },
+        "dispatch_markers": {
+          "samples": 8,
+          "max": 28986,
+          "p50": 25965,
+          "p95": 28986,
+          "p99": 28986
+        },
+        "recovery": {
+          "samples": 8,
+          "max": 26334,
+          "p50": 20401,
+          "p95": 26334,
+          "p99": 26334
+        },
+        "total": {
+          "samples": 8,
+          "max": 70763,
+          "p50": 59749,
+          "p95": 70763,
+          "p99": 70763
+        }
+      },
+      "32": {
+        "growth_bytes": 282624,
+        "reserve": {
+          "samples": 32,
+          "max": 181452,
+          "p50": 21850,
+          "p95": 32743,
+          "p99": 181452
+        },
+        "dispatch_markers": {
+          "samples": 32,
+          "max": 70432,
+          "p50": 43132,
+          "p95": 60993,
+          "p99": 70432
+        },
+        "recovery": {
+          "samples": 32,
+          "max": 192705,
+          "p50": 44112,
+          "p95": 76280,
+          "p99": 192705
+        },
+        "total": {
+          "samples": 32,
+          "max": 324462,
+          "p50": 109689,
+          "p95": 272778,
+          "p99": 324462
+        }
+      }
+    }
+  }
+}

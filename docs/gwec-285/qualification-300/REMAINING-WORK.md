@@ -1,0 +1,5 @@
+# Dependencies
+
+* **P0.** Reconcile Kline #461/#462 under its owner, then claim #463. Provide a clean approved GUI session, reviewed signed host, cancellation and lock checks around both receiver callbacks, original-journal restart, state migration, rollback, revocation and approval evidence. Resolve #466. Review Action #171 and #170, exercise installed admission on the corrected stack including Linux, and resolve outstanding authority and observer service failures. Require independent human review and fresh pinned release evidence. Bind all ten downstream GETs separately. Repeat all K and G rows and obtain external custody and reproduction. Keep Browser #222, #285 and #300 open.
+* **P1.** E6–E8 context minimization, human review and device handoff, confidential worker custody, withdrawal and fencing. Complete engine and renderer qualification and operator usability evidence. KlineBench #77 remains a P0 benchmark gate.
+* **P2 proposed follow-up.** Instrument per-stage latency and sustained workloads, compare machines, and rehearse operational evidence retention. This is a local prioritization, not a change to GitHub milestones.

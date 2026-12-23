@@ -1,0 +1,86 @@
+{
+  "schema": "effect.cross-runtime-conformance/1",
+  "sourceRevision": "40372c7c98b70cdf9d829997b59eb545b10f8a5c",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "toolchains": {
+    "python": "3.12.13",
+    "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx27.3.0",
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "limits": "Fixture-only Effect identity and validation. Agent-lifecycle expected results come from the Python reference over the digest-pinned generated corpus. Browser MCP and document expectations use separately pinned fixture reports. These results establish no downstream authorization or dispatch behavior.",
+  "corpora": {
+    "core": {
+      "fixtureDigest": "sha256:9af0446d7ef9eddfdd84a0832ea252321178cc40ff9d700ce6931833940cebfa",
+      "expectedDigest": "sha256:41187346c02922e1dc96f20f3aef892579c9b8d3c6726582f547eaa55f14d953",
+      "runtimes": {
+        "python": {
+          "entryPoint": "python/tools/emit.py",
+          "actualDigest": "sha256:41187346c02922e1dc96f20f3aef892579c9b8d3c6726582f547eaa55f14d953"
+        },
+        "swift": {
+          "entryPoint": "swift run --package-path swift se-emit",
+          "actualDigest": "sha256:41187346c02922e1dc96f20f3aef892579c9b8d3c6726582f547eaa55f14d953"
+        },
+        "rust": {
+          "entryPoint": "cargo run --manifest-path rust/Cargo.toml --bin se-emit",
+          "actualDigest": "sha256:41187346c02922e1dc96f20f3aef892579c9b8d3c6726582f547eaa55f14d953"
+        }
+      }
+    },
+    "agent-lifecycle": {
+      "fixtureDigest": "sha256:f09531ede54dc12159a8196bb6fcd7bd784253cb08853a214f2159440111e743",
+      "expectedDigest": "sha256:6a015b7662666c7edd4b84ef6c63ab6a863bfb2f82f949b6491b129cea2ad2f3",
+      "runtimes": {
+        "python": {
+          "entryPoint": "python/tools/emit.py",
+          "actualDigest": "sha256:6a015b7662666c7edd4b84ef6c63ab6a863bfb2f82f949b6491b129cea2ad2f3"
+        },
+        "swift": {
+          "entryPoint": "swift run --package-path swift se-emit",
+          "actualDigest": "sha256:6a015b7662666c7edd4b84ef6c63ab6a863bfb2f82f949b6491b129cea2ad2f3"
+        },
+        "rust": {
+          "entryPoint": "cargo run --manifest-path rust/Cargo.toml --bin se-emit",
+          "actualDigest": "sha256:6a015b7662666c7edd4b84ef6c63ab6a863bfb2f82f949b6491b129cea2ad2f3"
+        }
+      }
+    },
+    "browser-mcp": {
+      "fixtureDigest": "sha256:7a5305c03082d7b44c1b6b23959343dd278464aa722510d82a58a05c254b2995",
+      "expectedDigest": "sha256:96b9b6091d0bccaa6e265a61f3c6d826bb889213a551c7dd7acbe54737d4e39e",
+      "runtimes": {
+        "python": {
+          "entryPoint": "python/tools/emit.py",
+          "actualDigest": "sha256:96b9b6091d0bccaa6e265a61f3c6d826bb889213a551c7dd7acbe54737d4e39e"
+        },
+        "swift": {
+          "entryPoint": "swift run --package-path swift se-emit",
+          "actualDigest": "sha256:96b9b6091d0bccaa6e265a61f3c6d826bb889213a551c7dd7acbe54737d4e39e"
+        },
+        "rust": {
+          "entryPoint": "cargo run --manifest-path rust/Cargo.toml --bin se-emit",
+          "actualDigest": "sha256:96b9b6091d0bccaa6e265a61f3c6d826bb889213a551c7dd7acbe54737d4e39e"
+        }
+      }
+    },
+    "browser-fixture-document": {
+      "fixtureDigest": "sha256:4b596e06e7ba4e95404d9616c6ac8b117598ae8704fbcc20d503d6ec1108642f",
+      "expectedDigest": "sha256:b6537603d3812707ede9d4ead970bcf981f489c851945c4da5c56a47e7b44030",
+      "runtimes": {
+        "python": {
+          "entryPoint": "python/tools/emit.py",
+          "actualDigest": "sha256:b6537603d3812707ede9d4ead970bcf981f489c851945c4da5c56a47e7b44030"
+        },
+        "swift": {
+          "entryPoint": "swift run --package-path swift se-emit",
+          "actualDigest": "sha256:b6537603d3812707ede9d4ead970bcf981f489c851945c4da5c56a47e7b44030"
+        },
+        "rust": {
+          "entryPoint": "cargo run --manifest-path rust/Cargo.toml --bin se-emit",
+          "actualDigest": "sha256:b6537603d3812707ede9d4ead970bcf981f489c851945c4da5c56a47e7b44030"
+        }
+      }
+    }
+  }
+}

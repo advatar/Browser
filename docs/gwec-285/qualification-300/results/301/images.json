@@ -1,0 +1,23 @@
+{
+  "first": {
+    "digest": "4ec4d57d903a16b6bfc259d6f4570b4f9b28c8d24ebb32f280430e0f12d23c93",
+    "uuid": "34299C97-7414-34C4-B80A-244B0AB15AB8",
+    "signature_offset": 16184752,
+    "string_table": 10676616,
+    "signature_verified": true,
+    "root_occurrences": 356
+  },
+  "second": {
+    "digest": "270532f933ca9ea62b5c383bd90b06f3202b7d4faecaa1b186fc375e87072292",
+    "uuid": "34299C97-7414-34C4-B80A-244B0AB15AB8",
+    "signature_offset": 16184752,
+    "string_table": 10676616,
+    "signature_verified": true,
+    "root_occurrences": 356
+  },
+  "identical": false,
+  "matching_offsets": true,
+  "prefix_equal": true,
+  "string_table_after_path_substitution_equal": true,
+  "signature_equal": false
+}

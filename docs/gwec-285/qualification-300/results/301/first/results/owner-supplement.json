@@ -1,0 +1,630 @@
+{
+  "action": "4681e1ed338ba2b84e5d9d0a5996dad1ffa6f808",
+  "checks": {
+    "model": 0,
+    "pos": 0,
+    "audit": 0,
+    "uik.log": 0,
+    "neg": 0,
+    "uik": 1
+  },
+  "readback": [
+    {
+      "group": "positive",
+      "case": "feed-mcp_control",
+      "hashes": {
+        "report-release": "sha256:e5483bd2d5b5b8b01434b3ecc5416bf864f4ee6e231d2d5a4997560d2f4ca518",
+        "report-retry": "sha256:e41dbc59615eb9d2963854537b28006687de78b245f94d67082fa5c325031808",
+        "receiver-observations": "sha256:c81fb00025ba2d51e0575c972c3a694fde1f7c715b37e7bfaac6c4812d5f65c1"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 1,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 1,
+        "after": 1,
+        "refusal": "replayed_authorization",
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "direct": {
+        "requests": 5,
+        "processed": 5,
+        "application_bytes": 2702
+      }
+    },
+    {
+      "group": "positive",
+      "case": "feed-mcp_initialized",
+      "hashes": {
+        "report-release": "sha256:87a2dcadc130978daad21376817874e8184fe7048dce2a959a90dedc0e39e600",
+        "report-retry": "sha256:2471c8446a88e2e8a65f96ca5adcd959e94b612f17fc60f5ff43bef9dfd3ab42"
+      },
+      "report-release": {
+        "before": 1,
+        "after": 2,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 2,
+        "after": 2,
+        "refusal": "replayed_authorization",
+        "states": [
+          "CONFIRMED"
+        ]
+      }
+    },
+    {
+      "group": "positive",
+      "case": "feed-mcp_terminate",
+      "hashes": {
+        "report-release": "sha256:a510c2d68990ae91da2a9aa4b9ede6945391425a94a527976d9a6f36b57b3ce2",
+        "report-retry": "sha256:50c4584a13e6878a944548c15cd9e93e9c169828622927f0a56a4a7aa24e9d09"
+      },
+      "report-release": {
+        "before": 4,
+        "after": 5,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 5,
+        "after": 5,
+        "refusal": "replayed_authorization",
+        "states": [
+          "CONFIRMED"
+        ]
+      }
+    },
+    {
+      "group": "positive",
+      "case": "feed-mcp_tools_call",
+      "hashes": {
+        "report-release": "sha256:0a85be4f42015d9d23100cd9ebf49ca2872e24b00264da698b77dc89e41dd8d8",
+        "report-retry": "sha256:4872859f5adaf364581d984e895bfd2199489c4138ad3017beb7fb7a5df2cc9c"
+      },
+      "report-release": {
+        "before": 3,
+        "after": 4,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 4,
+        "after": 4,
+        "refusal": "replayed_authorization",
+        "states": [
+          "CONFIRMED"
+        ]
+      }
+    },
+    {
+      "group": "positive",
+      "case": "feed-mcp_tools_list",
+      "hashes": {
+        "report-release": "sha256:123acaa39fdb2023aab43761f13ee3bdd55d8b469c6d84bfd7db459b06026980",
+        "report-retry": "sha256:ad7153446877948bf458a70d17a7d62108a52741644ce0424330a6be8d9b385d"
+      },
+      "report-release": {
+        "before": 2,
+        "after": 3,
+        "refusal": null,
+        "states": [
+          "CONFIRMED"
+        ]
+      },
+      "report-retry": {
+        "before": 3,
+        "after": 3,
+        "refusal": "replayed_authorization",
+        "states": [
+          "CONFIRMED"
+        ]
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_binding",
+      "hashes": {
+        "report-release": "sha256:b132f4f1b16bad95f02d722988ec5b6698ebfd2a2a14b57309270e5434ec32fb",
+        "receiver-observations": "sha256:b36a9854fa63679b29a8b224b2f6a1d1934cc16cdb5c6cdd58b0e0e098dbd664"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "reviewed_installation_binding_changed",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_drift",
+      "hashes": {
+        "report-release": "sha256:b668f5f7f067352aaa69b15f8b18728b59ada68b9c0e1093dd342f745ad2be55",
+        "receiver-observations": "sha256:85091300e891ebc921c69236c65f178d72cf0b037879c3837e476bb824bda2f2"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "observed_context_changed",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_expiry",
+      "hashes": {
+        "report-release": "sha256:ed002be77e7785e356e943ff4b0752da5bd99644716aa9d619a5c6f575a7ed7f",
+        "receiver-observations": "sha256:616968de2aee1866062cef951a02c15bf764fdbe5b6689db9c934427c3912bc8"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "live_authority_not_current",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_gap",
+      "hashes": {
+        "report-release": "sha256:558e4475d343b143fd8ade44be545c42dbe67463cbfc42082b381027374c4d7c",
+        "receiver-observations": "sha256:b3afc408e88c88fba360740ead85e2ace8945fc6c5fb08b50bc4095e2e78a742"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "live_authority_not_current",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_lost_reply",
+      "hashes": {
+        "report-release": "sha256:8dc757c0aeab9ce8395b91ad86e68f06f128fd9e04032b1054a43830457997ec",
+        "report-retry": "sha256:2387a1966ad22004751219fd3cd1e555a496061e0f98e4e7dfb3a4551da405ee",
+        "receiver-observations": "sha256:8c340da73e72ad4cf347a057e7e7341710c96c570451c31514c447a18db78d9c"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 1,
+        "refusal": null,
+        "states": [
+          "UNKNOWN"
+        ]
+      },
+      "report-retry": {
+        "before": 1,
+        "after": 1,
+        "refusal": "replayed_authorization",
+        "states": [
+          "UNKNOWN"
+        ]
+      },
+      "direct": {
+        "requests": 1,
+        "processed": 1,
+        "application_bytes": 561
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_outage",
+      "hashes": {
+        "report-release": "sha256:7d22195dfc11596d47aedcbab8b8c0cc29e5d178444f6e3c16146a9ed36d2bea",
+        "receiver-observations": "sha256:261f3b89aff51d2be4ab0ae36a8ccb73df727f4e35e62c4d6c2ddbe849ee31a3"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "live_authority_not_current",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    },
+    {
+      "group": "negative",
+      "case": "feed-mcp_revoke",
+      "hashes": {
+        "report-release": "sha256:d52134e1c2bc502eeaea92b964f2c81079d3da7609ae307f48084943204090ed",
+        "receiver-observations": "sha256:225e364b4925ea5d8c5da91c1b0bd5f2f9c12f9d78732e86d9347d55d58fc7b7"
+      },
+      "report-release": {
+        "before": 0,
+        "after": 0,
+        "refusal": "live_authority_not_current",
+        "states": []
+      },
+      "direct": {
+        "requests": 0,
+        "processed": 0,
+        "application_bytes": 0
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "case": "control",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 1057,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "02d72bef36a048a880772267eaf0bb9adcb0222771fe4c9485d56d23e8080510",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 561,
+      "attempt": "f5d330de09ddb488ce71173e28d6b4105de1bbfbab118b7d183bbd0866a1c91d",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:4cb55a9fc06b64d4385f88d32e20d9a6a00defff27b66f8f455c0791a90fda73",
+      "evidence": "sha256:ee12c67dc59caf62c6058548baf73e498cf8a99f7a7eaefa6787e8ac5e305324",
+      "authorization_digest": "sha256:ajPy6qWfa0fdSxCwmci0uEfG9S4lh8VTtXlmQ8sdFOI",
+      "request_digest": "sha256:f7RFswkCpZp37OBfeucGEa0RzkCJdMKhQpTu-Ahmo0c",
+      "effect_digest": "sha256:b58292e831befaaa417abb4be6028bb4c836046abbb8ccad46ad1217ae258b6f",
+      "instance_digest": "sha256:39939f6095d5bad9b5af3157e1c385e99e2e54d4cf9093426d523dd60ceb807e",
+      "gem_digest": "sha256:7f69542c09786a2eb634ec06684bea12c94ce85ef518757df8d36085e7e4d407"
+    },
+    {
+      "case": "initialized",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 1075,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "9d2d531d43778e98fe89392a894f923d8482b9dfba925762d978277c8490914f",
+      "policy_digest": "sha256:nlH3ShD64rukvVyP8IchIU5ZZonqlkeuk7J7QT5SNhs",
+      "application_bytes": 530,
+      "attempt": "81552e2589ac84a7f52e5ebfc62f28b6a1324d11e1fc732d732d2abe02876d18",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:6b362edf143893e5db46812216c063b2ca2ab34da61761182edcd051fb334e86",
+      "evidence": "sha256:00cdead24334f9e30dc98fe6e6d05b29df34ef793459aef22009828d2c42b424",
+      "authorization_digest": "sha256:VzBj-Jvt2dsejcEfsjGfKjqqV0COtLokBnnFKnsU-Qc",
+      "request_digest": "sha256:hhtVW7cpKUDYlslPmUliMGvwYB2gssg4bUtYXKBjryA",
+      "effect_digest": "sha256:715e2cdbb9a0c23fb1ec7c539ea067b853c59e6c9bf68b7045714607c53c139b",
+      "instance_digest": "sha256:7b67fb80ac4bf2506950fa134a504e2fb48c4109e2bcbfebfc344ee089865ecc",
+      "gem_digest": "sha256:0e46cd66bdd1fe552854760abd1489ec9bf5d3a4d3edb728b64839c37811d57c"
+    },
+    {
+      "case": "tools_list",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 1004,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "a8ceb2f1da3625d5b997d1027dade43747eecd196a7c56fb40cabcd42c8eeb07",
+      "policy_digest": "sha256:RLtCKCwCgs2-n5YDGEvutkLIUgQvstIWTsubbu1zp_o",
+      "application_bytes": 534,
+      "attempt": "d484acf0ff8b45f014aa43c4824958e7312db8c7a564fdf9ec3017f559acb2fe",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:ba49bd555d773d9928d2a764279156e58b1bd777cf83578d04cddfdea3d501c0",
+      "evidence": "sha256:cf749975e7ceb93de08bca46e9daa86e0e7b5f3e54357449bc8514a59abcff06",
+      "authorization_digest": "sha256:G0EoSIl-XXyGtBUDpkiw-xamYlYKDvVezccp9KEh_QI",
+      "request_digest": "sha256:xxdDhXJ77stwLhIZxPoLrd_lch5RWOgjT1bhNRrtfnc",
+      "effect_digest": "sha256:4c2e3c847bcee8f03b3092dbb99f6a0730cdcdb2b02064879c210e9414d9dd81",
+      "instance_digest": "sha256:5ba549adef30d0da7abb04e8e7d36527007613ae72558f65c7ef1e9763bfb523",
+      "gem_digest": "sha256:42cbcc24d452b1859b6931e0e7edac742cc897130d23776aa731e333d75de196"
+    },
+    {
+      "case": "tools_call",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 1115,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "512b3fa5ddc3e1e3c50eabef21f481acf8c9875897d76b8ea89136a06410af3d",
+      "policy_digest": "sha256:F7tSztDhuXIl4Iu1B-RXinLgJ2KFjMh6DElkN28mUZI",
+      "application_bytes": 600,
+      "attempt": "d463009aa7672f74b1d6959965d2a0c685ef1334b2c6321857e764344321bd56",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:52aa05f9e9aaabe4c566a33e9e9e5bd20d54c46abcbec94ecfd4a93081eb223e",
+      "evidence": "sha256:f43cf19b83f7f1f37808894c8d625933106797e9efba70690b2640cf41a3e11c",
+      "authorization_digest": "sha256:d7u_Kz9eZXKPpl2f-_TsfRDoKqKbHhGPy2WlYYsPCOg",
+      "request_digest": "sha256:8KH_h7lsla-CckcGILbpq4RGw0jIqm_pNhKT4MGsedQ",
+      "effect_digest": "sha256:366b476b3e207b4f551fb80707fc6a1581f8f377fd280b15b80fb40dd539e8e9",
+      "instance_digest": "sha256:79b6d3154a377a3bd7065de3897d978bea8bce28fd8e3dfe9301a56286c7df1b",
+      "gem_digest": "sha256:e660258d90c4cdf3de563146917c0041254640849cebf6e9268e8a02a68bd2cc"
+    },
+    {
+      "case": "terminate",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 1119,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "1c55f3405ad87ed2fb1a7dde8469569f5eccf0596443b7a66ec0803457fa4c77",
+      "policy_digest": "sha256:GEgT6Uerv7VfbKsCBb_3xp1hEn-HEhiifvdSZ8P8Shc",
+      "application_bytes": 477,
+      "attempt": "df88e4168f8ca58d7ee2bea8f016eecd5329c446d1e291b21065763146fcdc11",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "CONFIRMED"
+      ],
+      "outcome": "CONFIRMED",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:7b0d576ac363df8fb983e22af807274eb51d6f4b63a3382c842eeec8c6c48d59",
+      "evidence": "sha256:8d4a6f68edaa51adc9f557eeee381cf3073bbcf99a06deabff5fac7fa659e002",
+      "authorization_digest": "sha256:jA4BqQrTId6PSEQzBOHfkKzpFccSXUjWEmwjqpfmqvQ",
+      "request_digest": "sha256:eEcOOkw7PTsd93JkoGSoyuO88JLBeFMn1SGvnxX-Coc",
+      "effect_digest": "sha256:3811407865f3af34d85d326ee01d0dd4460075f14af041189c3586331cb27646",
+      "instance_digest": "sha256:992e6ea058928817597add05438a5489affea4581929c6327033b40afa10d119",
+      "gem_digest": "sha256:7cd5c526311ffb8ebd4516c2b21c3085ce92572a88776e16c061f2049000d95a"
+    },
+    {
+      "case": "lost_reply",
+      "processed": 1,
+      "approval": "unmeasured",
+      "release_ms": 936,
+      "refusal": null,
+      "decision": "ALLOW",
+      "operation_digest": "491c737a783f6ac4b9d92f7307dcb78de255ac449b1409c1b467d51320d45ff9",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 561,
+      "attempt": "37607ecf64c86ef224b35a79ae38c67a8ee94daac78136a307f25338ab8d802f",
+      "history": [
+        "RESERVED",
+        "DISPATCHING",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "outcome": "UNKNOWN",
+      "receipt": "UNKNOWN",
+      "retry": "replayed_authorization",
+      "event": "sha256:bb3f530ca7c0e47a65ae8fd9a27a0d54130a1a735af4abfc37a211109f5f685b",
+      "evidence": null,
+      "authorization_digest": "sha256:ZurOivevNfsr5Vv334VxBuajun7d5xS7Ly1yhgMo_vs",
+      "request_digest": "sha256:lKUJGlt50ypGDMFLMnjV2Ba6jNbGvD6oZYISkYUSeb4",
+      "effect_digest": "sha256:6091fdda9abf60e99f7882615692a57db1f45601d06b6c183592fd22da4359d4",
+      "instance_digest": "sha256:aca920f439fbb6c437e4c61e419ff08ea781ee82aaa038e6b039f8fa82308636",
+      "gem_digest": "sha256:40f53a0a7da6ae0f68b079715ffd6ff53a529fd8f0b68eaf5b4a2bb15e94c5a5"
+    },
+    {
+      "case": "revoke",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 522,
+      "refusal": "live_authority_not_current",
+      "decision": "ALLOW",
+      "operation_digest": "073778185d1a0df1b00263c7db076585022e21bf6d5e932822fa8e4d353ac172",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "gap",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 529,
+      "refusal": "live_authority_not_current",
+      "decision": "ALLOW",
+      "operation_digest": "2551b0188fbde05f4715a438ad45ff7acaeaa0fffe5d3ec54e2ddb9e2b9ff97c",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "binding",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 561,
+      "refusal": "reviewed_installation_binding_changed",
+      "decision": "ALLOW",
+      "operation_digest": "4da67d2c3b21bab53f19f167e75f34ca66306c37357c3123ef336d05a33ac84c",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "expiry",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 5636,
+      "refusal": "live_authority_not_current",
+      "decision": "ALLOW",
+      "operation_digest": "f9f8bf9f2bddc38724dee982bbdbd0cebba4f8452016c2ac4e5e05959bcb9117",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "drift",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 692,
+      "refusal": "observed_context_changed",
+      "decision": "ALLOW",
+      "operation_digest": "49939f370447bad083a3609d12d00a47f1939b82d3cae54e98f0fdf45b30084b",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    },
+    {
+      "case": "outage",
+      "processed": 0,
+      "approval": "unmeasured",
+      "release_ms": 528,
+      "refusal": "live_authority_not_current",
+      "decision": "ALLOW",
+      "operation_digest": "0a00e80c39a833f2583204036f667dd5c404397a3bde962f7d911b566c10a05b",
+      "policy_digest": "sha256:e8sFdOqJklntAJdoCkaJOoNalY-29pJpX2h_MgOUE3o",
+      "application_bytes": 0,
+      "history": [],
+      "outcome": "refused"
+    }
+  ],
+  "cleanup": {
+    "negative": {
+      "observed": 7,
+      "pending": 0
+    },
+    "positive": {
+      "observed": 1,
+      "pending": 0
+    }
+  },
+  "authority_exit": 1,
+  "services": {
+    "positive": {
+      "log_digest": "sha256:3f4157829fe299c44185e4406d3c3656d8458300e9bc34c7ddffcefe76b5e1bc",
+      "cases": {
+        "testGapSurvivesOwnedDatabaseProcessRestart": [
+          "skipped"
+        ],
+        "testSignedEnrollmentComposesThroughNativeDecideAndFinalAction": [
+          "skipped"
+        ]
+      },
+      "exitCode": 0,
+      "artifacts": {
+        "Auctor": "507fe69799d0210bb5466f4eee3e288fa1d7068674e72ee4f7b4f2596a6df218",
+        "DECIDE": "8fa21fd1f3ddcadf0a84f6dc990b6af1a757eed518ab7a041cf0cb282edf839d",
+        "FEED_ACTION": "9eaa9c6fffbb6e157454f56b6af96a47d94e01060030f69cae21e7f272f912c0"
+      },
+      "commit": "9e1b53c40247daeac06a3aa94e1d817b6a913a2a",
+      "worktreeClean": true,
+      "seconds": 58.313,
+      "surrealdb": "3.1.4 for macos on aarch64",
+      "buildConfiguration": "debug",
+      "summaries": [
+        "Executed 35 tests, with 2 tests skipped and 0 failures (0 unexpected) in 50.797 (50.802) seconds"
+      ]
+    },
+    "negative": {
+      "log_digest": "sha256:26195b8610bd36fafd565777556dabaa64780eec3da57ec27bc752553d6f8c71",
+      "cases": {
+        "testGapSurvivesOwnedDatabaseProcessRestart": [
+          "skipped"
+        ],
+        "testSignedEnrollmentComposesThroughNativeDecideAndFinalAction": [
+          "skipped"
+        ]
+      },
+      "exitCode": 0,
+      "artifacts": {
+        "Auctor": "507fe69799d0210bb5466f4eee3e288fa1d7068674e72ee4f7b4f2596a6df218",
+        "DECIDE": "8fa21fd1f3ddcadf0a84f6dc990b6af1a757eed518ab7a041cf0cb282edf839d",
+        "FEED_ACTION": "9eaa9c6fffbb6e157454f56b6af96a47d94e01060030f69cae21e7f272f912c0"
+      },
+      "commit": "9e1b53c40247daeac06a3aa94e1d817b6a913a2a",
+      "worktreeClean": true,
+      "seconds": 60.64,
+      "surrealdb": "3.1.4 for macos on aarch64",
+      "buildConfiguration": "debug",
+      "summaries": [
+        "Executed 35 tests, with 2 tests skipped and 0 failures (0 unexpected) in 55.133 (55.138) seconds"
+      ]
+    },
+    "authority": {
+      "log_digest": "sha256:19d01acb6d15bd41a93306b51a50a5968bbfa0aaa2f88e359126c1aad3345580",
+      "cases": {
+        "testGapSurvivesOwnedDatabaseProcessRestart": [
+          "passed"
+        ],
+        "testSignedEnrollmentComposesThroughNativeDecideAndFinalAction": [
+          "failed"
+        ]
+      },
+      "exitCode": 1,
+      "artifacts": {
+        "Auctor": "507fe69799d0210bb5466f4eee3e288fa1d7068674e72ee4f7b4f2596a6df218",
+        "DECIDE": "8fa21fd1f3ddcadf0a84f6dc990b6af1a757eed518ab7a041cf0cb282edf839d",
+        "ACTION": "6eb6ca07ce83d0a5f63f1a2e8db89e74b859957d7785b0ad8afc499ca0124473"
+      },
+      "commit": "9e1b53c40247daeac06a3aa94e1d817b6a913a2a",
+      "worktreeClean": true,
+      "seconds": 68.129,
+      "surrealdb": "3.1.4 for macos on aarch64",
+      "buildConfiguration": "debug",
+      "summaries": [
+        "Executed 35 tests, with 2 failures (1 unexpected) in 25.577 (25.582) seconds"
+      ]
+    }
+  }
+}

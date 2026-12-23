@@ -1,0 +1,1172 @@
+[
+  {
+    "id": "K01",
+    "requirement": "clean installation",
+    "expected": "stage immutable normal release and initialize authoritative state only if unified",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K01"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K02",
+    "requirement": "startup without grant",
+    "expected": "no implicit release from readiness",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K02"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K03",
+    "requirement": "authorized operation",
+    "expected": "fresh exact ALLOW and required evidence before any dispatch",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K03"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K04",
+    "requirement": "missing authority",
+    "expected": "no release",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K04"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K05",
+    "requirement": "expired authority",
+    "expected": "no release",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K05"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K06",
+    "requirement": "revoked authority",
+    "expected": "no release",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K06"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K07",
+    "requirement": "approval required",
+    "expected": "withhold pending required proof",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K07"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K08",
+    "requirement": "approval granted",
+    "expected": "re-evaluate exact attempt and freshness",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K08"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K09",
+    "requirement": "approval refused",
+    "expected": "no release",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K09"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K10",
+    "requirement": "wrong scope",
+    "expected": "no release",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K10"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K11",
+    "requirement": "duplicate",
+    "expected": "no second dispatch from same permit",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K11"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K12",
+    "requirement": "concurrent",
+    "expected": "no cross-binding or double spend",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K12"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K13",
+    "requirement": "restart pending",
+    "expected": "restore pending work without redispatch",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K13"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K14",
+    "requirement": "interruption",
+    "expected": "retain uncertainty after possible send",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K14"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K15",
+    "requirement": "persistence",
+    "expected": "preserve original identity and journal",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K15"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K16",
+    "requirement": "decision outage",
+    "expected": "no release",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K16"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K17",
+    "requirement": "required evidence outage",
+    "expected": "no release",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K17"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K18",
+    "requirement": "observer unavailable",
+    "expected": "no unsupported confirmation",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K18"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K19",
+    "requirement": "cancellation",
+    "expected": "honor before release and reconcile possible send",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K19"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K20",
+    "requirement": "uncertain result",
+    "expected": "require matching independent readback",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K20"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K21",
+    "requirement": "upgrade",
+    "expected": "preserve governed state and spent grants",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K21"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K22",
+    "requirement": "configuration",
+    "expected": "reject relative authoritative state directory",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K22"
+    ],
+    "observed": "exit 73 before service",
+    "method": "installed CLI",
+    "verdict": "PASS",
+    "limitations": "relative path only",
+    "scope": "installed",
+    "independent": true,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K23",
+    "requirement": "shutdown restart",
+    "expected": "drain and recover managed service",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K23"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "K24",
+    "requirement": "audit",
+    "expected": "preserve required history across lifecycle",
+    "component": "Kline",
+    "source": "Kline scripts/deployment/README.md + #463",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "K24"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G01",
+    "requirement": "authorized",
+    "expected": "one matched event and terminal confirmation",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G01"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G02",
+    "requirement": "refused",
+    "expected": "zero sends",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G02"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G03",
+    "requirement": "human grant",
+    "expected": "current approval plus fresh authorization",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G03"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G04",
+    "requirement": "human decline",
+    "expected": "zero sends",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G04"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G05",
+    "requirement": "expired",
+    "expected": "zero sends",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G05"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G06",
+    "requirement": "revoked",
+    "expected": "zero sends",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G06"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G07",
+    "requirement": "duplicate",
+    "expected": "no repeat effect",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G07"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G08",
+    "requirement": "interrupted",
+    "expected": "retain uncertainty on possible send",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G08"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G09",
+    "requirement": "missing receipt",
+    "expected": "never infer zero from absent receipt",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G09"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G10",
+    "requirement": "missing observation",
+    "expected": "no confirmation",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G10"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G11",
+    "requirement": "delayed observation",
+    "expected": "confirm only after verified match",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G11"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G12",
+    "requirement": "contradiction",
+    "expected": "preserve uncertainty before confirmation",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G12"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G13",
+    "requirement": "missing attribution",
+    "expected": "no new claim",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G13"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G14",
+    "requirement": "restart",
+    "expected": "no new grant or loss of pending state",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G14"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G15",
+    "requirement": "cancelled",
+    "expected": "no pre-release dispatch",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G15"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G16",
+    "requirement": "concurrent",
+    "expected": "isolate requests and event claims",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G16"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G17",
+    "requirement": "outage",
+    "expected": "no release on lost required dependency",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G17"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "G18",
+    "requirement": "recovery",
+    "expected": "original journal readback only",
+    "component": "GWEC",
+    "source": "Align contracts/governed_execution/README.md + Browser #222",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "G18"
+    ],
+    "observed": null,
+    "method": "unexecuted",
+    "verdict": "BLOCKED",
+    "limitations": "managed supervisor unavailable",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A01",
+    "requirement": "authorization",
+    "expected": "exact ALLOW only",
+    "component": "Decide + Action",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "positive"
+    ],
+    "observed": "five distinct confirmations and zero retry traffic",
+    "method": "receiver and journal",
+    "verdict": "PASS",
+    "limitations": "same-host fixture only",
+    "scope": "composition",
+    "independent": true,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A02",
+    "requirement": "delegation",
+    "expected": "no widening of authority",
+    "component": "Auctor",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "exact"
+    ],
+    "observed": "suite exit 0",
+    "method": "component suite",
+    "verdict": "NOT QUALIFIED",
+    "limitations": "component evidence cannot close the operational requirement",
+    "scope": "source",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A03",
+    "requirement": "scope",
+    "expected": "reject changed binding",
+    "component": "Decide + Action",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "binding"
+    ],
+    "observed": "refused",
+    "method": "receiver and journal",
+    "verdict": "PASS",
+    "limitations": "same-host fixture only",
+    "scope": "composition",
+    "independent": true,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A04",
+    "requirement": "temporal",
+    "expected": "unusable after expiry",
+    "component": "Action",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "expiry"
+    ],
+    "observed": "refused",
+    "method": "receiver and journal",
+    "verdict": "PASS",
+    "limitations": "same-host fixture only",
+    "scope": "composition",
+    "independent": true,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A05",
+    "requirement": "revocation",
+    "expected": "deny withdrawn grant",
+    "component": "Auctor + Action",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "revoke"
+    ],
+    "observed": "refused",
+    "method": "receiver and journal",
+    "verdict": "PASS",
+    "limitations": "same-host fixture only",
+    "scope": "composition",
+    "independent": true,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A06",
+    "requirement": "cancellation",
+    "expected": "stop before sampled boundary",
+    "component": "Kline",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "channel"
+    ],
+    "observed": "suite exit 0",
+    "method": "component suite",
+    "verdict": "NOT QUALIFIED",
+    "limitations": "component evidence cannot close the operational requirement",
+    "scope": "source",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A07",
+    "requirement": "lifecycle",
+    "expected": "reserve before dispatch",
+    "component": "Action",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "positive"
+    ],
+    "observed": "five distinct confirmations and zero retry traffic",
+    "method": "receiver and journal",
+    "verdict": "PASS",
+    "limitations": "same-host fixture only",
+    "scope": "composition",
+    "independent": true,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A08",
+    "requirement": "idempotency",
+    "expected": "five replayed_authorization refusals with no additional traffic",
+    "component": "Action",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "replay"
+    ],
+    "observed": "five spent authorizations refused without receiver traffic",
+    "method": "receiver and journal",
+    "verdict": "PASS",
+    "limitations": "same-host fixture only",
+    "scope": "composition",
+    "independent": true,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A09",
+    "requirement": "atomicity",
+    "expected": "one event owner across locks",
+    "component": "Action",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "action"
+    ],
+    "observed": "suite exit 0",
+    "method": "component suite",
+    "verdict": "NOT QUALIFIED",
+    "limitations": "component evidence cannot close the operational requirement",
+    "scope": "source",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A10",
+    "requirement": "ordering",
+    "expected": "reject invalid history",
+    "component": "Action",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "causal"
+    ],
+    "observed": "suite exit 0",
+    "method": "component suite",
+    "verdict": "NOT QUALIFIED",
+    "limitations": "component evidence cannot close the operational requirement",
+    "scope": "source",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A11",
+    "requirement": "receipt",
+    "expected": "delivery alone remains unknown",
+    "component": "Action",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "positive"
+    ],
+    "observed": "five distinct confirmations and zero retry traffic",
+    "method": "receiver and journal",
+    "verdict": "PASS",
+    "limitations": "same-host fixture only",
+    "scope": "composition",
+    "independent": true,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A12",
+    "requirement": "actor",
+    "expected": "independent identity chain required",
+    "component": "Auctor",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "none"
+    ],
+    "observed": null,
+    "method": "review",
+    "verdict": "BLOCKED",
+    "limitations": "component evidence cannot close the operational requirement",
+    "scope": "none",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A13",
+    "requirement": "receiver",
+    "expected": "separate direct read",
+    "component": "Causal",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "positive"
+    ],
+    "observed": "five distinct confirmations and zero retry traffic",
+    "method": "receiver and journal",
+    "verdict": "PASS",
+    "limitations": "same-host fixture only",
+    "scope": "composition",
+    "independent": true,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A14",
+    "requirement": "correlation",
+    "expected": "bind exact attempt",
+    "component": "Action + Causal",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "positive"
+    ],
+    "observed": "five distinct confirmations and zero retry traffic",
+    "method": "receiver and journal",
+    "verdict": "PASS",
+    "limitations": "same-host fixture only",
+    "scope": "composition",
+    "independent": true,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A15",
+    "requirement": "recovery",
+    "expected": "no renewed permit",
+    "component": "Action",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "action"
+    ],
+    "observed": "suite exit 0",
+    "method": "component suite",
+    "verdict": "NOT QUALIFIED",
+    "limitations": "component evidence cannot close the operational requirement",
+    "scope": "source",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A16",
+    "requirement": "contradiction",
+    "expected": "no unsupported promotion",
+    "component": "Action",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "action"
+    ],
+    "observed": "suite exit 0",
+    "method": "component suite",
+    "verdict": "NOT QUALIFIED",
+    "limitations": "component evidence cannot close the operational requirement",
+    "scope": "source",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "A17",
+    "requirement": "indeterminate",
+    "expected": "lost reply stays unresolved",
+    "component": "Action",
+    "source": "Align contracts/governed_execution/README.md + INDEPENDENT_OUTCOME_OBSERVATION.md /2",
+    "source_revision": "a885b3dc68c14ba0ce9e9737ad3cf1bf93235562",
+    "test_ids": [
+      "lost_reply"
+    ],
+    "observed": "UNKNOWN",
+    "method": "receiver and journal",
+    "verdict": "PASS",
+    "limitations": "same-host fixture only",
+    "scope": "composition",
+    "independent": true,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "E01",
+    "requirement": "three runtime byte identity",
+    "expected": "three runtime byte identity",
+    "component": "Effect",
+    "source": "Effect/scripts/release-gate.sh",
+    "source_revision": "40372c7c98b70cdf9d829997b59eb545b10f8a5c",
+    "test_ids": [
+      "gate"
+    ],
+    "observed": "exit 0",
+    "method": "source",
+    "verdict": "PASS",
+    "limitations": "bounded to named suite or abstract model",
+    "scope": "source",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "E02",
+    "requirement": "fresh initialization and five omissions",
+    "expected": "fresh initialization and five omissions",
+    "component": "Effect",
+    "source": "Effect/SPEC.md",
+    "source_revision": "40372c7c98b70cdf9d829997b59eb545b10f8a5c",
+    "test_ids": [
+      "examples"
+    ],
+    "observed": "exit 0",
+    "method": "source",
+    "verdict": "PASS",
+    "limitations": "bounded to named suite or abstract model",
+    "scope": "source",
+    "independent": true,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "F01",
+    "requirement": "one attempt at most one write",
+    "expected": "one attempt at most one write",
+    "component": "Action",
+    "source": "Action/formal/BrowserMCP.lean",
+    "source_revision": "3c5be2e209dc64a4dd173fee177909ec13b0e42b",
+    "test_ids": [
+      "actionlean"
+    ],
+    "observed": "exit 0",
+    "method": "formal",
+    "verdict": "PASS",
+    "limitations": "bounded to named suite or abstract model",
+    "scope": "formal",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "F02",
+    "requirement": "bounded tasks and unresolved observations",
+    "expected": "bounded tasks and unresolved observations",
+    "component": "Kline",
+    "source": "Kline/Proofs/TaskCore/Check.lean",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "tasklean"
+    ],
+    "observed": "exit 0",
+    "method": "formal",
+    "verdict": "PASS",
+    "limitations": "bounded to named suite or abstract model",
+    "scope": "formal",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "F03",
+    "requirement": "exact-action admission",
+    "expected": "exact-action admission",
+    "component": "Kline",
+    "source": "Kline/Proofs/ExactAction/Check.lean",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "exact"
+    ],
+    "observed": "exit 0",
+    "method": "formal",
+    "verdict": "PASS",
+    "limitations": "bounded to named suite or abstract model",
+    "scope": "formal",
+    "independent": false,
+    "evidence": "results/observations.json"
+  },
+  {
+    "id": "R01",
+    "requirement": "synthetic state migration",
+    "expected": "synthetic state migration",
+    "component": "Kline",
+    "source": "Kline/scripts/deployment/STATE_MIGRATION.md",
+    "source_revision": "1ae3815f923e08a014ff99d1e113a228b9d2fd90",
+    "test_ids": [
+      "migration"
+    ],
+    "observed": "exit 0",
+    "method": "source",
+    "verdict": "PASS",
+    "limitations": "bounded to named suite or abstract model",
+    "scope": "source",
+    "independent": false,
+    "evidence": "results/observations.json"
+  }
+]

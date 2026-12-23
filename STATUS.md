@@ -2178,3 +2178,10 @@ Final evidence:
 - [x] #278 review (PR #279): per-case Linux assertion summaries re-derived from exported evidence, with the checker; the collector-loss 144 ms figure reproduced from retained timing. ZeroK sandbox-required probe rerun with command, image identity, exit status and redacted stderr under SHA256SUMS. Both original failures stay recorded, and the ZeroK positive gate stays blocked.
 - [x] #278 follow-up review (r4901026204): the Linux checker fails explicitly on any absent mandatory file (action-probes.json for released cases), and the required files are documented. A synthetic self-test covers 6 cases; it fails against the previous checker. Published output regenerated: the passes are unchanged at 12/12, and the two failures are now 10/12 with action-probes.json missing.
 - [x] #278 evidence-integrity recheck (comment 7668383810): every required file must also be listed in, and match, the manifest; a retained failure.json vetoes success; the exact assertion set is required; timing is reported only when manifest-bound. Four new self-test controls (10 total) fail against d83daf23. Regenerated: passes unchanged at 12/12; both failures now 9/12.
+
+- [ ] #300 Qualify the managed Kline supervisor and complete integrated GWEC coverage. Retain scoped local runs under docs/gwec-285/qualification-300.
+
+- [x] #301 Bind mandatory Effect checks to individual phases, verify foreground drain and compare fresh exports under #300. Second controller resumed after component checks.
+- [x] #301 Exercise owned database restart with a revoked authority and fresh heartbeat. Record signed enrollment independently.
+- [ ] #302 Diagnose the incomplete termination trial under #300. Retain the four-event result.
+- [x] #301 Run the consolidated local campaign without resumption. Retain the authority failure, split-state refusal, separate restart result and #302 comparison. Exit 2.

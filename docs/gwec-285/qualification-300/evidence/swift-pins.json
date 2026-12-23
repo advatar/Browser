@@ -1,0 +1,70 @@
+[
+  {
+    "identity": "align",
+    "state": {
+      "revision": "830d17672737b356273b9ad4a61489dd94977d3d"
+    }
+  },
+  {
+    "identity": "effect",
+    "state": {
+      "revision": "6e4af6f9f08b8c963c9929f2c2e043837418537b",
+      "version": "0.1.1"
+    }
+  },
+  {
+    "identity": "jsonschema.swift",
+    "state": {
+      "revision": "d14de4b2d9205068c9db89c00d097ca43c897000",
+      "version": "0.6.0"
+    }
+  },
+  {
+    "identity": "pathkit",
+    "state": {
+      "revision": "3bfd2737b700b9a36565a8c94f4ad2b050a5e574",
+      "version": "1.0.1"
+    }
+  },
+  {
+    "identity": "spectre",
+    "state": {
+      "revision": "26cc5e9ae0947092c7139ef7ba612e34646086c7",
+      "version": "0.10.1"
+    }
+  },
+  {
+    "identity": "state",
+    "state": {
+      "revision": "eba934bb8d8cd0a3f46f78c2969a8af28440a9cc",
+      "version": "0.9.0"
+    }
+  },
+  {
+    "identity": "swift-log",
+    "state": {
+      "revision": "bbd81b6725ae874c69e9b8c8804d462356b55523",
+      "version": "1.10.1"
+    }
+  },
+  {
+    "identity": "swift-log-oslog",
+    "state": {
+      "revision": "df9ce289aa3a27eac33ee89a7e9bb62cbea87a18",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "identity": "unilogger",
+    "state": {
+      "revision": "ac9bd44abea86b034475eed2c0091e5650f0cb3b"
+    }
+  },
+  {
+    "identity": "yams",
+    "state": {
+      "revision": "3d6871d5b4a5cd519adf233fbb576e0a2af71c17",
+      "version": "5.4.0"
+    }
+  }
+]
