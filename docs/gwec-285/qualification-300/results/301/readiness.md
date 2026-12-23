@@ -5,13 +5,13 @@
 |Area|Verdict|Reason|
 |---|---|---|
 |A Kline implementation|NOT QUALIFIED|Infrastructure and channel tests cannot establish the supervisor chain.|
-|B Installed Kline|BLOCKED|Managed state preflight refused both installations.|
+|B Installed Kline|BLOCKED|Managed state preflight refused all three installations.|
 |C Action lifecycle|NOT QUALIFIED|Reservation correction is local and review remains open.|
 |D Action reconciliation|NOT QUALIFIED|Scoped receiver and journal observations, no full installed lifecycle.|
 |E Effect contract|NOT QUALIFIED|Fixture identity does not establish all provenance and finality obligations.|
 |F Frozen local Effect gate|PASS|18 phases and eight receipt controls on 40372c7c.|
 |G Causal attribution|NOT QUALIFIED|Independent local readback with shared host custody.|
-|H Decision and authority|NOT QUALIFIED|MCP enrollment failed twice. Another profile passed.|
+|H Decision and authority|NOT QUALIFIED|MCP enrollment failed three times. Another profile passed.|
 |I End to end|BLOCKED|No managed supervisor or controlled downstream GET chain.|
 |J Recovery|NOT QUALIFIED|Database revocation and gap verified. Installed rollback outstanding.|
 |K Evidence|NOT QUALIFIED|Incomplete journeys and no independent custody.|
@@ -32,6 +32,12 @@ Nearest-rank milliseconds. Columns give offered and completed, median, p95, p99 
 |---|---|---|---|---|---|
 |Foreground start 1|12/12|48.004|123.417|123.417|123.417|
 |Foreground start 2|12/12|26.148|80.664|80.664|80.664|
+|Foreground start 3|12/12|10.837|16.074|16.074|16.074|
+|Owner release 3|5/5|872|942|942|942|
+|Fault release 3|7/7|397|5452|5452|5452|
+|Corrected journal 3, batch 1|1/1|87.402|87.402|87.402|87.402|
+|Corrected journal 3, batch 8|8/8|43.943|54.419|54.419|54.419|
+|Corrected journal 3, batch 32|32/32|69.508|90.049|90.980|90.980|
 |Owner release 1|5/5|1540|1698|1698|1698|
 |Owner release 2|5/5|856|867|867|867|
 |Fault release 1|7/7|612|5700|5700|5700|
@@ -39,6 +45,8 @@ Nearest-rank milliseconds. Columns give offered and completed, median, p95, p99 
 |Corrected journal 1, batch 1|1/1|50.037|50.037|50.037|50.037|
 |Corrected journal 1, batch 8|8/8|68.149|75.611|75.611|75.611|
 |Corrected journal 1, batch 32|32/32|104.223|166.013|170.661|170.661|
+
+The third corrected journal workload completed all 41 offered operations with no unsubmitted work, timeouts, failures or incomplete operations. CPU equivalent was 39.25 percent, peak footprint 36,897,392 bytes and batch 32 growth 282,624 bytes. See [measurements](final/results/correction.json) for all samples. Owner and fault rows measure baseline sessions. The second corrected session failed before completing the fifth release and has no complete latency series.
 
 The first corrected journal campaign recorded 41 submissions and completions, no unsubmitted work, failures, timeouts or incomplete operations. Peak footprint was 37,962,352 bytes, CPU equivalent 55.48 percent for the timed process tree. Batch 32 grew the SQLite file by 282,624 bytes. Median reservation, dispatch and acceptance markers, and reopen/reconcile took 19.381, 41.881 and 41.691 ms. See correction.json under each run for raw microseconds. Foreground peak sampled RSS was 10,448 KiB for each series. Two first-run expiry refusals failed the stronger replay expectation. Enrollment failures are outside the latency sample. No distinct installed decision, authority, observer, attribution, recovery or total journey timing was obtained. No missing stage is counted as a zero-cost stage.
 

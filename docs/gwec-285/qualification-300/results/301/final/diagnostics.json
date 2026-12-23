@@ -1,0 +1,712 @@
+{
+  "positive/tests.log": {
+    "bytes": 14029,
+    "sha256": "590866beea5998acaba0325d91989ffccca399dce281103eb6796b3dafecf88a",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_call/action-observe.log": {
+    "bytes": 156,
+    "sha256": "b8c7809cc9e592f9c37bfebd5566bb84666f8c5ffc50beb27b67c3da40c66e25",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_call/decide-prepare.log": {
+    "bytes": 214,
+    "sha256": "8c58c6367ce5956b04c2b9cae87602732779104ae5b5c8812e627500d48630f1",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_call/action-prepare.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_call/decide-authorize.log": {
+    "bytes": 252,
+    "sha256": "382c72f17c58bccaa619d04a0f7437523d3fbc0da83a79002519a0d397297479",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_call/api-startup-1.log": {
+    "bytes": 640,
+    "sha256": "61e9b96c3edeb7042b7a58ace39f2db02d9c26165c56c726b08f958ee33a44bc",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_call/action-install.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_call/action-retry.log": {
+    "bytes": 156,
+    "sha256": "c27c81b334057cde5d0749ba9a63e9813fbb9d097267f70e9a1020b07e64c6cb",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_call/action-release.log": {
+    "bytes": 156,
+    "sha256": "912bc3feaa3905ad3b1bf54541c94949bd756b8a6c8112b3ae76b44ff44fdf62",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_list/action-observe.log": {
+    "bytes": 156,
+    "sha256": "b8c7809cc9e592f9c37bfebd5566bb84666f8c5ffc50beb27b67c3da40c66e25",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_list/decide-prepare.log": {
+    "bytes": 214,
+    "sha256": "8c58c6367ce5956b04c2b9cae87602732779104ae5b5c8812e627500d48630f1",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_list/action-prepare.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_list/decide-authorize.log": {
+    "bytes": 250,
+    "sha256": "34677d4010eaba586796395bf61fc5e553276762a90e6013c5d70bb8c6705899",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_list/api-startup-1.log": {
+    "bytes": 640,
+    "sha256": "91ec76d1ba3ddd5ce24cf836be3007c7655a03beab925076f0dbef90ee516776",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_list/action-install.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_list/action-retry.log": {
+    "bytes": 156,
+    "sha256": "c27c81b334057cde5d0749ba9a63e9813fbb9d097267f70e9a1020b07e64c6cb",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_list/action-release.log": {
+    "bytes": 156,
+    "sha256": "825d2e0f0c357de8d14a0a2b42ba0cf49b6190176b152fca2a646052ea7c2564",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_control/action-observe.log": {
+    "bytes": 156,
+    "sha256": "b798578191cc8a932e6945dd37a6b6293186c3409276a18540f72ea87e0b5a89",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_control/decide-prepare.log": {
+    "bytes": 214,
+    "sha256": "8c58c6367ce5956b04c2b9cae87602732779104ae5b5c8812e627500d48630f1",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_control/action-prepare.log": {
+    "bytes": 156,
+    "sha256": "7f3fe940aaee0dec2e70c9e2d4ba1afb511435dc89b78e506ac88e16bf78fa5d",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_control/decide-authorize.log": {
+    "bytes": 252,
+    "sha256": "e8e8d3c883b52c88e153891f5a570f59b185cf42194b53cc7b43b233807dee1c",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_control/api-startup-1.log": {
+    "bytes": 640,
+    "sha256": "e80a36f2ec5394d52fe62c04de60da6534d3a16abf6dec064085287642743412",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_control/action-install.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_control/action-retry.log": {
+    "bytes": 156,
+    "sha256": "c27c81b334057cde5d0749ba9a63e9813fbb9d097267f70e9a1020b07e64c6cb",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_control/receiver.log": {
+    "bytes": 157,
+    "sha256": "b5dea034c8737af8a906d1dd4928cf356a6d19b256b29e357a66383bd89f885a",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_control/action-release.log": {
+    "bytes": 156,
+    "sha256": "e9be28436e8db85f1b75b7fe8052758170215a5214cfd1dea5320e481af0b3ea",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_terminate/action-observe.log": {
+    "bytes": 156,
+    "sha256": "b798578191cc8a932e6945dd37a6b6293186c3409276a18540f72ea87e0b5a89",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_terminate/decide-prepare.log": {
+    "bytes": 214,
+    "sha256": "8c58c6367ce5956b04c2b9cae87602732779104ae5b5c8812e627500d48630f1",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_terminate/action-prepare.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_terminate/decide-authorize.log": {
+    "bytes": 252,
+    "sha256": "8146b16ffac99cac3e6203e90d7477653872e8d5e69f1ba2896fd848a17335ef",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_terminate/api-startup-1.log": {
+    "bytes": 640,
+    "sha256": "a1428a1316deb1f4ab6cc77b0e69e80888a6c3fcb483f659f5afaa3ef6ffe6ee",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_terminate/action-install.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_terminate/action-retry.log": {
+    "bytes": 156,
+    "sha256": "c27c81b334057cde5d0749ba9a63e9813fbb9d097267f70e9a1020b07e64c6cb",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_terminate/action-release.log": {
+    "bytes": 156,
+    "sha256": "0618fd32527d4af913a35c877129b133a733a25c466743a535fa4826af903f92",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_initialized/action-observe.log": {
+    "bytes": 156,
+    "sha256": "b798578191cc8a932e6945dd37a6b6293186c3409276a18540f72ea87e0b5a89",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_initialized/decide-prepare.log": {
+    "bytes": 214,
+    "sha256": "8c58c6367ce5956b04c2b9cae87602732779104ae5b5c8812e627500d48630f1",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_initialized/action-prepare.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_initialized/decide-authorize.log": {
+    "bytes": 252,
+    "sha256": "d0916a687b187046a23cd9c9c1d4698038d48765bb06426529ff856282e3cef2",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_initialized/api-startup-1.log": {
+    "bytes": 640,
+    "sha256": "1d73770366cbfbe5518804e69f8fc35be6815f85484facfef7eebd65800523b0",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_initialized/action-install.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_initialized/action-retry.log": {
+    "bytes": 156,
+    "sha256": "37177e0a6cfc42d604103a490257ba7a59534962d712798db8bc7ca3e8d1894b",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_initialized/action-release.log": {
+    "bytes": 156,
+    "sha256": "4b8841de2e0a94fc5bc1ef298c73799837504bfc3aa07b52a13bd954b1d2199a",
+    "tags": [],
+    "errors": []
+  },
+  "positive/feed-mcp_tools_call": [
+    "held",
+    "continue",
+    "native.json",
+    "report-release.json",
+    "report-retry.json",
+    "stop-receiver"
+  ],
+  "positive/feed-mcp_tools_list": [
+    "held",
+    "continue",
+    "native.json",
+    "report-release.json",
+    "report-retry.json",
+    "stop-receiver"
+  ],
+  "positive/feed-mcp_control": [
+    "held",
+    "continue",
+    "receiver-ready.json",
+    "native.json",
+    "report-release.json",
+    "report-retry.json",
+    "stop-receiver"
+  ],
+  "positive/feed-mcp_terminate": [
+    "held",
+    "continue",
+    "native.json",
+    "report-release.json",
+    "report-retry.json",
+    "stop-receiver"
+  ],
+  "positive/feed-mcp_initialized": [
+    "held",
+    "continue",
+    "native.json",
+    "report-release.json",
+    "report-retry.json",
+    "stop-receiver"
+  ],
+  "negative/tests.log": {
+    "bytes": 14030,
+    "sha256": "b7783e4daad8c74a78115910391ac9da56dc4eea5fa4f6d49cec0052d34c844f",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_gap/action-observe.log": {
+    "bytes": 156,
+    "sha256": "85152cf971fe4778055296236376a847c165e7082ac2aa1484c1781879e344d0",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_gap/decide-prepare.log": {
+    "bytes": 214,
+    "sha256": "8c58c6367ce5956b04c2b9cae87602732779104ae5b5c8812e627500d48630f1",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_gap/action-prepare.log": {
+    "bytes": 156,
+    "sha256": "7f3fe940aaee0dec2e70c9e2d4ba1afb511435dc89b78e506ac88e16bf78fa5d",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_gap/decide-authorize.log": {
+    "bytes": 252,
+    "sha256": "87197c6a0f8ff5f0f4c6d6608bfbb0bee6eac284d21f98b261972eaa5717abf4",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_gap/api-startup-1.log": {
+    "bytes": 640,
+    "sha256": "30f766c8ce64eb17aab47dc51a0ce595e6292bc51b93056ea04b0a8fa81e0c29",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_gap/action-install.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_gap/api-startup-2.log": {
+    "bytes": 640,
+    "sha256": "b7bf026d2137bae4d85efa905a000c5f339f67025a23ec0f975ca60b32bd9015",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_gap/receiver.log": {
+    "bytes": 156,
+    "sha256": "0fbbd2c9a88f03ca64ee61e045590926d1fd4a25308f3d931c3dd72d155d2ce9",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_gap/action-release.log": {
+    "bytes": 156,
+    "sha256": "54cbeeffd26ab9b55f1d9eefb34ee73e8d1231b5c52dd0b8972f8bdff4483c0b",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_revoke/action-observe.log": {
+    "bytes": 156,
+    "sha256": "d48940f52784f01b5207acb0791388bf308382cf5fa1b3fc9aef69007c410e04",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_revoke/decide-prepare.log": {
+    "bytes": 214,
+    "sha256": "8c58c6367ce5956b04c2b9cae87602732779104ae5b5c8812e627500d48630f1",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_revoke/action-prepare.log": {
+    "bytes": 156,
+    "sha256": "7f3fe940aaee0dec2e70c9e2d4ba1afb511435dc89b78e506ac88e16bf78fa5d",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_revoke/decide-authorize.log": {
+    "bytes": 252,
+    "sha256": "bd6d6a447b28be59b2e76452e0bcb209c42fdaa2cb06e41b8319fbe9ad9acb1b",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_revoke/api-startup-1.log": {
+    "bytes": 640,
+    "sha256": "023ca20ef748e62d19a512291394d8d4bb0317a86261ead6c14e604a92fe1b1d",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_revoke/action-install.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_revoke/receiver.log": {
+    "bytes": 156,
+    "sha256": "557db4dc9617d368208d66f6469fe0157a979358d2904d264ea5843b24d3bf85",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_revoke/action-release.log": {
+    "bytes": 156,
+    "sha256": "13b96d5152a45c91bb33c62bfe2cca6888f1ebe8717501829fdaf034242cad5b",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_drift/action-observe.log": {
+    "bytes": 156,
+    "sha256": "363e1f0c07e7fdfb5c4723bbc787184ac2fadf496e3388197ccd1d2161fe15a8",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_drift/decide-prepare.log": {
+    "bytes": 214,
+    "sha256": "8c58c6367ce5956b04c2b9cae87602732779104ae5b5c8812e627500d48630f1",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_drift/action-prepare.log": {
+    "bytes": 156,
+    "sha256": "7f3fe940aaee0dec2e70c9e2d4ba1afb511435dc89b78e506ac88e16bf78fa5d",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_drift/decide-authorize.log": {
+    "bytes": 252,
+    "sha256": "0b506972494eafb88a76456edac0b827cd4766129ba69460fe8115d27f8767b3",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_drift/api-startup-1.log": {
+    "bytes": 640,
+    "sha256": "707ceb3146c6af6a430ef3a6cb4fb4f627d214336d72ff7bdb17c9bc1e28a29e",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_drift/action-install.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_drift/receiver.log": {
+    "bytes": 156,
+    "sha256": "6170eedeca4e1597398cc86efc2a1851fe38e2ef9f40e03b4a786f35c96aa3f7",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_drift/action-release.log": {
+    "bytes": 156,
+    "sha256": "bc1e7f94b92579ee68112ece32d92763ae9d204bf01fcef921ec51bac3868a47",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_lost_reply/action-observe.log": {
+    "bytes": 156,
+    "sha256": "b8c7809cc9e592f9c37bfebd5566bb84666f8c5ffc50beb27b67c3da40c66e25",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_lost_reply/decide-prepare.log": {
+    "bytes": 214,
+    "sha256": "8c58c6367ce5956b04c2b9cae87602732779104ae5b5c8812e627500d48630f1",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_lost_reply/action-prepare.log": {
+    "bytes": 156,
+    "sha256": "7f3fe940aaee0dec2e70c9e2d4ba1afb511435dc89b78e506ac88e16bf78fa5d",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_lost_reply/decide-authorize.log": {
+    "bytes": 252,
+    "sha256": "215a4a94348255a7291b3c3c9ad7ac33119353e9bf278b4f39532b2f8a34287a",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_lost_reply/api-startup-1.log": {
+    "bytes": 640,
+    "sha256": "ffd1e32fee5d68a91326d0ee486d27bf359a622196206b6a15a0ccb11718545e",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_lost_reply/action-install.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_lost_reply/action-retry.log": {
+    "bytes": 156,
+    "sha256": "37177e0a6cfc42d604103a490257ba7a59534962d712798db8bc7ca3e8d1894b",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_lost_reply/receiver.log": {
+    "bytes": 156,
+    "sha256": "dd5c9d469465257ece08fac258685e89b99711bf91da56a7b0d86e250c080317",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_lost_reply/action-release.log": {
+    "bytes": 156,
+    "sha256": "cd5ea613d515454112455055a5a227439082055ab45ceac51b2aa181d60b07c2",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_binding/action-observe.log": {
+    "bytes": 156,
+    "sha256": "85152cf971fe4778055296236376a847c165e7082ac2aa1484c1781879e344d0",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_binding/decide-prepare.log": {
+    "bytes": 214,
+    "sha256": "8c58c6367ce5956b04c2b9cae87602732779104ae5b5c8812e627500d48630f1",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_binding/action-prepare.log": {
+    "bytes": 156,
+    "sha256": "7f3fe940aaee0dec2e70c9e2d4ba1afb511435dc89b78e506ac88e16bf78fa5d",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_binding/decide-authorize.log": {
+    "bytes": 249,
+    "sha256": "fe010e22092a120897f2a802903061ec78117e16af4dec24c5a82940f014c6f6",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_binding/api-startup-1.log": {
+    "bytes": 640,
+    "sha256": "8c65e39b45a1641d534a6392f637d11a0362b02923de241a9103d3918a83d613",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_binding/action-install.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_binding/receiver.log": {
+    "bytes": 156,
+    "sha256": "b292e5eaec3662e7a718ad0b26a573b6cd0096d98739995e53fd93d6baa95aca",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_binding/action-release.log": {
+    "bytes": 156,
+    "sha256": "37177e0a6cfc42d604103a490257ba7a59534962d712798db8bc7ca3e8d1894b",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_expiry/action-observe.log": {
+    "bytes": 156,
+    "sha256": "86d69469fc1dcf0dd00a07c9277d00cc6a0fc435fa34bd39dcdea4e572cc44e7",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_expiry/decide-prepare.log": {
+    "bytes": 214,
+    "sha256": "8c58c6367ce5956b04c2b9cae87602732779104ae5b5c8812e627500d48630f1",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_expiry/action-prepare.log": {
+    "bytes": 156,
+    "sha256": "7f3fe940aaee0dec2e70c9e2d4ba1afb511435dc89b78e506ac88e16bf78fa5d",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_expiry/decide-authorize.log": {
+    "bytes": 249,
+    "sha256": "afcf3026cd4746d95bafdef1112ba7a8dc192f12455c5f382956bd787cc61f76",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_expiry/api-startup-1.log": {
+    "bytes": 640,
+    "sha256": "89e0fdee4adc1d9519133924a1085db2bc0930ad72b9d1f00972a4c5b75a756d",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_expiry/action-install.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_expiry/receiver.log": {
+    "bytes": 156,
+    "sha256": "5863f9ef228730f5100a6b8bc371d9459156dd7ec7d0e76d9ebe05b6d71ba78d",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_expiry/action-release.log": {
+    "bytes": 156,
+    "sha256": "83b28b020ea36f95df13a90c5c7c7af295f0c44ede2026f2369debb88ac70f91",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_outage/action-observe.log": {
+    "bytes": 156,
+    "sha256": "85152cf971fe4778055296236376a847c165e7082ac2aa1484c1781879e344d0",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_outage/decide-prepare.log": {
+    "bytes": 214,
+    "sha256": "8c58c6367ce5956b04c2b9cae87602732779104ae5b5c8812e627500d48630f1",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_outage/action-prepare.log": {
+    "bytes": 156,
+    "sha256": "7f3fe940aaee0dec2e70c9e2d4ba1afb511435dc89b78e506ac88e16bf78fa5d",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_outage/decide-authorize.log": {
+    "bytes": 251,
+    "sha256": "dc8aae6a9e4d7f164e056374a4fc4c083ac06a9222a405329ed3b46f671c646f",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_outage/api-startup-1.log": {
+    "bytes": 640,
+    "sha256": "aee4cfae17ba1250072fcce17060b60063e6291b1586e4dc0973597f71c09915",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_outage/action-install.log": {
+    "bytes": 156,
+    "sha256": "ded00780dc58af3cf75c0521283f8684ec44e4407c0583d5f77628bae3b37247",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_outage/api-startup-2.log": {
+    "bytes": 640,
+    "sha256": "7a81f0f18346959f7efb3da45286910db9482dfa50cb1ab26ffebbc83712c886",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_outage/receiver.log": {
+    "bytes": 156,
+    "sha256": "557db4dc9617d368208d66f6469fe0157a979358d2904d264ea5843b24d3bf85",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_outage/action-release.log": {
+    "bytes": 156,
+    "sha256": "37177e0a6cfc42d604103a490257ba7a59534962d712798db8bc7ca3e8d1894b",
+    "tags": [],
+    "errors": []
+  },
+  "negative/feed-mcp_gap": [
+    "held",
+    "continue",
+    "receiver-ready.json",
+    "native.json",
+    "report-release.json",
+    "stop-receiver"
+  ],
+  "negative/feed-mcp_revoke": [
+    "held",
+    "continue",
+    "receiver-ready.json",
+    "native.json",
+    "report-release.json",
+    "stop-receiver"
+  ],
+  "negative/feed-mcp_drift": [
+    "held",
+    "continue",
+    "receiver-ready.json",
+    "native.json",
+    "report-release.json",
+    "stop-receiver"
+  ],
+  "negative/feed-mcp_lost_reply": [
+    "held",
+    "continue",
+    "receiver-ready.json",
+    "native.json",
+    "report-release.json",
+    "report-retry.json",
+    "stop-receiver"
+  ],
+  "negative/feed-mcp_binding": [
+    "held",
+    "continue",
+    "receiver-ready.json",
+    "native.json",
+    "report-release.json",
+    "stop-receiver"
+  ],
+  "negative/feed-mcp_expiry": [
+    "held",
+    "continue",
+    "receiver-ready.json",
+    "native.json",
+    "report-release.json",
+    "stop-receiver"
+  ],
+  "negative/feed-mcp_outage": [
+    "held",
+    "continue",
+    "receiver-ready.json",
+    "native.json",
+    "report-release.json",
+    "stop-receiver"
+  ]
+}

@@ -2184,3 +2184,4 @@ Final evidence:
 - [x] #301 Bind mandatory Effect checks to individual phases, verify foreground drain and compare fresh exports under #300. Second controller resumed after component checks.
 - [x] #301 Exercise owned database restart with a revoked authority and fresh heartbeat. Record signed enrollment independently.
 - [ ] #302 Diagnose the incomplete termination trial under #300. Retain the four-event result.
+- [x] #301 Run the consolidated local campaign without resumption. Retain the authority failure, split-state refusal, separate restart result and #302 comparison. Exit 2.

@@ -15,6 +15,9 @@ bash scripts/effect.sh "$HOME/dev/advatar/Effect" "$(mktemp -d)/effect"
 python3.12 -B scripts/test_controls.py -v
 python3.12 -B scripts/validate.py results/301/first
 python3.12 -B scripts/validate.py results/301/second
+python3.12 -B scripts/validate.py results/301/final
+python3.12 -B scripts/compare.py results/301/second results/301/final
+python3.12 -B results/301/test_watch.py
 python3.12 -B scripts/compare.py results/301/first results/301/second
 ```
 
@@ -28,3 +31,5 @@ bash scripts/deployment/qualify_migration.sh
 ```
 
 For the additional test of revoked authority, scripts/revoked.py creates a clean Auctor clone and adds only a test using the pinned process fixture. The two test names must each occur in an actual XCTest pass record. The process restart, terminal revocation, stable revision, duplicate event and subsequent heartbeat are checked against the real authority store. No fabricated issuer outcome or signing key is part of the evidence.
+
+The uninterrupted invocation returned 2. Run `python3.12 -B results/301/test_campaign.py -v` for assertions specific to these retained trials, including the earlier incomplete termination. These checks detect changes to the recorded observations. They neither execute a new service nor establish a release verdict.
