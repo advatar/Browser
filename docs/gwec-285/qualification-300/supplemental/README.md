@@ -1,0 +1,5 @@
+# Separate profile comparison (#304)
+
+Offline diagnostic, not an authorization or qualification gate. The original scripts/ directory and its historical evaluator digests are untouched. Compare published consent and restart report fields separately from the MCP campaign. Same source and reported outcomes do not establish reproducible binaries, trusted raw observations, independent reproduction, or installed release. The diagnostic accepts parsed report objects, not raw evidence; it is not a JSON parser or signature verifier. No changes to a runtime or authority boundary.
+
+Run `node test-compare-profiles.mjs` from this directory. The exact comparator and test function bodies ran in an isolated JavaScript environment against the two GitHub blobs below; the Node entry wrapper was not executed there. 17 assertions passed. No native test rerun. Source reports: `6d990791dd70b595694a0e7515d3f241629f1929` and `1e995c032fda1d2978e22ea6cca5ba1f5657cd10` at Browser d237bf9. Review the result alongside #301 and Auctor #241, not instead of those gates.
