@@ -1,0 +1,23 @@
+{
+  "passed": 17,
+  "failed": 0,
+  "actual": {
+    "scope": "retained separate consent and restart reports; diagnostic only",
+    "invalid_fields": [],
+    "source_pins_equal": true,
+    "reported_functional_fields_equal": true,
+    "executable_digests_equal": false,
+    "log_digests_equal": false,
+    "differing_paths": [
+      "/enrollment/artifacts/ACTION",
+      "/enrollment/artifacts/Auctor",
+      "/enrollment/artifacts/DECIDE",
+      "/logs/barriers",
+      "/logs/enrollment",
+      "/logs/restart"
+    ],
+    "fresh_execution": false,
+    "independent_reproduction": false,
+    "release_eligible": false
+  }
+}

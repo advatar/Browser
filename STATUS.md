@@ -1,3 +1,7 @@
+## GWEC supplemental profile comparison — #304
+
+- [ ] Compare the published separate consent/restart profile reports, retaining source, executable, functional and log differences and missing fields; never infer installed qualification. Keep historical evaluator digests unchanged. Test the supplemental comparison and request independent review.
+
 ## Poppy signed-out fixture — #216
 
 - [x] Implement delegated ES256 signed-out requests scoped to a configured offer endpoint. Qualify signature, delegation, audience, freshness, replay and company-specific identities with ephemeral local fixture keys.
